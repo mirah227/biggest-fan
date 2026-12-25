@@ -17,7 +17,7 @@ const fake = createServer(async (req, res) => {
     { isReply: true, likes: 1, author: who('grok') }, { isReply: true, likes: 900, author: who('oneoff' + p.conversation_id.at(-1)) },
     { isReply: true, likes: 0, author: who('LoyalOne'), tweetUrl: 'https://x.com/LoyalOne/status/9', tweetText: '@mirah so true https://t.co/a' }, { isReply: true, author: who('mirah') }, { isReply: false, author: who('nobody') }] });
   if (p.query) {
-    if (p.query !== 'to:mirah') return send(200, { job_id: 's', status: 'completed', data: [] });
+    if (p.query !== 'to:mirah -from:mirah') return send(200, { job_id: 's', status: 'completed', data: [] });
     const say = (h, i, to = 'mirah') => ({ isReply: true, replyToHandle: to, replyToTweetUrl: 'https://x.com/mirah/status/' + i, tweetUrl: `https://x.com/${h}/status/${i}`, tweetText: '@mirah so true https://t.co/a', author: who(h) });
     return send(200, { job_id: 's', status: 'completed', data: [say('LoyalOne', 1), say('LoyalOne', 2), say('LoyalOne', 3), say('LoyalOne', 9), ...[4, 4, 4].map(i => say('chatty', i)), ...[5, 6, 7, 8, 9].map(i => say('stranger', i, 'someoneelse'))] });
   }

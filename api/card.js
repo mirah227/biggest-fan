@@ -3,7 +3,7 @@ import { run, Pending, OutOfCredits } from '../lib/mindcase.js';
 import { buildCard, split, pickThreads, repliesTo } from '../lib/score.js';
 import { cleanHandle, query, blocked, cardKey, json } from '../lib/http.js';
 
-const POSTS = 40, SEARCH = 60, THREADS = 4, REPLIES = 20; // about 3 cents for each new card
+const POSTS = 20, SEARCH = 40, THREADS = 4, REPLIES = 20; // about 3 cents for each new card
 const KEEP = 14 * 24 * 3600;
 
 async function photo(url) {
@@ -26,7 +26,7 @@ async function make(handle, stamp) {
   // Their posts and the replies people sent them, both at the same time.
   const [rows, found] = await Promise.all([
     timed('posts', run('twitter/tweets', { inputs: handle, maxResults: POSTS }, opt)),
-    timed('replies', run('twitter/tweets', { query: `to:${handle}`, maxResults: SEARCH }, opt)).catch(e => {
+    timed('replies', run('twitter/tweets', { query: `to:${handle} -from:${handle}`, maxResults: SEARCH }, opt)).catch(e => {
       if (e instanceof Pending || e instanceof OutOfCredits) throw e;
       console.error(e);
       return [];
@@ -73,7 +73,7 @@ export default async function handler(req, res) {
     if (req.method !== 'POST') return json(res, 405, { error: 'Use the button to make a card.' });
     if (!process.env.MINDCASE_API_KEY) return json(res, 503, { error: 'This site is not connected to Mindcase yet.' });
 
-    const key = handle.toLowerCase(), startKey = `start:v3:${key}`, lockKey = `lock:${key}`;
+    const key = handle.toLowerCase(), startKey = `start:v4:${key}`, lockKey = `lock:${key}`;
     if (!(await store.claim(lockKey, 1, 65))) return json(res, 202, { working: true });
     try {
       let stamp = await store.get(startKey);

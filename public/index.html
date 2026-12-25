@@ -109,7 +109,7 @@ const samples={fan:h=>({handle:h,name:h,fan:{handle:'sample_person',name:'Sample
 async function find(raw){
  const h=raw.trim().replace(/^(https?:\/\/)?(www\.|mobile\.)?(x|twitter)\.com\//i,'').replace(/^@/,'').split(/[/?#]/)[0];
  if(!/^\w{1,15}$/.test(h)){$('msg').textContent='That does not look like an X handle. Try something like @yourname.';return}
- busy(true);const lines=['Reading your recent posts...','Finding everyone who replied to you...','Counting the loyal ones...','Almost there, printing the pass...'];
+ busy(true);const lines=['Reading your recent posts. This takes about 20 to 30 seconds.','Finding everyone who replied to you...','Counting the loyal ones...','Almost there, printing the pass. Please keep this page open.'];
  let i=0;$('msg').textContent=lines[0];const t=setInterval(()=>$('msg').textContent=lines[Math.min(++i,3)],DEMO?500:6000);
  try{
   if(DEMO){await wait(1600);show(samples.fan(h));$('msg').textContent='';return}
