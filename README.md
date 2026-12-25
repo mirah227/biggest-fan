@@ -10,7 +10,7 @@ Type an X handle and get a card with that person's biggest fan (whoever replies 
 5. Copy the badge code from the Break the Feed page and paste it where `public/index.html` says `MINDCASE BADGE`. Users only count after the badge is there.
 
 ## Cost
-Each new card reads up to 40 posts and 80 replies, about 3 cents. Two limits protect the credits: 300 new cards a day in total and 20 an hour from one network. Change them with `MAX_NEW_CARDS_PER_DAY` and `MAX_NEW_CARDS_PER_IP_PER_HOUR`. If someone asks not to appear, add their handle to `BLOCKED_HANDLES`.
+Each new card reads up to 40 posts and 60 replies, about 3 to 4 cents. If the reply search finds nothing it looks under four posts, up to 2 cents more. Two limits protect the credits: 300 new cards a day in total and 20 an hour from one network. Change them with `MAX_NEW_CARDS_PER_DAY` and `MAX_NEW_CARDS_PER_IP_PER_HOUR`. If someone asks not to appear, add their handle to `BLOCKED_HANDLES`.
 
 ## Run it on a computer
 Copy `.env.example` to `.env`, add your key, then run `npm install` and `npm run dev`. `npm test` runs the checks without using credits.

@@ -93,9 +93,9 @@ function show(c,visiting){
  $('count').textContent=f?`${f.replies} ${f.replies===1?'reply':'replies'}${f.outOf>1?`, more than ${f.outOf-1} other ${f.outOf===2?'person':'people'}`:' on recent posts'}`:`${c.checked} ${c.checked===1?'post':'posts'} and still going`;
  $('you').hidden=!f;$('you').textContent=visiting?`And @${c.handle} is a`:'And you are a';
  $('head').textContent=f?c.title:visiting?`@${c.handle} is one to watch`:'You are one to watch';
- $('why').textContent=c.line+'.';
+ $('why').textContent=(f?'':`We found no recent replies to @${c.handle}, so this pass is all about ${visiting?'them':'you'}. `)+c.line+'.';
  $('best').hidden=!c.best;if(c.best){$('btext').textContent=c.best.text;$('bnum').textContent=`${fmt(c.best.likes)} likes, ${fmt(c.best.replies)} replies, ${fmt(c.best.reposts)} ${c.best.reposts===1?'repost':'reposts'}`}
- $('basis').textContent=`Based on the last ${c.checked} posts and replies${f?`, and a sample of replies to ${c.threads===1?'1 of them':c.threads+' of them'}`:''}.`;
+ $('basis').textContent=`Based on the last ${c.checked} posts and replies${f?`, and ${c.heard} ${c.heard===1?'reply':'replies'} people sent ${visiting?'them':'you'}`:''}.`;
  const link=location.origin+'/c/'+encodeURIComponent(c.handle);
  const text=f?`My biggest fan on X is @${f.handle}. Thank you for always showing up!\n\nWho's yours?`:`I'm heading into 2027 as a ${c.title} on X.\n\nWhat are you?`;
  $('post').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+(DEMO?'':'&url='+encodeURIComponent(link));
@@ -105,18 +105,18 @@ function show(c,visiting){
 }
 const busy=on=>{$('go').disabled=on;$('go').textContent=on?'Looking...':'Find my fan';$('award').classList.toggle('spin',on)};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const samples={fan:h=>({handle:h,name:h,fan:{handle:'sample_person',name:'Sample',proof:[{url:'#',text:'Sample reply: you said what we were all thinking'},{url:'#',text:'Sample reply: first to comment, as usual'}],replies:9,posts:4,outOf:37},title:'Debate Starter',line:'You post, they argue',best:{text:'Jollof does not need a debate, it needs a bigger pot.',likes:1240,replies:386,reposts:211},checked:40,threads:4}),small:h=>({handle:h,name:h,fan:null,title:'Hidden Gem',line:'Early supporters will brag about this',best:{text:'Day 12 of learning to code. The button finally works.',likes:7,replies:0,reposts:1},checked:18,threads:0})};
+const samples={fan:h=>({handle:h,name:h,fan:{handle:'sample_person',name:'Sample',proof:[{url:'#',text:'Sample reply: you said what we were all thinking'},{url:'#',text:'Sample reply: first to comment, as usual'}],replies:9,posts:4,outOf:37},title:'Debate Starter',line:'You post, they argue',best:{text:'Jollof does not need a debate, it needs a bigger pot.',likes:1240,replies:386,reposts:211},checked:40,heard:58}),small:h=>({handle:h,name:h,fan:null,title:'Hidden Gem',line:'Early supporters will brag about this',best:{text:'Day 12 of learning to code. The button finally works.',likes:7,replies:0,reposts:1},checked:18,heard:0})};
 async function find(raw){
  const h=raw.trim().replace(/^(https?:\/\/)?(www\.|mobile\.)?(x|twitter)\.com\//i,'').replace(/^@/,'').split(/[/?#]/)[0];
  if(!/^\w{1,15}$/.test(h)){$('msg').textContent='That does not look like an X handle. Try something like @yourname.';return}
- busy(true);const lines=['Reading your recent posts...','Checking who keeps replying...','Counting the loyal ones...','Almost there, printing the pass...'];
+ busy(true);const lines=['Reading your recent posts...','Finding everyone who replied to you...','Counting the loyal ones...','Almost there, printing the pass...'];
  let i=0;$('msg').textContent=lines[0];const t=setInterval(()=>$('msg').textContent=lines[Math.min(++i,3)],DEMO?500:6000);
  try{
   if(DEMO){await wait(1600);show(samples.fan(h));$('msg').textContent='';return}
   for(let n=0;n<40;n++){
    const r=await fetch('/api/card?h='+encodeURIComponent(h),{method:'POST'});
    const j=await r.json().catch(()=>({}));
-   if(r.status===202){await wait(3000);continue}
+   if(r.status===202){await wait(1500);continue}
    if(!r.ok)throw Error(j.error||'Something went wrong. Please try again.');
    show(j.card);$('msg').textContent='';history.replaceState(null,'','/c/'+encodeURIComponent(j.card.handle));scrollTo({top:0});return}
   throw Error('This is taking too long. Please try again in a minute.');

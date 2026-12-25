@@ -1,9 +1,9 @@
 import * as store from '../lib/store.js';
 import { run, Pending, OutOfCredits } from '../lib/mindcase.js';
-import { buildCard, split, pickThreads } from '../lib/score.js';
+import { buildCard, split, pickThreads, repliesTo } from '../lib/score.js';
 import { cleanHandle, query, blocked, cardKey, json } from '../lib/http.js';
 
-const POSTS = 40, THREADS = 4, REPLIES = 20; // about 3 cents for each new card
+const POSTS = 40, SEARCH = 60, THREADS = 4, REPLIES = 20; // about 3 cents for each new card
 const KEEP = 14 * 24 * 3600;
 
 async function photo(url) {
@@ -21,7 +21,15 @@ async function photo(url) {
 
 async function make(handle, stamp) {
   const opt = { stamp, deadline: Date.now() + 48_000 };
-  const rows = await run('twitter/tweets', { inputs: handle, maxResults: POSTS }, opt);
+  // Their posts and the replies people sent them, both at the same time.
+  const [rows, found] = await Promise.all([
+    run('twitter/tweets', { inputs: handle, maxResults: POSTS }, opt),
+    run('twitter/tweets', { query: `to:${handle}`, maxResults: SEARCH }, opt).catch(e => {
+      if (e instanceof Pending || e instanceof OutOfCredits) throw e;
+      console.error(e);
+      return [];
+    }),
+  ]);
   let profile = null;
   if (!rows.length) {
     [profile] = await run('twitter/profiles', { inputs: [handle] }, opt);
@@ -29,12 +37,17 @@ async function make(handle, stamp) {
     if (profile.protected) return { problem: 'That account is private, so we cannot read its posts.' };
     return { problem: 'That account has no posts to read yet.' };
   }
-  const picked = pickThreads(split(rows, handle).posts, THREADS);
-  const results = await Promise.allSettled(picked.map(p => run('twitter/replies', { conversation_id: p.tweetUrl, maxResults: REPLIES }, opt)));
-  const bad = results.filter(r => r.status === 'rejected').map(r => r.reason);
-  const stop = bad.find(e => e instanceof Pending) || bad.find(e => e instanceof OutOfCredits) || (bad.length === picked.length && bad[0]);
-  if (stop) throw stop;
-  const card = buildCard({ handle, rows, profile, threads: results.filter(r => r.status === 'fulfilled').map(r => r.value) });
+  let heard = repliesTo(found, handle);
+  if (!heard.length) { // nothing from the search: look under the busiest posts instead
+    const picked = pickThreads(split(rows, handle).posts, THREADS);
+    const results = await Promise.allSettled(picked.map(async p =>
+      (await run('twitter/replies', { conversation_id: p.tweetUrl, maxResults: REPLIES }, opt)).map(r => ({ ...r, replyToTweetUrl: p.tweetUrl }))));
+    const bad = results.filter(r => r.status === 'rejected').map(r => r.reason);
+    const stop = bad.find(e => e instanceof Pending) || bad.find(e => e instanceof OutOfCredits) || (bad.length === picked.length && bad[0]);
+    if (stop) throw stop;
+    heard = results.flatMap(r => r.value || []).filter(r => r.isReply !== false);
+  }
+  const card = buildCard({ handle, rows, profile, heard });
   const [mine, theirs] = await Promise.all([card.photo && photo(card.photo), card.fan?.photo && photo(card.fan.photo)]);
   card.photo = mine || null;
   if (card.fan) card.fan.photo = theirs || null;
@@ -56,7 +69,7 @@ export default async function handler(req, res) {
     if (req.method !== 'POST') return json(res, 405, { error: 'Use the button to make a card.' });
     if (!process.env.MINDCASE_API_KEY) return json(res, 503, { error: 'This site is not connected to Mindcase yet.' });
 
-    const key = handle.toLowerCase(), startKey = `start:${key}`, lockKey = `lock:${key}`;
+    const key = handle.toLowerCase(), startKey = `start:v2:${key}`, lockKey = `lock:${key}`;
     if (!(await store.claim(lockKey, 1, 65))) return json(res, 202, { working: true });
     try {
       let stamp = await store.get(startKey);

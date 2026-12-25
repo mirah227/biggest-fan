@@ -16,6 +16,11 @@ const fake = createServer(async (req, res) => {
   if (req.url.includes('/replies/')) return send(200, { job_id: 'r', status: 'completed', data: [
     { isReply: true, likes: 1, author: who('grok') }, { isReply: true, likes: 900, author: who('oneoff' + p.conversation_id.at(-1)) },
     { isReply: true, likes: 0, author: who('LoyalOne'), tweetUrl: 'https://x.com/LoyalOne/status/9', tweetText: '@mirah so true https://t.co/a' }, { isReply: true, author: who('mirah') }, { isReply: false, author: who('nobody') }] });
+  if (p.query) {
+    if (p.query !== 'to:mirah') return send(200, { job_id: 's', status: 'completed', data: [] });
+    const say = (h, i, to = 'mirah') => ({ isReply: true, replyToHandle: to, replyToTweetUrl: 'https://x.com/mirah/status/' + i, tweetUrl: `https://x.com/${h}/status/${i}`, tweetText: '@mirah so true https://t.co/a', author: who(h) });
+    return send(200, { job_id: 's', status: 'completed', data: [say('LoyalOne', 1), say('LoyalOne', 2), say('LoyalOne', 3), say('LoyalOne', 9), ...[4, 4, 4, 4, 4].map(i => say('chatty', i)), ...[5, 6, 7, 8, 9].map(i => say('stranger', i, 'someoneelse'))] });
+  }
   if (p.inputs === 'ghost') return send(200, { job_id: 't', status: 'completed', data: [] });
   if (p.inputs === 'slowone') { slow = 2; return send(200, { job_id: 'j', status: 'running' }); }
   send(200, { job_id: 't', status: 'completed', data: tweets(p.inputs) });
@@ -34,9 +39,10 @@ const get = async (h, m) => { const r = await hit(card, '/api/card?h=' + encodeU
 test('finds the person who replies across the most posts', async () => {
   const r = await get('@mirah');
   assert.equal(r.status, 200); assert.equal(r.card.fan.handle, 'LoyalOne'); assert.equal(r.card.fan.replies, 4);
-  assert.deepEqual(r.card.fan.proof[0], { url: 'https://x.com/LoyalOne/status/9', text: 'so true' });
-  assert.equal(r.card.best.text, 'Post 5 & more'); assert.equal(calls.length, 5);
+  assert.deepEqual(r.card.fan.proof[0], { url: 'https://x.com/LoyalOne/status/1', text: 'so true' });
+  assert.equal(r.card.best.text, 'Post 5 & more'); assert.equal(calls.length, 2);
 });
+test('looks under posts when the search is empty', async () => { const r = await get('olduser'); assert.equal(r.card.fan.handle, 'LoyalOne'); assert.equal(r.card.fan.posts, 4); });
 test('a repeat visit costs nothing', async () => { calls = []; await get('MIRAH'); assert.equal(calls.length, 0); });
 test('a small account gets the other card', async () => { const r = await get('quiet'); assert.equal(r.card.fan, null); assert.ok(r.card.title); assert.ok(r.card.best); });
 test('waits for a slow job', async () => { const r = await get('slowone'); assert.equal(r.status, 200); });
