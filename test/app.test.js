@@ -1,0 +1,51 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { writeFile } from 'node:fs/promises';
+
+// A stand-in for Mindcase that answers in its documented format.
+let calls = [], slow = 0, broke = false;
+const who = h => ({ handle: h, name: h, photo: null });
+const fake = createServer(async (req, res) => {
+  let b = ''; for await (const c of req) b += c;
+  const send = (s, j) => { res.writeHead(s, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(j)); };
+  if (req.url.includes('/jobs/')) return send(200, slow-- > 1 ? { status: 'running' } : { status: 'completed', data: tweets('slowone') });
+  const p = JSON.parse(b).params; calls.push([req.url.split('?')[0], p, req.headers['idempotency-key']]);
+  if (broke) return send(402, { error: { code: 'insufficient', message: 'x' } });
+  if (req.url.includes('/profiles/')) return send(200, { job_id: 'p', status: 'completed', data: [] });
+  if (req.url.includes('/replies/')) return send(200, { job_id: 'r', status: 'completed', data: [
+    { isReply: true, likes: 1, author: who('grok') }, { isReply: true, likes: 900, author: who('oneoff' + p.conversation_id.at(-1)) },
+    { isReply: true, likes: 0, author: who('LoyalOne'), tweetUrl: 'https://x.com/LoyalOne/status/9', tweetText: '@mirah so true https://t.co/a' }, { isReply: true, author: who('mirah') }, { isReply: false, author: who('nobody') }] });
+  if (p.inputs === 'ghost') return send(200, { job_id: 't', status: 'completed', data: [] });
+  if (p.inputs === 'slowone') { slow = 2; return send(200, { job_id: 'j', status: 'running' }); }
+  send(200, { job_id: 't', status: 'completed', data: tweets(p.inputs) });
+});
+const tweets = h => Array.from({ length: 6 }, (_, i) => ({ tweetUrl: `https://x.com/${h}/status/${i}`, tweetText: `Post ${i} &amp; more https://t.co/x`, likes: i * 3, replies: h === 'quiet' ? 0 : i, retweets: 0, views: 10, isReply: false, author: who(h) }));
+
+await new Promise(r => fake.listen(0, r));
+process.env.MINDCASE_API_URL = `http://localhost:${fake.address().port}`;
+process.env.MINDCASE_API_KEY = 'test'; process.env.MAX_NEW_CARDS_PER_IP_PER_HOUR = '8';
+const card = (await import('../api/card.js')).default, share = (await import('../api/share.js')).default, image = (await import('../api/image.js')).default;
+const hit = (fn, url, method = 'POST') => new Promise(done => {
+  const r = {}; fn({ url, method, headers: { host: 'site.test' }, socket: {} }, { writeHead: (s, h) => Object.assign(r, { status: s, headers: h }), end: b => done({ ...r, body: b }) });
+});
+const get = async (h, m) => { const r = await hit(card, '/api/card?h=' + encodeURIComponent(h), m); return { status: r.status, ...JSON.parse(r.body) }; };
+
+test('finds the person who replies across the most posts', async () => {
+  const r = await get('@mirah');
+  assert.equal(r.status, 200); assert.equal(r.card.fan.handle, 'LoyalOne'); assert.equal(r.card.fan.replies, 4);
+  assert.deepEqual(r.card.fan.proof[0], { url: 'https://x.com/LoyalOne/status/9', text: 'so true' });
+  assert.equal(r.card.best.text, 'Post 5 & more'); assert.equal(calls.length, 5);
+});
+test('a repeat visit costs nothing', async () => { calls = []; await get('MIRAH'); assert.equal(calls.length, 0); });
+test('a small account gets the other card', async () => { const r = await get('quiet'); assert.equal(r.card.fan, null); assert.ok(r.card.title); assert.ok(r.card.best); });
+test('waits for a slow job', async () => { const r = await get('slowone'); assert.equal(r.status, 200); });
+test('missing account and bad handle', async () => { assert.equal((await get('ghost')).status, 404); assert.equal((await get('no spaces!')).status, 400); });
+test('opening a link never spends credits', async () => { calls = []; assert.equal((await get('fresh', 'GET')).status, 405); assert.equal(calls.length, 0); });
+test('empty balance shows a clear message', async () => { broke = true; const r = await get('poor'); broke = false; assert.equal(r.status, 503); assert.match(r.error, /out of cards/); });
+test('shared page and picture', async () => {
+  const s = await hit(share, '/api/share?h=mirah', 'GET'); assert.match(s.body, /biggest fan is @LoyalOne/); assert.match(s.body, /site\.test\/api\/image\?h=mirah/);
+  for (const h of ['mirah', 'quiet', 'mirah&save=1', 'quiet&save=1']) { const i = await hit(image, '/api/image?h=' + h, 'GET'); assert.equal(i.status, 200); await writeFile(`/tmp/${h}.png`, i.body); }
+});
+test('one network cannot drain the credits', async () => { let last; for (let i = 0; i < 9; i++) last = await get('user' + i); assert.equal(last.status, 429); });
+test.after(() => fake.close());

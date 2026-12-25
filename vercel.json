@@ -1,0 +1,8 @@
+{
+  "rewrites": [{ "source": "/c/:handle", "destination": "/api/share?h=:handle" }],
+  "functions": {
+    "api/card.js": { "maxDuration": 60 },
+    "api/share.js": { "includeFiles": "public/index.html" },
+    "api/image.js": { "includeFiles": "node_modules/@fontsource/{archivo,mr-dafoe}/files/*-latin-{400,500}-normal.woff" }
+  }
+}

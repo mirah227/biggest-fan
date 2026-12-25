@@ -1,0 +1,18 @@
+{
+  "name": "biggest-fan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node dev-server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@fontsource/archivo": "^5.3.1",
+    "@fontsource/mr-dafoe": "^5.3.1",
+    "@vercel/og": "^0.6.0"
+  }
+}

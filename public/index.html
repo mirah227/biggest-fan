@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Who's your biggest fan on X?</title>
+<meta name="claude:search" content="Biggest fan finder for X. Type a handle and get a deep wine page with an ivory fan pass on a coral lanyard, signed in cursive, naming the person who replies most, with tally marks for each reply, plus a funny title and best recent post to share.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--og--><meta property="og:title" content="Who's your biggest fan on X?"><meta property="og:description" content="Type your X handle and find out who shows up for you."><meta name="twitter:card" content="summary"><!--/og-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Mr+Dafoe&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#2b0611;--panel:#3d0c1b;--paper:#f8ece4;--soft:#dcb9b6;--hot:#ff6a55;--wine:#7d1433}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--ink)}
+body{margin:0;color:var(--paper);font:500 17px/1.5 Archivo,system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip}
+h1,h2{font-family:"Mr Dafoe","Brush Script MT",cursive;font-weight:400;line-height:1.02;letter-spacing:0;word-spacing:.16em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+p{margin:0}[hidden]{display:none!important}
+button,.btn{font:800 16px/1.2 Archivo,sans-serif;letter-spacing:-.01em;min-height:52px;padding:14px 24px;border:0;border-radius:999px;background:var(--hot);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:background .2s}
+button:hover,.btn:hover{background:#ff8573}button:disabled{opacity:.7;cursor:wait}
+:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.quiet{background:#5a1429;color:var(--paper)}.quiet:hover{background:#74203a}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{max-width:1120px;margin:auto;padding:0 20px 40px}
+.stage{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(32px,7vw,96px);align-items:center;min-height:min(760px,92vh)}
+.hang{align-self:start;transform-origin:50% 0;max-width:380px;width:100%;margin:auto}
+.strap{width:34px;height:84px;margin:auto;background:var(--hot)}
+.clip{width:58px;height:16px;border-radius:5px;margin:-2px auto -8px;background:#c9a9a0;position:relative}
+.pass{background:var(--paper);color:var(--ink);border-radius:28px;padding:26px 18px 22px;position:relative}
+.pass::before{content:"";position:absolute;top:9px;left:50%;width:76px;height:9px;margin-left:-38px;border-radius:9px;background:var(--ink)}
+.face{display:grid;place-items:center;width:100%;aspect-ratio:1/.92;border-radius:12px;object-fit:cover;background:var(--wine);color:var(--paper);overflow:hidden;font:min(42vw,190px)/1 "Mr Dafoe",cursive}
+.pass p{font-size:16px;line-height:1.3}
+#name{font-size:54px;margin:6px 0 0 -2px;color:var(--wine)}
+#tally{display:block;height:46px;width:100%;margin-top:16px}
+.drop{animation:drop 1.3s cubic-bezier(.16,1,.3,1)}@keyframes drop{0%{transform:translateY(-70%) rotate(7deg)}55%{transform:rotate(-2.5deg)}100%{transform:none}}
+.spin{animation:sway 1.8s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+h1{font-size:clamp(62px,9.4vw,116px)}.lead{font-size:19px;color:var(--soft);margin-top:20px;max-width:32em}
+form{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;max-width:520px}
+.field{flex:1 1 220px;display:flex;align-items:center;background:var(--panel);border:1px solid #b06a78;border-radius:999px;padding-left:20px}.field:focus-within{outline:3px solid var(--paper);outline-offset:2px}
+.field input{flex:1;border:0;outline:0;background:none;color:var(--paper);font:500 17px Archivo,sans-serif;height:52px;padding:0 16px 0 2px}.field input::placeholder{color:#d3a3a8}
+#msg{margin-top:14px;min-height:1.5em}
+#said{list-style:none;margin:6px 0 0;padding:0}#said a{display:block;color:var(--paper);font-size:18px;line-height:1.4;padding:10px 0;text-decoration:underline;text-decoration-color:var(--hot);text-underline-offset:4px;overflow-wrap:anywhere}#said a:hover{color:var(--hot)}
+#name a{color:inherit;text-decoration:none}
+#best{border-top:1px solid #74203a;border-bottom:1px solid #74203a;padding:20px 0;margin-top:28px}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr);gap:32px;min-height:0;padding-bottom:16px}.hang{max-width:310px}.strap{height:44px}.home{padding-top:28px}.home .hang{order:2}.home .strap{height:26px}}
+</style>
+<main>
+<p id="demo" hidden style="padding-top:14px;font-size:15px;color:var(--soft)"><strong style="color:var(--paper)">This is a design preview. It does not check real accounts yet, so every handle gets the same made-up person.</strong><br> <button class="quiet" id="d1" type="button" style="min-height:44px;padding:8px 16px;font-size:15px">Fan pass</button> <button class="quiet" id="d2" type="button" style="min-height:44px;padding:8px 16px;font-size:15px">Small account pass</button></p>
+<section class="stage home" id="stage">
+ <div class="hang" id="award"><div class="strap"></div><div class="clip"></div>
+  <div class="pass"><div class="face" id="face">?</div>
+   <p id="over" style="margin-top:16px">Your biggest fan is</p><h2 id="name">@somebody</h2>
+   <svg id="tally" role="img" aria-label="Tally marks"></svg><p id="count" style="margin-top:8px">One mark for every reply</p></div>
+ </div>
+ <div>
+  <div id="ask"><h1>Who's your biggest fan on X?</h1>
+   <p class="lead">Somebody keeps showing up in your replies. Type your handle and find out who.</p></div>
+  <div id="result" hidden aria-live="polite">
+   <p id="you" style="font-size:19px;color:var(--soft)"></p>
+   <h2 id="head" style="font-size:clamp(56px,8vw,96px);margin-top:4px"></h2>
+   <p id="why" class="lead" style="margin-top:14px"></p>
+   <div id="proof" style="margin-top:28px"><p style="font-size:15px;color:var(--soft)">What they said to <span id="towho">you</span></p><ul id="said"></ul><a class="btn quiet" id="profile" target="_blank" rel="noopener" style="margin-top:16px"></a></div>
+   <div id="best"><p style="font-size:15px;color:var(--soft)">Best recent post</p><p id="btext" style="font-size:21px;line-height:1.4;margin-top:6px;overflow-wrap:anywhere"></p><p id="bnum" style="margin-top:8px;color:var(--soft)"></p></div>
+   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px"><a class="btn" id="post" target="_blank" rel="noopener">Post it and tag them</a><a class="btn quiet" id="save">Save picture</a></div>
+   <p id="basis" style="font-size:15px;color:var(--soft);margin-top:16px"></p>
+   <h2 id="yours" style="font:800 20px/1.3 Archivo,sans-serif;margin-top:36px">Check another handle</h2>
+  </div>
+  <form id="form"><label class="field"><span aria-hidden="true" style="color:#d3a3a8">@</span><input id="handle" name="handle" aria-label="Your X handle" placeholder="yourhandle" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" required></label><button id="go">Find my fan</button></form>
+  <p id="msg" role="status"></p>
+ </div>
+</section>
+<footer style="margin-top:32px;font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between">
+ <p>New Year 2027 edition. Uses public posts only. Just for fun, not made by X.</p>
+ <!-- MINDCASE BADGE: paste the badge code from the Break the Feed page on the next line -->
+ <div id="mindcase-badge"></div>
+</footer>
+</main>
+<script>{
+const DEMO=false;
+const $=i=>document.getElementById(i),fmt=v=>new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(v||0);
+// Hand-drawn tally marks, one for each reply.
+const tally=k=>{k=Math.min(k,30);let x=6,d='';for(let i=0;i<k;i++){if(i%5===4){d+=`M${x-62} 36L${x-4} 10`;x+=16}else{d+=`M${x+i%3} 4L${x-(i*7)%4} 42`;x+=14}}const w=Math.max(x,120);$('tally').setAttribute('viewBox',`0 0 ${w} 46`);$('tally').setAttribute('preserveAspectRatio','xMinYMid meet');$('tally').innerHTML=`<path d="${d}" fill="none" stroke="#c4203f" stroke-width="5" stroke-linecap="round"/>`;$('tally').setAttribute('aria-label',k+' tally marks')};
+tally(9);
+const face=p=>{const f=p.photo?Object.assign(new Image(),{src:p.photo,alt:''}):Object.assign(document.createElement('div'),{textContent:p.handle[0].toUpperCase()});f.className='face';f.id='face';$('face').replaceWith(f)};
+function show(c,visiting){
+ const f=c.fan,who=visiting?'@'+c.handle:'You';
+ $('stage').classList.remove('home');$('handle').value='';$('ask').hidden=true;$('result').hidden=false;
+ face(f||c);const h=$('award');h.classList.remove('drop');h.offsetWidth;h.classList.add('drop');
+ $('over').textContent=f?`@${c.handle}'s biggest fan is`:`@${c.handle} goes into 2027 as a`;
+ const to=f&&'https://x.com/'+encodeURIComponent(f.handle);
+ const link2=(a,url)=>{if(DEMO){a.href='#';a.onclick=e=>{e.preventDefault();$('msg').textContent='This is a made-up person. On the real site this opens X.'}}else{a.href=url;a.target='_blank';a.rel='noopener'}return a};
+ $('name').textContent='';if(f)$('name').append(link2(Object.assign(document.createElement('a'),{textContent:'@'+f.handle}),to));else $('name').textContent=c.title;
+ $('proof').hidden=!f;if(f){$('towho').textContent=visiting?'@'+c.handle:'you';$('profile').textContent=`Open @${f.handle} on X`;link2($('profile'),to);
+  $('said').replaceChildren(...(f.proof||[]).map(p=>{const li=document.createElement('li');li.append(link2(Object.assign(document.createElement('a'),{textContent:p.text}),p.url));return li}))}$('name').style.fontSize=(f?f.handle.length+1:c.title.length)>13?'40px':'54px';
+ tally(f?f.replies:c.checked);
+ $('count').textContent=f?`${f.replies} ${f.replies===1?'reply':'replies'}${f.outOf>1?`, more than ${f.outOf-1} other ${f.outOf===2?'person':'people'}`:' on recent posts'}`:`${c.checked} ${c.checked===1?'post':'posts'} and still going`;
+ $('you').hidden=!f;$('you').textContent=visiting?`And @${c.handle} is a`:'And you are a';
+ $('head').textContent=f?c.title:visiting?`@${c.handle} is one to watch`:'You are one to watch';
+ $('why').textContent=c.line+'.';
+ $('best').hidden=!c.best;if(c.best){$('btext').textContent=c.best.text;$('bnum').textContent=`${fmt(c.best.likes)} likes, ${fmt(c.best.replies)} replies, ${fmt(c.best.reposts)} ${c.best.reposts===1?'repost':'reposts'}`}
+ $('basis').textContent=`Based on the last ${c.checked} posts and replies${f?`, and a sample of replies to ${c.threads===1?'1 of them':c.threads+' of them'}`:''}.`;
+ const link=location.origin+'/c/'+encodeURIComponent(c.handle);
+ const text=f?`My biggest fan on X is @${f.handle}. Thank you for always showing up!\n\nWho's yours?`:`I'm heading into 2027 as a ${c.title} on X.\n\nWhat are you?`;
+ $('post').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+(DEMO?'':'&url='+encodeURIComponent(link));
+ $('post').textContent=f?'Post it and tag them':'Post it on X';
+ $('post').hidden=!!visiting;$('save').hidden=DEMO||!!visiting;$('save').href='/api/image?save=1&h='+encodeURIComponent(c.handle);
+ $('yours').textContent=visiting?"Now find out who's yours":'Check another handle';
+}
+const busy=on=>{$('go').disabled=on;$('go').textContent=on?'Looking...':'Find my fan';$('award').classList.toggle('spin',on)};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const samples={fan:h=>({handle:h,name:h,fan:{handle:'sample_person',name:'Sample',proof:[{url:'#',text:'Sample reply: you said what we were all thinking'},{url:'#',text:'Sample reply: first to comment, as usual'}],replies:9,posts:4,outOf:37},title:'Debate Starter',line:'You post, they argue',best:{text:'Jollof does not need a debate, it needs a bigger pot.',likes:1240,replies:386,reposts:211},checked:40,threads:4}),small:h=>({handle:h,name:h,fan:null,title:'Hidden Gem',line:'Early supporters will brag about this',best:{text:'Day 12 of learning to code. The button finally works.',likes:7,replies:0,reposts:1},checked:18,threads:0})};
+async function find(raw){
+ const h=raw.trim().replace(/^(https?:\/\/)?(www\.|mobile\.)?(x|twitter)\.com\//i,'').replace(/^@/,'').split(/[/?#]/)[0];
+ if(!/^\w{1,15}$/.test(h)){$('msg').textContent='That does not look like an X handle. Try something like @yourname.';return}
+ busy(true);const lines=['Reading your recent posts...','Checking who keeps replying...','Counting the loyal ones...','Almost there, printing the pass...'];
+ let i=0;$('msg').textContent=lines[0];const t=setInterval(()=>$('msg').textContent=lines[Math.min(++i,3)],DEMO?500:6000);
+ try{
+  if(DEMO){await wait(1600);show(samples.fan(h));$('msg').textContent='';return}
+  for(let n=0;n<40;n++){
+   const r=await fetch('/api/card?h='+encodeURIComponent(h),{method:'POST'});
+   const j=await r.json().catch(()=>({}));
+   if(r.status===202){await wait(3000);continue}
+   if(!r.ok)throw Error(j.error||'Something went wrong. Please try again.');
+   show(j.card);$('msg').textContent='';history.replaceState(null,'','/c/'+encodeURIComponent(j.card.handle));scrollTo({top:0});return}
+  throw Error('This is taking too long. Please try again in a minute.');
+ }catch(e){$('msg').textContent=e instanceof TypeError?'Your connection dropped. Please try again.':e.message}
+ finally{clearInterval(t);busy(false)}
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();find($('handle').value)});
+if(DEMO){$('demo').hidden=false;$('d1').onclick=()=>show(samples.fan('yourhandle'));$('d2').onclick=()=>show(samples.small('yourhandle'))}
+else{const m=location.pathname.match(/^\/c\/(\w{1,15})$/);if(m)fetch('/api/card?saved=1&h='+m[1]).then(r=>r.ok?r.json():null).then(j=>j&&show(j.card,true)).catch(()=>{})}
+}</script></body></html>
