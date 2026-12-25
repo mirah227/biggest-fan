@@ -90,7 +90,7 @@ function show(c,visiting){
  $('proof').hidden=!f;if(f){$('towho').textContent=visiting?'@'+c.handle:'you';$('profile').textContent=`Open @${f.handle} on X`;link2($('profile'),to);
   $('said').replaceChildren(...(f.proof||[]).map(p=>{const li=document.createElement('li');li.append(link2(Object.assign(document.createElement('a'),{textContent:p.text}),p.url));return li}))}$('name').style.fontSize=(f?f.handle.length+1:c.title.length)>13?'40px':'54px';
  tally(f?f.replies:c.checked);
- $('count').textContent=f?`${f.replies} ${f.replies===1?'reply':'replies'}${f.outOf>1?`, more than ${f.outOf-1} other ${f.outOf===2?'person':'people'}`:' on recent posts'}`:`${c.checked} ${c.checked===1?'post':'posts'} and still going`;
+ $('count').textContent=f?`${f.replies} ${f.replies===1?'reply':'replies'}${f.outOf>1?`, top of ${f.outOf} people`:' on recent posts'}`:`${c.checked} ${c.checked===1?'post':'posts'} and still going`;
  $('you').hidden=!f;$('you').textContent=visiting?`And @${c.handle} is a`:'And you are a';
  $('head').textContent=f?c.title:visiting?`@${c.handle} is one to watch`:'You are one to watch';
  $('why').textContent=(f?'':`We found no recent replies to @${c.handle}, so this pass is all about ${visiting?'them':'you'}. `)+c.line+'.';

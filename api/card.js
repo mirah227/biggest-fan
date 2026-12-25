@@ -20,11 +20,13 @@ async function photo(url) {
 }
 
 async function make(handle, stamp) {
+  const t0 = Date.now(), took = {};
+  const timed = (name, job) => job.finally(() => { took[name] = Date.now() - t0; });
   const opt = { stamp, deadline: Date.now() + 48_000 };
   // Their posts and the replies people sent them, both at the same time.
   const [rows, found] = await Promise.all([
-    run('twitter/tweets', { inputs: handle, maxResults: POSTS }, opt),
-    run('twitter/tweets', { query: `to:${handle}`, maxResults: SEARCH }, opt).catch(e => {
+    timed('posts', run('twitter/tweets', { inputs: handle, maxResults: POSTS }, opt)),
+    timed('replies', run('twitter/tweets', { query: `to:${handle}`, maxResults: SEARCH }, opt)).catch(e => {
       if (e instanceof Pending || e instanceof OutOfCredits) throw e;
       console.error(e);
       return [];
@@ -51,6 +53,8 @@ async function make(handle, stamp) {
   const [mine, theirs] = await Promise.all([card.photo && photo(card.photo), card.fan?.photo && photo(card.fan.photo)]);
   card.photo = mine || null;
   if (card.fan) card.fan.photo = theirs || null;
+  took.total = Date.now() - t0;
+  card.took = took; // milliseconds, to see which step is slow
   return { card };
 }
 
@@ -69,7 +73,7 @@ export default async function handler(req, res) {
     if (req.method !== 'POST') return json(res, 405, { error: 'Use the button to make a card.' });
     if (!process.env.MINDCASE_API_KEY) return json(res, 503, { error: 'This site is not connected to Mindcase yet.' });
 
-    const key = handle.toLowerCase(), startKey = `start:v2:${key}`, lockKey = `lock:${key}`;
+    const key = handle.toLowerCase(), startKey = `start:v3:${key}`, lockKey = `lock:${key}`;
     if (!(await store.claim(lockKey, 1, 65))) return json(res, 202, { working: true });
     try {
       let stamp = await store.get(startKey);
