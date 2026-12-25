@@ -94,7 +94,7 @@ function show(c,visiting){
  $('you').hidden=!f;$('you').textContent=visiting?`And @${c.handle} is a`:'And you are a';
  $('head').textContent=f?c.title:visiting?`@${c.handle} is one to watch`:'You are one to watch';
  $('why').textContent=(f?'':`We found no recent replies to @${c.handle}, so this pass is all about ${visiting?'them':'you'}. `)+c.line+'.';
- $('best').hidden=!c.best;if(c.best){$('btext').textContent=c.best.text;$('bnum').textContent=`${fmt(c.best.likes)} likes, ${fmt(c.best.replies)} replies, ${fmt(c.best.reposts)} ${c.best.reposts===1?'repost':'reposts'}`}
+ $('best').hidden=!c.best;if(c.best){$('btext').textContent=c.best.text;$('bnum').textContent=`${fmt(c.best.likes)} ${c.best.likes===1?'like':'likes'}, ${fmt(c.best.replies)} ${c.best.replies===1?'reply':'replies'}, ${fmt(c.best.reposts)} ${c.best.reposts===1?'repost':'reposts'}`}
  $('basis').textContent=`Based on the last ${c.checked} posts and replies${f?`, and ${c.heard} ${c.heard===1?'reply':'replies'} people sent ${visiting?'them':'you'}`:''}.`;
  const link=location.origin+'/c/'+encodeURIComponent(c.handle);
  const text=f?`My biggest fan on X is @${f.handle}. Thank you for always showing up!\n\nWho's yours?`:`I'm heading into 2027 as a ${c.title} on X.\n\nWhat are you?`;
