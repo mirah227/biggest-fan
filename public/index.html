@@ -6,7 +6,7 @@
 <style>
 :root{color-scheme:dark;--ink:#2b0611;--panel:#3d0c1b;--paper:#f8ece4;--soft:#dcb9b6;--hot:#ff6a55;--wine:#7d1433;--stamp:#c4203f;
  --r:.704;--p:min(41vw,calc((100dvh - 170px)*var(--r)),470px);--h:calc(var(--p)/var(--r));--top:max(24px,calc((100dvh - 96px - var(--h))/2));--peek:clamp(200px,38vh,360px);--turn:1s cubic-bezier(.5,.05,.2,1)}
-@media(max-width:760px){:root{--r:.62;--p:min(calc(100vw - 36px),calc((100dvh - 186px)*var(--r)));--top:max(20px,calc((100dvh - 150px - var(--h))/2))}}
+@media(max-width:760px){:root{--r:.62;--p:min(calc(100vw - 36px),calc((100dvh - 186px - var(--box,0px))*var(--r)));--top:max(20px,calc((100dvh - 150px - var(--box,0px) - var(--h))/2))}}
 *{box-sizing:border-box;min-width:0}
 html,body{background:var(--ink)}
 body{margin:0;color:var(--paper);font:400 17px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
@@ -103,7 +103,11 @@ body:not(.home) #hero{opacity:0;transform:translateY(-30px);pointer-events:none}
 .home #nav{opacity:0;pointer-events:none;transition:none}
 #next{min-width:172px}
 
-@media(max-width:760px){#nav{bottom:72px}}
+@media(max-width:760px){#nav{bottom:calc(72px + var(--box,0px))}}
+/* points at the badge's "Verify you are human" box, only while that box is showing */
+#tick{position:fixed;z-index:20;right:12px;bottom:calc(24px + var(--boxh,0px));width:300px;max-width:calc(100vw - 24px);padding:13px 18px;border-radius:16px;background:var(--paper);color:var(--ink);font-weight:500;font-size:16px;line-height:1.35}
+#tick::after{content:"";position:absolute;left:26px;top:100%;border:9px solid transparent;border-top-color:var(--paper);border-bottom:0}
+@media(prefers-reduced-motion:no-preference){#tick:not([hidden]){animation:up .4s ease-out}}
 .home #stage{border-bottom:1px solid #74203a}
 .busy #book{animation:sway 1.6s ease-in-out infinite alternate}@keyframes sway{from{rotate:-1.2deg}to{rotate:1.2deg}}
 #hero h1{overflow-wrap:anywhere}#msg{min-height:1.5em;margin-top:14px;color:var(--soft);font-size:16px;text-wrap:balance}#hero #msg{max-width:none;margin:12px auto 0}
@@ -169,6 +173,7 @@ footer{padding:48px 20px 88px;font-size:15px;color:var(--soft);text-align:center
 <details name="faq"><summary>Can I be taken off?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. <a href="https://x.com/Gemcoin20" target="_blank" rel="noopener">Message @Gemcoin20</a> on X and we will remove you.</p></details>
 </section>
 <footer id="foot">2026 edition. Uses public posts only. Just for fun, not a real passport and not made by X.</footer>
+<p id="tick" role="status" hidden></p>
 </main>
 <!-- Mindcase badge: counts a user when a check starts and finishes -->
 <script src="https://api.mindcase.co/badge.js" data-key="d0b7b5988c984886aa9fd3c6f6ef8254" defer></script>
@@ -224,7 +229,7 @@ const seen=()=>step===0?[0]:narrow.matches?[step]:step<3?[1,2]:[3,4];
 // Steps: 0 closed, 1 to 4 the pages, 5 the sharing page.
 function go(s){
  step=s;const home=s===0,end=s===5;document.body.classList.toggle('home',home);
- $('end').hidden=!end;$('stage').hidden=end;$('faq').hidden=$('foot').hidden=!home&&!end;$('hero').inert=!home;$('nav').inert=home;
+ $('end').hidden=!end;$('stage').hidden=end;$('faq').hidden=$('foot').hidden=!home&&!end;$('hero').inert=!home;$('nav').inert=home;if(end&&mineToo)askTick("One last thing: please tick the box below so you're counted.",12000);else if(!home)nudge='';
  scrollTo(0,0);if(end)return;
  const l1=$('l1'),l2=$('l2');
  l1.style.transform=s>0?'rotateY(-180deg)':'translateZ(1.2px)';l2.style.transform=s>2?'translateZ(1.2px) rotateY(-180deg)':'translateZ(.4px)';
@@ -301,12 +306,20 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const busy=on=>{$('go').disabled=on;$('got').textContent=on?'Stamping it now':'Get my passport';document.body.classList.toggle('busy',on)};
 // The badge must never break the page, even if it is blocked or slow to load.
 const count=step=>{try{window.mindcase?.[step]?.()}catch{}};
+// Some visitors get a "Verify you are human" box in the badge. We only look at the badge's size to know it is there, and ask people to tick it.
+let nudge='',nudgeEnds=0,touched=false;
+setInterval(()=>{
+ const f=document.querySelector('iframe[title="Built with Mindcase"]'),h=f?parseFloat(f.style.height)||0:0,open=h>50;
+ if(open&&document.activeElement===f)touched=true;
+ document.documentElement.style.setProperty('--box',open?Math.max(0,h-44)+'px':'0px');document.documentElement.style.setProperty('--boxh',h+'px');
+ const on=open&&!touched&&nudge&&Date.now()<nudgeEnds;if(on&&$('tick').textContent!==nudge)$('tick').textContent=nudge;$('tick').hidden=!on},400);
+const askTick=(text,ms)=>{nudge=text;nudgeEnds=Date.now()+ms};
 const clean=raw=>raw.trim().replace(/^(https?:\/\/)?(www\.|mobile\.)?(x|twitter)\.com\//i,'').replace(/^@/,'').split(/[/?#]/)[0];
 async function find(raw){
  const h=clean(raw);
  if(!/^\w{1,15}$/.test(h)){$('msg').textContent='That does not look like an X handle. Try something like @yourname.';return}
  if($('go').disabled)return;
- busy(true);count('start');
+ busy(true);count('start');askTick("While you wait, please tick the box below so you're counted.",300000);
  const lines=['Reading your 2026. This takes about 30 seconds.','Finding everyone who replied to you...','Counting the loyal ones...','Inking the stamps...','Almost there. Please keep this page open.'];
  let i=0,line=false;$('msg').textContent=lines[0];const t=setInterval(()=>{if(!line)$('msg').textContent=lines[Math.min(++i,4)]},7000);
  let zone='';try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{}
@@ -320,7 +333,7 @@ async function find(raw){
    if(from)go(0);await wait(from?350:120);go(1);$('next').focus({preventScroll:true});return}
   throw Error('This is taking too long. Please try again in a minute.');
  }catch(e){$('msg').textContent=e instanceof TypeError?'Your connection dropped. Please try again.':e.message}
- finally{clearInterval(t);busy(false)}
+ finally{clearInterval(t);busy(false);nudge=''}
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();find($('handle').value)});
 $('handle').addEventListener('input',()=>{if(step===0&&!card)$('own').textContent='@'+(clean($('handle').value).slice(0,15)||'yourhandle')});
