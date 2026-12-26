@@ -18,7 +18,7 @@ const fake = createServer(async (req, res) => {
     { isReply: true, likes: 0, author: who('LoyalOne'), tweetUrl: 'https://x.com/LoyalOne/status/9', tweetText: '@mirah so true https://t.co/a' }, { isReply: true, author: who('mirah') }, { isReply: false, author: who('nobody') }] });
   if (p.query) {
     if (p.query !== 'to:mirah -from:mirah') return send(200, { job_id: 's', status: 'completed', data: [] });
-    const say = (h, i, to = 'mirah') => ({ isReply: true, replyToHandle: to, replyToTweetUrl: 'https://x.com/mirah/status/' + i, tweetUrl: `https://x.com/${h}/status/${i}`, tweetText: '@mirah so true https://t.co/a', author: who(h) });
+    const say = (h, i, to = 'mirah') => ({ isReply: true, replyToHandle: to, replyToTweetUrl: 'https://x.com/mirah/status/' + i, tweetUrl: `https://x.com/${h}/status/${i}`, tweetText: '@mirah so true https://t.co/a', postedDate: `2026-12-0${i}T10:00:00Z`, author: who(h) });
     return send(200, { job_id: 's', status: 'completed', data: [say('LoyalOne', 1), say('LoyalOne', 2), say('LoyalOne', 3), say('LoyalOne', 9), ...[4, 4, 4].map(i => say('chatty', i)), ...[5, 6, 7, 8, 9].map(i => say('stranger', i, 'someoneelse'))] });
   }
   if (p.inputs === 'ghost') return send(200, { job_id: 't', status: 'completed', data: [] });
@@ -42,6 +42,20 @@ test('finds the person who replies across the most posts', async () => {
   assert.deepEqual(r.card.fan.proof[0], { url: 'https://x.com/LoyalOne/status/1', text: 'so true' });
   assert.equal(r.card.best.text, 'Post 5 & more'); assert.equal(calls.length, 2);
 });
+test('top fans, receipts and reply back', async () => {
+  const { card: c } = await get('mirah');
+  assert.deepEqual(c.fans.map(f => f.handle), ['LoyalOne', 'chatty']);
+  assert.deepEqual([c.fan.days, c.fan.first, c.fan.score], [4, '2026-12-01', 80]);
+  assert.equal(c.fan.back, null); // none of their own replies were seen, so we do not judge
+});
+test('someone who opts out disappears and the next fan moves up', async () => {
+  process.env.BLOCKED_HANDLES = 'loyalone'; const r = await get('mirah'); process.env.BLOCKED_HANDLES = '';
+  assert.equal(r.card.fan.handle, 'chatty'); assert.doesNotMatch(JSON.stringify(r.card), /LoyalOne/);
+});
+test('challenge link keeps the answer hidden', async () => {
+  const s = await hit(share, '/api/share?lock=1&h=mirah', 'GET');
+  assert.match(s.body, /Who is @mirah&#39;s biggest fan/); assert.match(s.body, /lock=1/); assert.doesNotMatch(s.body, /LoyalOne/);
+});
 test('looks under posts when the search is empty', async () => { const r = await get('olduser'); assert.equal(r.card.fan.handle, 'LoyalOne'); assert.equal(r.card.fan.posts, 4); });
 test('a repeat visit costs nothing', async () => { calls = []; await get('MIRAH'); assert.equal(calls.length, 0); });
 test('a small account gets the other card', async () => { const r = await get('quiet'); assert.equal(r.card.fan, null); assert.ok(r.card.title); assert.ok(r.card.best); });
@@ -51,7 +65,7 @@ test('opening a link never spends credits', async () => { calls = []; assert.equ
 test('empty balance shows a clear message', async () => { broke = true; const r = await get('poor'); broke = false; assert.equal(r.status, 503); assert.match(r.error, /out of cards/); });
 test('shared page and picture', async () => {
   const s = await hit(share, '/api/share?h=mirah', 'GET'); assert.match(s.body, /biggest fan is @LoyalOne/); assert.match(s.body, /site\.test\/api\/image\?h=mirah/);
-  for (const h of ['mirah', 'quiet', 'mirah&save=1', 'quiet&save=1']) { const i = await hit(image, '/api/image?h=' + h, 'GET'); assert.equal(i.status, 200); await writeFile(`/tmp/${h}.png`, i.body); }
+  for (const h of ['mirah', 'quiet', 'mirah&save=1', 'quiet&save=1', 'mirah&lock=1']) { const i = await hit(image, '/api/image?h=' + h, 'GET'); assert.equal(i.status, 200); await writeFile(`/tmp/${h}.png`, i.body); }
 });
 test('one network cannot drain the credits', async () => { let last; for (let i = 0; i < 9; i++) last = await get('user' + i); assert.equal(last.status, 429); });
 test.after(() => fake.close());

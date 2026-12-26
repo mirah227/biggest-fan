@@ -1,8 +1,11 @@
 {
-  "rewrites": [{ "source": "/c/:handle", "destination": "/api/share?h=:handle" }],
+  "rewrites": [
+    { "source": "/c/:handle", "destination": "/api/share?h=:handle" },
+    { "source": "/u/:handle", "destination": "/api/share?h=:handle&lock=1" }
+  ],
   "functions": {
     "api/card.js": { "maxDuration": 60 },
     "api/share.js": { "includeFiles": "public/index.html" },
-    "api/image.js": { "includeFiles": "node_modules/@fontsource/{archivo,mr-dafoe}/files/*-latin-{400,500}-normal.woff" }
+    "api/image.js": { "includeFiles": "node_modules/@fontsource/archivo/files/archivo-latin-{500,800}-normal.woff" }
   }
 }

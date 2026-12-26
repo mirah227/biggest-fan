@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from '@vercel/og';
 import * as store from '../lib/store.js';
-import { cleanHandle, query, blocked, cardKey } from '../lib/http.js';
+import { cleanHandle, query, blocked, cardKey, visible } from '../lib/http.js';
 
 const font = f => readFile(join(process.cwd(), 'node_modules/@fontsource', f));
 const el = (type, style, ...children) => ({ type, props: { style: { display: 'flex', ...style }, children: children.length > 1 ? children : children[0] } });
@@ -21,14 +21,19 @@ function tally(count, height, color) {
 }
 const face = (p, w, h, radius) => p.photo
   ? { type: 'img', props: { src: p.photo, width: w, height: h, style: { objectFit: 'cover', borderRadius: radius } } }
-  : el('div', { width: w, height: h, borderRadius: radius, background: WINE, color: PAPER, fontSize: Math.min(w, h) * 0.72, fontFamily: 'Dafoe', alignItems: 'center', justifyContent: 'center' }, [...p.handle][0].toUpperCase());
-const big = (text, size, extra) => el('div', { fontFamily: 'Dafoe', lineHeight: 1.05, fontSize: size, ...extra }, text);
+  : letter([...p.handle][0].toUpperCase(), w, h, radius);
+const letter = (t, w, h, radius) => el('div', { width: w, height: h, borderRadius: radius, background: WINE, color: PAPER, fontSize: Math.min(w, h) * 0.72, fontWeight: 800, alignItems: 'center', justifyContent: 'center' }, t);
+const big = (text, size, extra) => el('div', { fontWeight: 800, letterSpacing: '-0.04em', lineHeight: 1.05, fontSize: size, ...extra }, text);
+// Rough letter widths, so long handles never run off the picture.
+const wideness = t => [...t].reduce((w, c) => w + (/[WMwm@]/.test(c) ? 0.93 : /[A-Z0-9_]/.test(c) ? 0.69 : 0.59), 0);
+const fit = (text, width, max) => Math.min(max, Math.floor(width / wideness(text)));
+const many = (c, one, more) => `${c} ${c === 1 ? one : more}`;
 const facts = c => ({
   fan: c.fan, who: c.fan || c,
   over: c.fan ? `@${c.handle}'s biggest fan is` : `@${c.handle} goes into 2027 as a`,
   name: c.fan ? `@${c.fan.handle}` : c.title,
   marks: c.fan ? c.fan.replies : c.checked,
-  count: c.fan ? `${c.fan.replies} ${c.fan.replies === 1 ? 'reply' : 'replies'} on recent posts` : `${c.checked} ${c.checked === 1 ? 'post' : 'posts'} and still going`,
+  count: c.fan ? `${many(c.fan.replies, 'reply', 'replies')}, fan score ${c.fan.score}` : `${many(c.checked, 'post', 'posts')} and still going`,
 });
 
 /** Wide picture for link previews. */
@@ -39,28 +44,45 @@ export function wide(card) {
     el('div', { flexDirection: 'column', justifyContent: 'space-between', width: 700, padding: '56px 56px 52px' },
       el('div', { flexDirection: 'column' },
         el('div', { fontSize: 32, color: SOFT }, f.over),
-        big(f.name, f.name.length > 13 ? 92 : 118, { marginTop: 10 }),
-        el('div', { marginTop: 30 }, tally(f.marks, f.marks > 15 ? 58 : 80, HOT)),
+        big(f.name, f.fan ? fit(f.name, 588, 96) : 84, { marginTop: 12 }),
+        el('div', { marginTop: 34 }, tally(f.marks, f.marks > 15 ? 58 : 80, HOT)),
         el('div', { fontSize: 32, marginTop: 20 }, f.count)),
-      big(f.fan ? "Who's yours?" : 'What are you?', 62, { color: HOT })));
+      big(f.fan ? "Who's yours?" : 'What are you?', 48, { color: HOT })));
 }
-/** Tall picture people save and post: the pass itself. */
+/** Wide picture for a challenge link: the answer stays hidden. */
+export function locked(card) {
+  return el('div', { width: 1200, height: 630, background: INK, color: PAPER, fontFamily: 'Archivo', fontWeight: 500 },
+    letter('?', 500, 630, 0),
+    el('div', { flexDirection: 'column', justifyContent: 'space-between', width: 700, padding: '56px 56px 52px' },
+      el('div', { flexDirection: 'column' },
+        big('Who is', 84), big(`@${card.handle}'s`, fit(`@${card.handle}'s`, 588, 84), { color: HOT }), big('biggest fan?', 84)),
+      el('div', { fontSize: 34 }, 'Open to see, then find yours.')));
+}
+/** Tall picture people save and post: the pass, with the rest of the top five. */
 export function tall(card) {
-  const f = facts(card);
+  const f = facts(card), rest = (card.fans || []).slice(1);
+  const row = (p, i) => el('div', { width: 385, alignItems: 'center', marginTop: 18 },
+    el('div', { width: 34, fontSize: 28, fontWeight: 800, color: WINE }, String(i + 2)),
+    face(p, 64, 64, 32),
+    el('div', { flexDirection: 'column', marginLeft: 14 },
+      el('div', { fontSize: fit(`@${p.handle}`, 262, 27), fontWeight: 800 }, `@${p.handle}`),
+      el('div', { fontSize: 23 }, many(p.replies, 'reply', 'replies'))));
   return el('div', { width: 1080, height: 1350, background: INK, color: INK, fontFamily: 'Archivo', fontWeight: 500, flexDirection: 'column', alignItems: 'center' },
-    el('div', { width: 72, height: 96, background: HOT }),
+    el('div', { width: 72, height: 76, background: HOT }),
     el('div', { width: 122, height: 34, borderRadius: 10, background: '#c9a9a0', marginTop: -4, marginBottom: -16 }),
-    el('div', { flexDirection: 'column', alignItems: 'flex-start', width: 800, background: PAPER, borderRadius: 56, padding: '24px 40px 44px' },
+    el('div', { flexDirection: 'column', alignItems: 'flex-start', width: 860, background: PAPER, borderRadius: 56, padding: '24px 40px 40px' },
       el('div', { width: 160, height: 18, borderRadius: 9, background: INK, alignSelf: 'center', marginBottom: 22 }),
-      face(f.who, 720, 620, 24),
-      el('div', { fontSize: 34, marginTop: 32 }, f.over),
-      big(f.name, f.name.length > 13 ? 92 : 122, { marginTop: 6, color: WINE }),
-      el('div', { marginTop: 32 }, tally(f.marks, f.marks > 20 ? 60 : 76, '#c4203f')),
-      el('div', { fontSize: 32, marginTop: 18 }, f.count)));
+      face(f.who, 780, rest.length ? 500 : 660, 24),
+      el('div', { fontSize: 34, marginTop: 28 }, f.over),
+      big(f.name, fit(f.name, 780, 92), { marginTop: 6, color: WINE }),
+      el('div', { marginTop: 24 }, tally(f.marks, f.marks > 20 ? 54 : 66, '#c4203f')),
+      el('div', { fontSize: 32, marginTop: 14 }, f.count),
+      ...(rest.length ? [el('div', { flexWrap: 'wrap', justifyContent: 'space-between', width: 780, marginTop: 22, paddingTop: 6, borderTop: '2px solid #dcc3b8' }, ...rest.map(row))] : [])));
 }
-export async function render(card, portrait) {
-  const [plain, script] = await Promise.all(['archivo/files/archivo-latin-500-normal.woff', 'mr-dafoe/files/mr-dafoe-latin-400-normal.woff'].map(font));
-  const img = new ImageResponse(portrait ? tall(card) : wide(card), { width: portrait ? 1080 : 1200, height: portrait ? 1350 : 630, fonts: [{ name: 'Archivo', data: plain, weight: 500 }, { name: 'Dafoe', data: script, weight: 400 }] });
+export async function render(card, kind) {
+  const [plain, bold] = await Promise.all([500, 800].map(w => font(`archivo/files/archivo-latin-${w}-normal.woff`)));
+  const up = kind === 'tall';
+  const img = new ImageResponse({ tall, locked, wide }[kind](card), { width: up ? 1080 : 1200, height: up ? 1350 : 630, fonts: [{ name: 'Archivo', data: plain, weight: 500 }, { name: 'Archivo', data: bold, weight: 800 }] });
   return Buffer.from(await img.arrayBuffer());
 }
 export default async function handler(req, res) {
@@ -68,8 +90,7 @@ export default async function handler(req, res) {
     const q = query(req), handle = cleanHandle(q.get('h'));
     const card = handle && !blocked(handle) && (await store.get(cardKey(handle)))?.card;
     if (!card) { res.writeHead(404); return res.end('No card'); }
-    if (card.fan && blocked(card.fan.handle)) card.fan = null;
-    const png = await render(card, Boolean(q.get('save')));
+    const png = await render(visible(card), q.get('save') ? 'tall' : q.get('lock') ? 'locked' : 'wide');
     res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, s-maxage=3600', ...(q.get('save') ? { 'Content-Disposition': 'attachment; filename="biggest-fan.png"' } : {}) });
     res.end(png);
   } catch (e) { console.error(e); res.writeHead(500); res.end('Could not draw the card'); }

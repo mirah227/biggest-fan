@@ -1,6 +1,6 @@
 # Biggest Fan
 
-Type an X handle and get a card with that person's biggest fan (whoever replies most across their recent posts), a funny title and their best recent post. Accounts with no replies get a recap card instead. Built on the Mindcase X APIs for Break the Feed.
+Type an X handle and get a card with that person's biggest fan (whoever replies most across their recent posts), a funny title and their best recent post. It also shows the top five fans, a fan score, whether they reply back, and a challenge link (`/u/handle`) that hides the answer. Accounts with no replies get a recap card instead. Built on the Mindcase X APIs for Break the Feed.
 
 ## Put it online
 1. Import this GitHub repo at vercel.com. Leave the build settings as they are.

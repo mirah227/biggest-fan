@@ -12,7 +12,6 @@
   },
   "dependencies": {
     "@fontsource/archivo": "^5.3.1",
-    "@fontsource/mr-dafoe": "^5.3.1",
     "@vercel/og": "^0.6.0"
   }
 }

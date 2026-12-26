@@ -1,16 +1,16 @@
 import * as store from '../lib/store.js';
 import { run, Pending, OutOfCredits } from '../lib/mindcase.js';
 import { buildCard, split, pickThreads, repliesTo } from '../lib/score.js';
-import { cleanHandle, query, blocked, cardKey, json } from '../lib/http.js';
+import { cleanHandle, query, blocked, cardKey, visible, json } from '../lib/http.js';
 
 const POSTS = 20, SEARCH = 40, THREADS = 4, REPLIES = 20; // about 3 cents for each new card
 const KEEP = 14 * 24 * 3600;
 
-async function photo(url) {
+async function photo(url, size) {
   try {
     const u = new URL(url);
     if (u.protocol !== 'https:' || u.hostname !== 'pbs.twimg.com') return null;
-    u.pathname = u.pathname.replace(/_(normal|bigger|200x200)(\.\w+)$/, '_400x400$2');
+    u.pathname = u.pathname.replace(/_(normal|bigger|200x200|400x400)(\.\w+)$/, `_${size}x${size}$2`);
     const r = await fetch(u, { signal: AbortSignal.timeout(4000), redirect: 'error' });
     const type = r.headers.get('content-type') || '';
     if (!r.ok || !/^image\/(jpeg|png)$/.test(type)) return null;
@@ -50,9 +50,12 @@ async function make(handle, stamp) {
     heard = results.flatMap(r => r.value || []).filter(r => r.isReply !== false);
   }
   const card = buildCard({ handle, rows, profile, heard });
-  const [mine, theirs] = await Promise.all([card.photo && photo(card.photo), card.fan?.photo && photo(card.fan.photo)]);
+  const [mine, ...theirs] = await Promise.all([
+    card.photo && photo(card.photo, 400),
+    ...card.fans.map((f, i) => f.photo && photo(f.photo, i ? 200 : 400)),
+  ]);
   card.photo = mine || null;
-  if (card.fan) card.fan.photo = theirs || null;
+  card.fans.forEach((f, i) => { f.photo = theirs[i] || null; });
   took.total = Date.now() - t0;
   card.took = took; // milliseconds, to see which step is slow
   return { card };
@@ -66,14 +69,13 @@ export default async function handler(req, res) {
 
     const saved = await store.get(cardKey(handle));
     if (saved) {
-      if (saved.card?.fan && blocked(saved.card.fan.handle)) saved.card.fan = null;
-      return json(res, saved.card ? 200 : 404, saved.card ? { card: saved.card } : { error: saved.problem });
+      return json(res, saved.card ? 200 : 404, saved.card ? { card: visible(saved.card) } : { error: saved.problem });
     }
     if (q.get('saved')) return json(res, 404, { error: 'No saved card' });
     if (req.method !== 'POST') return json(res, 405, { error: 'Use the button to make a card.' });
     if (!process.env.MINDCASE_API_KEY) return json(res, 503, { error: 'This site is not connected to Mindcase yet.' });
 
-    const key = handle.toLowerCase(), startKey = `start:v4:${key}`, lockKey = `lock:${key}`;
+    const key = handle.toLowerCase(), startKey = `start:v5:${key}`, lockKey = `lock:${key}`;
     if (!(await store.claim(lockKey, 1, 65))) return json(res, 202, { working: true });
     try {
       let stamp = await store.get(startKey);
@@ -87,9 +89,8 @@ export default async function handler(req, res) {
         await store.set(startKey, stamp, 3600);
       }
       const out = await make(handle, stamp);
-      if (out.card?.fan && blocked(out.card.fan.handle)) out.card.fan = null;
       await store.set(cardKey(handle), out, out.card ? KEEP : 3600);
-      return json(res, out.card ? 200 : 404, out.card ? { card: out.card } : { error: out.problem });
+      return json(res, out.card ? 200 : 404, out.card ? { card: visible(out.card) } : { error: out.problem });
     } catch (e) {
       if (e instanceof Pending) return json(res, 202, { working: true });
       await store.drop(startKey); // a failed job must not be resumed
