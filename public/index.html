@@ -1,151 +1,264 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Who's your biggest fan on X?</title>
-<meta name="claude:search" content="Biggest fan finder for X. Type a handle and get a deep wine page with an ivory fan pass on a coral lanyard, naming the person who replies most, with tally marks, a fan score, the top five fans, a reply-back check and a challenge link to share.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<!--og--><meta property="og:title" content="Who's your biggest fan on X?"><meta property="og:description" content="Type your X handle and find out who shows up for you."><meta name="twitter:card" content="summary"><!--/og-->
+<html lang="en"><head><meta charset="utf-8"><title>Your year on X, as a passport</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2b0611">
+<!--og--><meta property="og:title" content="Your year on X, as a passport"><meta property="og:description" content="Type your handle and find out who your biggest fan is."><meta property="og:image" content="https://biggest-fan-ten.vercel.app/api/image?home=1&amp;v=6"><meta name="twitter:card" content="summary_large_image"><!--/og-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap">
 <style>
-:root{color-scheme:dark;--ink:#2b0611;--panel:#3d0c1b;--paper:#f8ece4;--soft:#dcb9b6;--hot:#ff6a55;--wine:#7d1433}
+:root{color-scheme:dark;--ink:#2b0611;--panel:#3d0c1b;--paper:#f8ece4;--soft:#dcb9b6;--hot:#ff6a55;--wine:#7d1433;--stamp:#c4203f;
+ --r:.704;--p:min(41vw,calc((100dvh - 170px)*var(--r)),470px);--h:calc(var(--p)/var(--r));--top:max(24px,calc((100dvh - 96px - var(--h))/2));--peek:clamp(200px,38vh,360px);--turn:1s cubic-bezier(.5,.05,.2,1)}
+@media(max-width:760px){:root{--r:.62;--p:min(calc(100vw - 36px),calc((100dvh - 186px)*var(--r)));--top:max(20px,calc((100dvh - 150px - var(--h))/2))}}
 *{box-sizing:border-box;min-width:0}
 html,body{background:var(--ink)}
 body{margin:0;color:var(--paper);font:400 17px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:500;line-height:1.06;letter-spacing:-.035em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1,h2,h3{font-weight:500;line-height:1.06;letter-spacing:-.035em;margin:0;text-wrap:balance}
 p{margin:0}[hidden]{display:none!important}
-button,.btn{font:500 16px/1.2 Onest,sans-serif;letter-spacing:-.01em;min-height:52px;padding:14px 24px;border:0;border-radius:999px;background:var(--hot);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:background .2s}
+button,.btn{text-decoration:none;font:500 16px/1.2 Onest,sans-serif;letter-spacing:-.01em;min-height:52px;padding:14px 24px;border:0;border-radius:999px;background:var(--hot);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .2s}
 button:hover,.btn:hover{background:#ff8573}button:disabled{opacity:.7;cursor:wait}
 :focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 .quiet{background:#5a1429;color:var(--paper)}.quiet:hover{background:#74203a}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .ic{width:20px;height:20px;flex:none;margin-left:10px;transition:transform .2s ease-out}button:hover .ic,.btn:hover .ic{transform:translateX(3px)}
-</style></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-go" viewBox="0 0 24 24" fill="none"><path d="M18.5 12L4.99997 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24" fill="none"><path d="M3 21L10.5484 13.4516M21 3L13.4516 10.5484M13.4516 10.5484L8 3H3L10.5484 13.4516M13.4516 10.5484L21 21H16L10.5484 13.4516" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
-<symbol id="i-save" viewBox="0 0 24 24" fill="none"><path d="M16.9504 12.1817C17.1981 12.814 16.5076 13.5726 15.1267 15.0899C13.6702 16.6902 12.9201 17.4904 12 17.5C11.0799 17.4904 10.3298 16.6902 8.87331 15.0899C7.49239 13.5726 6.80193 12.814 7.04964 12.1817C7.05868 12.1586 7.06851 12.1359 7.0791 12.1135C7.34928 11.542 8.24477 11.5029 10 11.5002V4.99998C10 4.53501 10 4.30253 10.0511 4.11179C10.1898 3.59414 10.5941 3.1898 11.1118 3.05111C11.3025 3 11.535 3 12 3C12.4649 3 12.6974 3 12.8882 3.05111C13.4058 3.1898 13.8102 3.59414 13.9489 4.11179C14 4.30253 14 4.53501 14 4.99998V11.5002C15.7552 11.5029 16.6507 11.542 16.9209 12.1135C16.9315 12.1359 16.9413 12.1586 16.9504 12.1817Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M5.00006 21H19.0001" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
-<symbol id="i-dare" viewBox="0 0 24 24" fill="none"><path d="M2.5 20.4998C2.78417 16.8055 5.8 13.719 9.50082 13.5376C9.81335 13.5222 10.1446 13.5094 10.5 13.4996L11.495 13.566C11.8368 13.5888 12.1723 13.6342 12.5 13.7008" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><circle cx="10.5" cy="6.49963" r="4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M17.5141 21.4754H17.5016M15.5 15.9996C15.5 14.8951 16.3954 13.9996 17.5 13.9996C18.6046 13.9996 19.5 14.8951 19.5 15.9996C19.5 16.7567 19.0793 17.4156 18.459 17.7552C17.9745 18.0204 17.5 18.4473 17.5 18.9996M17.5266 21.4754C17.5266 21.4892 17.5154 21.5004 17.5016 21.5004C17.4878 21.5004 17.4766 21.4892 17.4766 21.4754C17.4766 21.4616 17.4878 21.4504 17.5016 21.4504C17.5154 21.4504 17.5266 21.4616 17.5266 21.4754Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
-<symbol id="i-copy" viewBox="0 0 24 24" fill="none"><path d="M10 13.229C10.1416 13.4609 10.3097 13.6804 10.5042 13.8828C11.7117 15.1395 13.5522 15.336 14.9576 14.4722C15.218 14.3121 15.4634 14.1157 15.6872 13.8828L18.9266 10.5114C20.3578 9.02184 20.3578 6.60676 18.9266 5.11718C17.4953 3.6276 15.1748 3.62761 13.7435 5.11718L13.03 5.85978" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M10.9703 18.14L10.2565 18.8828C8.82526 20.3724 6.50471 20.3724 5.07345 18.8828C3.64218 17.3932 3.64218 14.9782 5.07345 13.4886L8.31287 10.1172C9.74413 8.62761 12.0647 8.6276 13.4959 10.1172C13.6904 10.3195 13.8584 10.539 14 10.7708" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></symbol>
-<symbol id="i-open" viewBox="0 0 24 24" fill="none"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 4V20M20 12H4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
-</svg>
-<style>
-main{max-width:1120px;margin:auto;padding:0 20px 72px}
-.result{align-items:start}.result>div:last-child{padding-top:36px}.stage{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(32px,7vw,96px);align-items:center;min-height:min(760px,92vh)}
-.result .hang{position:sticky;top:0;margin:0 auto}.hang{align-self:start;transform-origin:50% 0;max-width:380px;width:100%;margin:auto}
-.strap{width:34px;height:84px;margin:auto;background:var(--hot)}
-.clip{width:58px;height:16px;border-radius:5px;margin:-2px auto -8px;background:#c9a9a0;position:relative}
-.pass{background:var(--paper);color:var(--ink);border-radius:28px;padding:26px 18px 22px;position:relative}
-.pass::before{content:"";position:absolute;top:9px;left:50%;width:76px;height:9px;margin-left:-38px;border-radius:9px;background:var(--ink)}
-.face{display:grid;place-items:center;width:100%;aspect-ratio:1/.92;border-radius:12px;object-fit:cover;background:var(--wine);color:var(--paper);overflow:hidden;font:500 min(42vw,190px)/1 Onest,sans-serif}
-.pass p{font-size:16px;line-height:1.3}
-.tag{container-type:inline-size}#name{font-size:min(50px,calc(100cqi/(var(--n,9.4)*.68)));margin:4px 0 0;color:var(--wine)}
-#tally{display:block;height:46px;width:100%;margin-top:16px}
-.drop{animation:drop .7s cubic-bezier(.16,1,.3,1)}@keyframes drop{0%{transform:translateY(-70%) rotate(7deg)}55%{transform:rotate(-2.5deg)}100%{transform:none}}
-.spin{animation:sway 1.8s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-h1{font-size:clamp(33px,9.2vw,78px)}h3{font-size:22px;letter-spacing:-.02em}.lead{font-size:19px;color:var(--soft);margin-top:20px;max-width:32em}
-form{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;max-width:520px}
-.field{flex:1 1 220px;display:flex;align-items:center;background:var(--panel);border:1px solid #b06a78;border-radius:999px;padding-left:20px}.field:focus-within{outline:3px solid var(--paper);outline-offset:2px}
-.field input{flex:1;border:0;outline:0;background:none;color:var(--paper);font:500 17px Onest,sans-serif;height:52px;padding:0 16px 0 2px}.field input::placeholder{color:#d3a3a8}
-#msg{margin-top:14px;min-height:1.5em}
-#said{list-style:none;margin:6px 0 0;padding:0}#said a{display:block;color:var(--paper);font-size:18px;line-height:1.4;padding:10px 0;text-decoration:underline;text-decoration-color:var(--hot);text-underline-offset:4px;overflow-wrap:anywhere}#said a:hover{color:var(--hot)}
-#name a{color:inherit;text-decoration:none}
-.part{margin-top:36px}.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-#facts{font-size:clamp(22px,2.7vw,28px);line-height:1.35;letter-spacing:-.02em;margin-top:10px;text-wrap:pretty}#facts b{font-weight:500;color:var(--hot)}
-#top{list-style:none;margin:10px 0 0;padding:0}#top li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #74203a}#top b{width:1.2em;font-size:20px}#top .pic{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--wine);display:grid;place-items:center;font-weight:500;font-size:22px}#top a{color:var(--paper);font-weight:500;text-decoration:none;overflow-wrap:anywhere;flex:1;padding:12px 0}#top a:hover{color:var(--hot)}#top span{color:var(--soft);font-size:16px;flex:none}
-#best{border-top:1px solid #74203a;border-bottom:1px solid #74203a;padding:20px 0;margin-top:28px}
-.home{display:flex;flex-direction:column;align-items:center;text-align:center;gap:52px;min-height:0;padding-top:clamp(56px,11vh,120px);position:relative;isolation:isolate}
-.home::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='120'%3E%3Cpath d='M20 34L19 74M34 34L32 74M48 34L47 74M62 34L60 74M10 68L72 40M100 34L99 74M114 34L112 74M128 34L127 74' fill='none' stroke='%23420f20' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 50% 0;-webkit-mask-image:linear-gradient(transparent 25%,#000 85%);mask-image:linear-gradient(transparent 25%,#000 85%)}
-.home .lead{margin-inline:auto;text-wrap:balance}#peek{overflow-wrap:anywhere}#faq{border-top:1px solid transparent}.home+#faq{margin-top:0;padding-top:64px;position:relative}.home+#faq::before{content:"";position:absolute;top:0;left:50%;width:100vw;margin-left:-50vw;border-top:1px solid #74203a}.home form{margin-inline:auto}.home #ask,.home>div:last-child{width:100%}
-.home .hang{order:2;margin:0;align-self:center;max-width:340px;height:clamp(230px,36vh,292px);overflow:hidden;text-align:left}.home .strap,.home .clip{display:none}
-.home .hang.spin{overflow:visible;clip-path:inset(-40px -60px 0)}
-#faq{max-width:680px;margin:72px auto 0}#faq h2{font-size:clamp(28px,4.4vw,40px);text-align:center;margin-bottom:20px}#faq details{border-bottom:1px solid #74203a}#faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:14px 0;font-weight:500;font-size:18px;cursor:pointer;list-style:none}#faq summary::-webkit-details-marker{display:none}#faq summary .ic{transition:transform .2s}#faq [open] summary .ic{transform:rotate(45deg)}#faq details p{color:var(--soft);padding:0 32px 20px 0}
-@media(max-width:760px){.result>div:last-child{padding-top:0}.stage{grid-template-columns:minmax(0,1fr);gap:32px;min-height:0;padding-bottom:16px}.hang{max-width:310px}.strap{height:44px}.result .hang{position:static}.home{padding-top:44px;padding-bottom:0;gap:40px}.home .hang{max-width:290px;height:218px}.home form{flex-direction:column}.home .field{flex:none}#go{width:100%}.acts .btn,.acts button{flex:1 1 100%}}
-</style>
+#back .ic{margin:0;transform:scaleX(-1)}#back:hover .ic{transform:scaleX(-1) translateX(3px)}#back{width:52px;padding:0}
+
+/* first screen */
+#stage{position:relative;height:100dvh;min-height:560px;overflow:clip;perspective:2200px;perspective-origin:50% 45%}
+#hero{position:relative;z-index:2;text-align:center;padding:clamp(44px,9vh,92px) 20px 0;max-width:820px;margin:auto;transition:opacity .35s,transform .5s}
+#hero h1{font-size:clamp(38px,6.4vw,74px)}
+#hero p{color:var(--soft);font-size:18px;margin:18px auto 0;max-width:34ch}
+form{display:flex;gap:10px;max-width:520px;margin:26px auto 0}
+.field{flex:1;display:flex;align-items:center;background:var(--panel);border:1px solid #a5566a;border-radius:999px;padding:0 20px;color:var(--soft)}
+.field:focus-within{outline:3px solid var(--paper);outline-offset:2px}
+input{all:unset;text-align:left;flex:1;height:52px;color:var(--paper);font:500 17px Onest,sans-serif;padding-left:2px}
+#note{font-size:14px!important;margin-top:12px!important}
+@media(max-width:520px){form{flex-direction:column}form button{width:100%}.field{flex:none}#hero p{font-size:17px}}
+body:not(.home) #hero{opacity:0;transform:translateY(-30px);pointer-events:none}
+
+@media(max-width:520px) and (max-height:720px){:root{--peek:max(90px,calc(100dvh - 450px))}#hero{padding-top:30px}#hero h1{font-size:34px}#hero p{margin-top:12px;font-size:16px}form{margin-top:18px}}
+.field span{flex:none}
+/* the book. Its box is the right-hand page, so the spine is its left edge. */
+#book{position:absolute;left:50%;top:var(--top);width:var(--p);height:var(--h);margin-left:calc(var(--p)/-2);transform-origin:50% 0;transform-style:preserve-3d;transform:translateX(var(--x,0px));transition:transform var(--turn)}
+.home #book{transform:translateY(calc(100dvh - var(--top) - var(--peek))) scale(.86) rotate(-3deg)}
+.home.busy #book{transform:translateY(calc(100dvh - var(--top) - 26px - var(--peek))) scale(.86) rotate(-1deg)}
+.leaf{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:0 50%;transition:transform var(--turn)}
+.leaf.turned{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px 16px 16px 4px;overflow:hidden;container-type:size;background:var(--paper);color:var(--ink)}
+.face.bk{transform:rotateY(180deg);border-radius:16px 4px 4px 16px}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(43,6,17,.3),rgba(43,6,17,.07) 5%,transparent 13%)}
+.face.bk::after{background:linear-gradient(270deg,rgba(43,6,17,.3),rgba(43,6,17,.07) 5%,transparent 13%)}
+.board{position:absolute;inset:-7px -8px -7px 0;border-radius:4px 20px 20px 4px;background:#64102a url(/leather.jpg) 0 0/380px;transform:translateZ(-2px)}
+.board.l{inset:-7px 0 -7px -8px;border-radius:20px 4px 4px 20px;transform:rotateY(180deg) translateZ(-1px);backface-visibility:hidden}
+.ribbon{position:absolute;left:14%;bottom:-44px;width:22px;height:60px;background:var(--hot);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);transform:translateZ(-3px)}
+/* cover */
+.cover{inset:-7px -8px -7px 0;border-radius:4px 20px 20px 4px;background:#64102a url(/leather.jpg) 0 0/380px;color:var(--paper);text-align:center}
+.cover::after{background:linear-gradient(90deg,rgba(20,0,8,.5),rgba(255,210,210,.1) 3.5%,rgba(20,0,8,.42) 6%,transparent 10%),radial-gradient(90% 60% at 72% 12%,rgba(255,220,214,.17),transparent)}
+.cover .in{position:absolute;inset:0;padding:11cqw 8cqw 9cqw 12cqw;display:flex;flex-direction:column;align-items:center}
+.cover b{font-weight:500;letter-spacing:-.045em;line-height:1;font-size:17.5cqw}
+.cover small{font-size:4.6cqw;margin-top:2.6cqw}
+.cover svg{width:58cqw;margin:auto}
+.cover .own{font-size:5cqw;font-weight:500;letter-spacing:-.01em}
+
+/* pages: 1em is 4% of the page width, so they scale as one piece */
+.pg{position:absolute;inset:0;font-size:4cqw;line-height:1.4;padding:1.9em 1.9em 1.6em;display:flex;flex-direction:column;z-index:1}
+.pg h2{font-size:2.3em;color:var(--wine)}
+.guil{position:absolute;inset:0;width:100%;height:100%}
+.lab{display:block;font-size:.86em;color:#6d3a47;line-height:1.3}
+.val{display:block;font-weight:500;font-size:1.12em;line-height:1.25;letter-spacing:-.015em;overflow-wrap:anywhere}
+.fine{font-size:.86em;color:#6d3a47}
+.face-pic{display:block;background:#f1ddd2;border-radius:.5em;object-fit:cover}
+.idtop{display:flex;justify-content:space-between;font-weight:500;font-size:1.12em;padding-bottom:.7em;border-bottom:1px solid #cda79f;margin-bottom:1.2em}
+.idrow{display:grid;grid-template-columns:41% 1fr;gap:1.3em}
+.idrow .face-pic{width:100%;aspect-ratio:4/5}
+.stack{display:flex;flex-direction:column;justify-content:space-between;gap:.7em}
+.mrz{margin:auto -1.9em 0;padding:1em 1.9em 0;border-top:1px solid #cda79f;font-weight:500;font-size:.92em}
+.mrz div{display:flex;justify-content:space-between;line-height:1.55}.mrz i{font-style:normal;width:1ch;text-align:center}
+.ttl{margin-top:1.3em}
+.stamps{flex:1;min-height:0;width:calc(100% + 1.2em);margin:.7em -.6em}
+.over{font-size:1.2em}
+.name{font-weight:500;letter-spacing:-.045em;line-height:1.05;color:var(--wine);white-space:nowrap}
+.visa{position:relative;margin:.9em 0 0;flex:1;min-height:0}
+.visa .face-pic{height:100%;width:66%;object-position:50% 25%}
+.visa svg{position:absolute;right:-1.1em;bottom:-.6em;width:56%}
+.rest{list-style:none;margin:1.3em 0 0;padding:.9em 0 0;border-top:1px solid #cda79f;display:grid;grid-template-columns:1fr 1fr;gap:.7em 1em}
+.rest li{display:flex;align-items:center;gap:.55em;font-weight:500;letter-spacing:-.02em}
+.rest img{width:2.5em;height:2.5em;border-radius:50%}
+.rest span{white-space:nowrap}.rest img{flex:none}
+.post{position:relative;margin-top:1.3em;padding:1.3em 1.3em 1.4em;border:1px solid #cda79f;border-radius:.7em;background:#fdf6f1}
+.post q{quotes:none;text-wrap:balance;display:block;font-size:1.95em;line-height:1.16;letter-spacing:-.025em;font-weight:500;padding-right:1.2em}
+.post .fine{margin-top:1em;max-width:62%}
+.post svg{position:absolute;right:-.7em;bottom:-2.6em;width:40%}
+.decl{margin-top:auto;padding-top:1.1em;border-top:1px solid #cda79f}
+.decl h3{font-size:1.5em;color:var(--wine);margin-bottom:.45em}.decl p{font-size:1.12em}
+
+/* ink lands when a page opens */
+.st{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ .wait .st{opacity:0}
+ .on .st{animation:slam .32s cubic-bezier(.3,0,.3,1) both;animation-delay:calc(var(--i,0)*45ms + .5s)}
+ .on .pop{animation:up .5s ease-out both;animation-delay:calc(var(--i)*.13s + .35s)}
+ @keyframes slam{from{opacity:0;scale:1.7}70%{opacity:1;scale:.95}}
+ @keyframes up{from{opacity:0;translate:0 14px}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#nav{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:10px;z-index:5;transition:opacity .4s .5s}
+.home #nav{opacity:0;pointer-events:none;transition:none}
+#next{min-width:172px}
+
+@media(max-width:760px){#nav{bottom:72px}}
+.home #stage{border-bottom:1px solid #74203a}
+.busy #book{animation:sway 1.6s ease-in-out infinite alternate}@keyframes sway{from{rotate:-1.2deg}to{rotate:1.2deg}}
+#hero h1{overflow-wrap:anywhere}#msg{min-height:1.5em;margin-top:14px;color:var(--soft);font-size:16px;text-wrap:balance}#hero #msg{max-width:none;margin:12px auto 0}
+.link{background:none;color:var(--paper);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:10px 14px}.link:hover{background:none;color:var(--hot)}
+.letter{display:grid!important;place-items:center;background:var(--wine);color:var(--paper);font-weight:500}
+.pg .name a{color:inherit;text-decoration:none}.pg .name a:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.12em}
+.clamp{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post q{overflow-wrap:anywhere}
+
+input::placeholder{color:#d3a3a8;opacity:1}
+.rest .letter{flex:none;width:2.5em;height:2.5em;border-radius:50%}
+@media(max-height:560px) and (orientation:landscape){.home #book{visibility:hidden}#hero{padding-top:34px}#hero h1{font-size:44px}:root{--p:260px;--top:20px}#stage{height:auto;min-height:max(100dvh,500px)}.home #stage{min-height:100dvh}}
+
+/* after the last page */
+#end{max-width:1020px;margin:auto;padding:clamp(28px,6vh,64px) 20px 0}
+.top2{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(28px,6vw,72px);align-items:center}
+#shot{display:block;width:100%;aspect-ratio:4/5;border-radius:18px;background:var(--panel)}
+#end h1{font-size:clamp(34px,4.6vw,54px);overflow-wrap:anywhere}#end .txt{color:var(--soft);margin:14px 0 0;font-size:18px;max-width:36ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+#end form{margin:24px 0 0}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(28px,6vw,72px);margin-top:64px;padding-top:44px;border-top:1px solid #74203a}
+.more h3{font-size:24px}.more .big{font-size:clamp(21px,2.4vw,26px);line-height:1.35;letter-spacing:-.02em;margin-top:10px;text-wrap:pretty}.more .big b{font-weight:500;color:var(--hot)}
+.small{font-size:15px;color:var(--soft);margin-top:14px}
+.more ol,.more ul{list-style:none;margin:10px 0 0;padding:0}
+.more ol li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #74203a}.more ol b{width:1.2em;font-weight:500;font-size:20px}.more ol .pic{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;font-size:22px}.more ol a{color:var(--paper);font-weight:500;text-decoration:none;overflow-wrap:anywhere;flex:1;padding:12px 0}.more ol a:hover{color:var(--hot)}.more ol span{color:var(--soft);font-size:16px;flex:none}
+.more ul a{display:block;color:var(--paper);font-size:18px;line-height:1.4;padding:10px 0;text-decoration:underline;text-decoration-color:var(--hot);text-underline-offset:4px;overflow-wrap:anywhere}.more ul a:hover{color:var(--hot)}
+#other{margin-top:64px;padding-top:44px;border-top:1px solid #74203a}#other h2{font-size:28px}
+@media(max-width:760px){.top2,.more{grid-template-columns:minmax(0,1fr)}.acts>*{flex:1 1 100%}}
+#faq,footer{max-width:680px;margin:0 auto;padding:64px 20px 0}#faq h2{font-size:clamp(28px,4.4vw,40px);text-align:center;margin-bottom:20px}
+#faq details{border-bottom:1px solid #74203a}#faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:14px 0;font-weight:500;font-size:18px;cursor:pointer;list-style:none}#faq summary::-webkit-details-marker{display:none}#faq summary .ic,#faq summary:hover .ic{transition:transform .2s;transform:none}#faq [open] summary .ic{transform:rotate(45deg)}#faq details p{color:var(--soft);padding:0 32px 20px 0}#faq a{color:var(--paper)}
+footer{padding:48px 20px 88px;font-size:15px;color:var(--soft);text-align:center}
+</style></head><body class="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-go" viewBox="0 0 24 24" fill="none"><path d="M18.5 12L4.99997 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none"><path d="M3 21L10.5484 13.4516M21 3L13.4516 10.5484M13.4516 10.5484L8 3H3L10.5484 13.4516M13.4516 10.5484L21 21H16L10.5484 13.4516" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-save" viewBox="0 0 24 24" fill="none"><path d="M16.9504 12.1817C17.1981 12.814 16.5076 13.5726 15.1267 15.0899C13.6702 16.6902 12.9201 17.4904 12 17.5C11.0799 17.4904 10.3298 16.6902 8.87331 15.0899C7.49239 13.5726 6.80193 12.814 7.04964 12.1817C7.05868 12.1586 7.06851 12.1359 7.0791 12.1135C7.34928 11.542 8.24477 11.5029 10 11.5002V4.99998C10 4.53501 10 4.30253 10.0511 4.11179C10.1898 3.59414 10.5941 3.1898 11.1118 3.05111C11.3025 3 11.535 3 12 3C12.4649 3 12.6974 3 12.8882 3.05111C13.4058 3.1898 13.8102 3.59414 13.9489 4.11179C14 4.30253 14 4.53501 14 4.99998V11.5002C15.7552 11.5029 16.6507 11.542 16.9209 12.1135C16.9315 12.1359 16.9413 12.1586 16.9504 12.1817Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M5.00006 21H19.0001" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-dare" viewBox="0 0 24 24" fill="none"><path d="M2.5 20.4998C2.78417 16.8055 5.8 13.719 9.50082 13.5376C9.81335 13.5222 10.1446 13.5094 10.5 13.4996L11.495 13.566C11.8368 13.5888 12.1723 13.6342 12.5 13.7008" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><circle cx="10.5" cy="6.49963" r="4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M17.5141 21.4754H17.5016M15.5 15.9996C15.5 14.8951 16.3954 13.9996 17.5 13.9996C18.6046 13.9996 19.5 14.8951 19.5 15.9996C19.5 16.7567 19.0793 17.4156 18.459 17.7552C17.9745 18.0204 17.5 18.4473 17.5 18.9996M17.5266 21.4754C17.5266 21.4892 17.5154 21.5004 17.5016 21.5004C17.4878 21.5004 17.4766 21.4892 17.4766 21.4754C17.4766 21.4616 17.4878 21.4504 17.5016 21.4504C17.5154 21.4504 17.5266 21.4616 17.5266 21.4754Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none"><path d="M10 13.229C10.1416 13.4609 10.3097 13.6804 10.5042 13.8828C11.7117 15.1395 13.5522 15.336 14.9576 14.4722C15.218 14.3121 15.4634 14.1157 15.6872 13.8828L18.9266 10.5114C20.3578 9.02184 20.3578 6.60676 18.9266 5.11718C17.4953 3.6276 15.1748 3.62761 13.7435 5.11718L13.03 5.85978" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M10.9703 18.14L10.2565 18.8828C8.82526 20.3724 6.50471 20.3724 5.07345 18.8828C3.64218 17.3932 3.64218 14.9782 5.07345 13.4886L8.31287 10.1172C9.74413 8.62761 12.0647 8.6276 13.4959 10.1172C13.6904 10.3195 13.8584 10.539 14 10.7708" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></symbol><symbol id="i-open" viewBox="0 0 24 24" fill="none"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 4V20M20 12H4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+<filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -6 4.75"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
 <main>
-<p id="demo" hidden style="padding-top:14px;font-size:15px;color:var(--soft)"><strong style="color:var(--paper)">This is a design preview. It does not check real accounts yet, so every handle gets the same made-up person.</strong><br> <button class="quiet" id="d1" type="button" style="min-height:44px;padding:8px 16px;font-size:15px">Fan pass</button> <button class="quiet" id="d2" type="button" style="min-height:44px;padding:8px 16px;font-size:15px">Small account pass</button></p>
-<section class="stage home" id="stage">
- <div class="hang" id="award"><div class="strap"></div><div class="clip"></div>
-  <div class="pass"><div class="face" id="face">?</div>
-   <p id="over" style="margin-top:16px">Your biggest fan is</p><div class="tag"><h2 id="name">@somebody</h2></div>
-   <svg id="tally" role="img" aria-label="Tally marks"></svg><p id="count" style="margin-top:8px">One mark for every reply</p></div>
+<div id="stage">
+ <div id="hero"><h1 id="q">Your year on X, as a passport</h1><p id="lead">Type your handle. We'll stamp your 2026 and show you who your biggest fan is.</p>
+  <div id="visit" hidden style="margin-top:22px"><button id="see" type="button">Open the passport<svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button><br><button class="link" id="mine" type="button">Get mine instead</button></div>
+  <div id="ask"><form id="form"><label class="field"><span aria-hidden="true">@</span><input id="handle" name="handle" aria-label="Your X handle" placeholder="yourhandle" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" required></label><button id="go"><span id="got">Get my passport</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button></form>
+  <p id="msg" role="status"></p></div><p id="peek" hidden style="margin:0 auto"><a class="btn link" id="peeka"></a></p></div>
+ <div id="book"></div>
+ <div id="nav"><button class="quiet" id="back" type="button" aria-label="Go back"><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button><button id="next" type="button"><span id="nt">Next page</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button></div>
+</div>
+<section id="end" hidden>
+ <div class="top2"><img id="shot" alt="The picture of this passport"><div><h1 id="eh"></h1><p class="txt" id="et"></p>
+  <div class="acts" id="acts"><a class="btn" id="post" target="_blank" rel="noopener"><span id="postt"></span><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></a><a class="btn quiet" id="save">Save picture<svg class="ic" aria-hidden="true"><use href="#i-save"/></svg></a><a class="btn quiet" id="dare" target="_blank" rel="noopener">Challenge my friends<svg class="ic" aria-hidden="true"><use href="#i-dare"/></svg></a><button class="quiet" id="copy" type="button"><span id="copyt">Copy challenge link</span><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+  <div id="slot"></div><button class="link" id="again" type="button" style="margin:10px 0 0 -14px">Look inside again</button></div></div>
+ <div class="more" id="more">
+  <div id="five"><h3 id="fhead"></h3><ol id="top"></ol><a class="btn quiet" id="post5" target="_blank" rel="noopener" style="margin-top:18px">Post my top fans<svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></a></div>
+  <div><div id="receipts"><h3>The receipts</h3><p class="big" id="facts"></p><p class="small" id="how"></p></div>
+   <div id="mutual" style="margin-top:40px"><h3 id="mhead"></h3><p id="mtext" style="margin-top:8px"></p></div>
+   <div id="proof" style="margin-top:40px"><h3>What they said to <span id="towho">you</span></h3><ul id="said"></ul><a class="btn quiet" id="profile" target="_blank" rel="noopener" style="margin-top:16px"><span id="proft"></span><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg></a></div></div>
  </div>
- <div>
-  <div id="ask"><h1 id="q">Who's your biggest fan on X?</h1>
-   <p class="lead" id="lead">Somebody keeps showing up in your replies. Type your handle to see who.</p><p id="peek" hidden style="margin-top:14px"><a id="peeka" style="color:var(--paper);text-underline-offset:4px;display:inline-block;padding:10px 0"></a></p></div>
-  <div id="result" hidden aria-live="polite">
-   <p id="you" style="font-size:19px;color:var(--soft)"></p>
-   <h2 id="head" style="font-size:clamp(38px,5.6vw,64px);margin-top:4px"></h2>
-   <p id="why" class="lead" style="margin-top:14px"></p>
-   <div class="acts" id="acts"><a class="btn" id="post" target="_blank" rel="noopener"><span id="postt">Post it and tag them</span><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></a><a class="btn quiet" id="save">Save picture<svg class="ic" aria-hidden="true"><use href="#i-save"/></svg></a><a class="btn quiet" id="dare" target="_blank" rel="noopener">Challenge my friends<svg class="ic" aria-hidden="true"><use href="#i-dare"/></svg></a><button class="quiet" id="copy" type="button"><span id="copyt">Copy challenge link</span><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
-   <div id="slot"></div>
-   <div class="part" id="receipts"><h3>The receipts</h3><p id="facts"></p><p id="how" style="font-size:15px;color:var(--soft);margin-top:14px"></p></div>
-   <div class="part" id="mutual"><h3 id="mhead"></h3><p id="mtext" style="margin-top:8px"></p></div>
-   <div class="part" id="five"><h3 id="fhead"></h3><ol id="top"></ol><a class="btn quiet" id="post5" target="_blank" rel="noopener" style="margin-top:18px">Post my top fans<svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></a></div>
-   <div class="part" id="proof"><h3>What they said to <span id="towho">you</span></h3><ul id="said"></ul><a class="btn quiet" id="profile" target="_blank" rel="noopener" style="margin-top:16px"><span id="proft"></span><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg></a></div>
-   <div id="best"><h3>Best recent post</h3><p id="btext" style="font-size:19px;line-height:1.45;margin-top:8px;overflow-wrap:anywhere"></p><p id="bnum" style="margin-top:8px;color:var(--soft)"></p></div>
-   <p id="basis" style="font-size:15px;color:var(--soft);margin-top:16px"></p>
-  </div>
-  <div id="again"><h2 id="yours" hidden style="font-size:28px;margin-top:36px">Check another handle</h2>
-  <form id="form"><label class="field"><span aria-hidden="true" style="color:#d3a3a8">@</span><input id="handle" name="handle" aria-label="Your X handle" placeholder="yourhandle" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" required></label><button id="go"><span id="got">Find my fan</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button></form>
-  <p id="msg" role="status"></p></div>
- </div>
+ <p class="small" id="basis"></p>
+ <div id="other"><h2>Make one for another handle</h2><div id="slot2"></div></div>
 </section>
 <section id="faq"><h2>Good to know</h2>
 <details name="faq"><summary>Do I need to log in?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. You only type your handle. We never ask for your password.</p></details>
-<details name="faq"><summary>How do you pick my biggest fan?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We look at a sample of the public replies people sent you. Whoever replied most comes first. When two people are close, the result can change.</p></details>
-<details name="faq"><summary>Why did I get a card about myself?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We found no recent replies to you, or X did not show us any. Post something, get people talking, and try again another day.</p></details>
+<details name="faq"><summary>How do you pick my biggest fan?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We look at a sample of the public replies people sent you in 2026. Whoever replied most comes first. When two people are close, the result can change.</p></details>
+<details name="faq"><summary>How do you know my busiest day?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We read up to 100 of your posts and replies from across the year and count the days. It is a good guess, not a full count. Times follow the clock of whoever made the passport.</p></details>
+<details name="faq"><summary>Why does my passport have no fan?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We found no replies to you, or X did not show us any. Post something, get people talking, and try again another day.</p></details>
 <details name="faq"><summary>Does it work for private accounts?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. We can only read public posts.</p></details>
-<details name="faq"><summary>Can I be taken off?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. <a href="https://x.com/Gemcoin20" target="_blank" rel="noopener" style="color:var(--paper)">Message @Gemcoin20</a> on X and we will remove you.</p></details>
+<details name="faq"><summary>Can I be taken off?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. <a href="https://x.com/Gemcoin20" target="_blank" rel="noopener">Message @Gemcoin20</a> on X and we will remove you.</p></details>
 </section>
-<footer style="margin-top:56px;font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between">
- <p>New Year 2027 edition. Uses public posts only. Just for fun, not made by X.</p>
-</footer>
+<footer id="foot">2026 edition. Uses public posts only. Just for fun, not a real passport and not made by X.</footer>
 </main>
 <!-- Mindcase badge: counts a user when a check starts and finishes -->
 <script src="https://api.mindcase.co/badge.js" data-key="d0b7b5988c984886aa9fd3c6f6ef8254" defer></script>
 <script>{
-const DEMO=false;
-const $=i=>document.getElementById(i),fmt=v=>new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(v||0);
-// Hand-drawn tally marks, one for each reply.
-const tally=k=>{k=Math.min(k,30);let x=6,d='';for(let i=0;i<k;i++){if(i%5===4){d+=`M${x-62} 36L${x-4} 10`;x+=16}else{d+=`M${x+i%3} 4L${x-(i*7)%4} 42`;x+=14}}const w=Math.max(x,120);$('tally').setAttribute('viewBox',`0 0 ${w} 46`);$('tally').setAttribute('preserveAspectRatio','xMinYMid meet');$('tally').innerHTML=`<path d="${d}" fill="none" stroke="#c4203f" stroke-width="5" stroke-linecap="round"/>`;$('tally').setAttribute('aria-label',k+' tally marks')};
-tally(9);
-const face=p=>{const f=p.photo?Object.assign(new Image(),{src:p.photo,alt:''}):Object.assign(document.createElement('div'),{textContent:p.handle[0].toUpperCase()});f.className='face';f.id='face';$('face').replaceWith(f)};
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const WINE='#7d1433',RED='#c4203f';
+// Fine line pattern behind each page.
+function guil(cx,cy,R,a,b,turns){let s='';for(let k=0;k<4;k++){let d='';for(let i=0;i<=turns*90;i++){const t=i/90*2*Math.PI,r=R*(1-k*.13)*(1+.34*Math.cos(t*a/b+k*.22));d+=(i?'L':'M')+(cx+r*Math.cos(t)).toFixed(1)+' '+(cy+r*Math.sin(t)).toFixed(1)}s+=`<path d="${d}"/>`}
+ let w='';for(let i=0;i<9;i++){let d='';for(let x=0;x<=400;x+=5)d+=(x?'L':'M')+x+' '+(620-i*3.2+7*Math.sin(x/21+i*.42)).toFixed(1);w+=`<path d="${d}"/>`}
+ return`<svg class="guil" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#c4506a" stroke-width=".55" opacity=".33">${s}${w}</g></svg>`}
+const arc=(id,r,up=1)=>up?`<path id="${id}" d="M${-r} 0A${r} ${r} 0 0 1 ${r} 0" fill="none"/>`:`<path id="${id}" d="M${-r} 0A${r} ${r} 0 0 0 ${r} 0" fill="none"/>`;
+const text=(t,s,y=0,x='')=>`<text text-anchor="middle" font-family="Onest" font-weight="500" font-size="${s}" y="${y}" stroke="none" fill="currentColor" ${x}>${t}</text>`;
+const D=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+function stampMap(days){
+ const max=Math.max(...days),top=days.indexOf(max),pos=[[70,56],[200,36],[330,58],[68,276],[202,300],[332,274]],rot=[-10,4,9,8,-5,-11];
+ const shape=i=>[`<rect x="-52" y="-32" width="104" height="64" rx="9"/>`,`<ellipse rx="56" ry="35"/><ellipse rx="50" ry="29" stroke-width="1"/>`,`<path d="M-58 0L-40 -34H40L58 0L40 34H-40Z"/>`][i%3];
+ let j=0;const others=D.map((m,i)=>{if(i===top)return'';const[x,y]=pos[j],a=rot[j++];return`<g transform="translate(${x} ${y}) rotate(${a}) scale(${(.78+.32*days[i]/max).toFixed(2)})"><g class="st" style="--i:${j*2};color:${i%2?WINE:RED}" opacity="${(.5+.45*days[i]/max).toFixed(2)}" fill="none" stroke="currentColor" stroke-width="2.8">${shape(i)}${text(m.slice(0,3),29,5)}${text('2026',13,22)}</g></g>`}).join('');
+ return`<svg class="stamps" viewBox="0 0 400 334" role="img" aria-label="A stamp for each day of the week. ${D[top]} is the biggest."><g filter="url(#ink)">${others}<g transform="translate(200 168) rotate(-8)"><g class="st" style="--i:15;color:${RED}" fill="none" stroke="currentColor" stroke-width="4">${arc('mt',61.5)}${arc('mb',72,0)}<circle r="86" fill="#f8ece4"/><circle r="78" stroke-width="1.4"/><circle r="55" stroke-width="1.4"/>${text(`<textPath href="#mt" startOffset="50%">Busiest day</textPath>`,14)}${text(`<textPath href="#mb" startOffset="50%">On X, 2026</textPath>`,14)}${text(D[top].slice(0,3),46,16)}</g></g></g></svg>`}
+let uid=0;
+const fanStamp=s=>{const a='s'+ ++uid;return`<svg viewBox="-104 -104 208 208" aria-hidden="true"><g transform="rotate(-13)"><g class="st" style="--i:14;color:${RED}" fill="none" stroke="currentColor" stroke-width="4.5"><circle r="95" fill="#f8ece4" stroke="none"/><g filter="url(#ink)"><circle r="94"/><circle r="86" stroke-width="1.6"/><circle r="60" stroke-width="1.6"/>${arc(a,68)}${arc(a+'b',79,0)}${text(`<textPath href="#${a}" startOffset="50%">Biggest fan</textPath>`,17)}${text(`<textPath href="#${a}b" startOffset="50%">Always shows up</textPath>`,15)}${text(s,52,12)}${text('fan score',15,33)}</g></g></g></svg>`};
+const postmark=d=>`<svg viewBox="-100 -62 200 124" aria-hidden="true"><g filter="url(#ink)" transform="rotate(-9)"><g class="st" style="--i:6;color:${WINE}" fill="none" stroke="currentColor" stroke-width="3"><circle cx="-42" r="50"/><circle cx="-42" r="43" stroke-width="1.2"/><g transform="translate(-42 0)">${text(d[0],25,2)}${text(d[1],15,20)}</g>${[-24,-8,8,24].map(y=>`<path d="M12 ${y}q11-8 22 0t22 0t22 0t22 0"/>`).join('')}</g></g></svg>`;
+const wide=t=>[...t].reduce((w,c)=>w+(/[WMwm@]/.test(c)?.93:/[A-Z0-9_]/.test(c)?.69:.59),0);
+
+
+const fmt=v=>new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(v||0),many=(c,one,more)=>`${c} ${c===1?one:more}`;
 const make=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
-const link2=(a,url)=>{if(DEMO){a.href='#';a.onclick=e=>{e.preventDefault();$('msg').textContent='This is a made-up person. On the real site this opens X.'}}else{a.href=url;a.target='_blank';a.rel='noopener'}return a};
-const xurl=h=>'https://x.com/'+encodeURIComponent(h),many=(c,one,more)=>`${c} ${c===1?one:more}`;
-const tweet=(text,url)=>'https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+(DEMO?'':'&url='+encodeURIComponent(url));
-const setName=(t,node)=>{$('name').replaceChildren(node||t);$('name').style.setProperty('--n',Math.max(8,[...t].reduce((w,c)=>w+(/[WMwm@]/.test(c)?1.45:/[A-Z0-9_]/.test(c)?1.08:.92),0)))};
-let dare='';
+const xurl=h=>'https://x.com/'+encodeURIComponent(h),link2=(a,url)=>{a.href=url;a.target='_blank';a.rel='noopener';return a};
+const tweet=(text,url)=>'https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url);
+// Their real photo, or the first letter of their handle when X gave us none.
+const pic=(p,size)=>/^data:image\//.test(p.photo||'')?`<img class="face-pic" src="${esc(p.photo)}" alt="">`:`<div class="face-pic letter"><span style="font-size:${size}em;line-height:1">${esc(p.handle[0].toUpperCase())}</span></div>`;
+const mrz=t=>`<div>${[...t.toUpperCase().replace(/[^A-Z0-9<]/g,'<').padEnd(30,'<').slice(0,30)].map(c=>`<i>${c==='<'?'&lt;':c}</i>`).join('')}</div>`;
+const number=h=>{let n=7;for(const c of h.toLowerCase())n=(n*31+c.charCodeAt(0))%1e6;return'X26 '+String(n).padStart(6,'0').replace(/(...)/,'$1 ')};
+const field=(l,v)=>v?`<div><span class="lab">${l}</span><span class="val clamp">${esc(v)}</span></div>`:'';
+const clock=h=>h===0?'midnight':h===12?'noon':`${h%12||12} ${h<12?'in the morning':h<17?'in the afternoon':h<21?'in the evening':'at night'}`;
+const when=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',o);
+const idPage=c=>guil(300,410,120,7,3,3)+`<div class="pg"><div class="idtop"><span>Passport</span><span>2026</span></div><div class="idrow">${pic(c,5)}<div class="stack">${field('Name',c.name)}${field('Handle','@'+c.handle)}${field('Followers',c.followers==null?'':fmt(c.followers))}${field('On X since',c.joined?when(c.joined+'-15',{month:'long',year:'numeric'}):'')}</div></div><div class="ttl"><span class="lab">Known on X as</span><h2 style="font-size:${Math.min(2.8,20/wide(c.title)).toFixed(2)}em">${esc(c.title)}</h2><p class="over" style="margin-top:.4em">${esc(c.line)}.</p></div><div class="mrz" aria-hidden="true">${mrz('P<X<'+c.handle+'<<'+c.title)}${mrz(number(c.handle)+'<<01JAN26<<31DEC26')}</div></div>`;
+const plainStamp=()=>`<svg class="stamps" viewBox="0 0 400 334" aria-hidden="true"><g filter="url(#ink)" transform="translate(200 160) rotate(-9) scale(1.35)"><g class="st" style="--i:4;color:${RED}" fill="none" stroke="currentColor" stroke-width="4">${arc('mt',61.5)}${arc('mb',72,0)}<circle r="86" fill="#f8ece4"/><circle r="78" stroke-width="1.4"/><circle r="55" stroke-width="1.4"/>${text('<textPath href="#mt" startOffset="50%">Checked in</textPath>',14)}${text('<textPath href="#mb" startOffset="50%">On X</textPath>',14)}${text('2026',38,14)}</g></g></svg>`;
+const yearPage=(c,v)=>{const h=c.habit;if(!h)return guil(200,300,170,5,2,2)+`<div class="pg"><h2>Stamped for 2026</h2>${plainStamp()}<p class="over">${c.followers===undefined?'This passport was made before we added busiest days. Make a new one to see it.':`We found only a few posts from ${v?'@'+esc(c.handle):'you'}, so there is no busiest day yet.`}</p></div>`;
+ const t=D[h.days.indexOf(Math.max(...h.days))];return guil(200,300,170,5,2,2)+`<div class="pg"><h2>${v?`@${esc(c.handle)} is`:'You are'} a ${t} person</h2>${stampMap(h.days)}<p class="over">That's the day ${v?'they':'you'} post the most, usually around ${clock(h.hour)}.</p><p class="fine" style="margin-top:.6em">Based on ${h.read} posts and replies from 2026.</p></div>`};
+const fanPage=(c,v)=>{const f=c.fan,me='@'+esc(c.handle),talk=c.talk?`<p class="fine" style="margin-top:1em">${v?me+' replies':'You reply'} to @${esc(c.talk)} more than anyone else.</p>`:'';
+ if(!f)return guil(90,440,130,9,4,4)+`<div class="pg"><p class="over">${v?me+' is':'You are'}</p><h2 style="font-size:3em">One to watch</h2><div class="visa pop" style="--i:1">${pic(c,8)}</div><p class="over" style="margin-top:1.2em">We found no replies to ${v?'them':'you'} yet, so the biggest fan spot is still open.</p>${talk}</div>`;
+ const n='@'+f.handle,rest=(c.fans||[]).slice(1);
+ return guil(90,440,130,9,4,4)+`<div class="pg"><p class="over pop" style="--i:0">${v?me+"'s":'Your'} biggest fan is</p><div class="name pop" style="--i:1;font-size:${Math.min(3.5,20.6/wide(n)).toFixed(2)}em"><a href="${xurl(f.handle)}" target="_blank" rel="noopener">${esc(n)}</a></div><div class="visa pop" style="--i:2">${pic(f,8)}${fanStamp(f.score)}</div>${rest.length?`<ul class="rest">${rest.map(p=>`<li>${pic(p,1.3)}<span style="font-size:${Math.min(1.05,7/wide('@'+p.handle)).toFixed(2)}em">@${esc(p.handle)}</span></li>`).join('')}</ul>`:''}${talk}</div>`};
+const bestPage=(c,v)=>{const b=c.best,k=b&&[...b.text].length;return guil(310,470,140,8,3,3)+`<div class="pg">${b?`<h2>A post people loved</h2><div class="post"><q style="font-size:${k>110?1.3:k>70?1.55:1.95}em">${esc(b.text)}</q><p class="fine">${fmt(b.likes)} ${b.likes===1?'like':'likes'} and ${fmt(b.replies)} ${b.replies===1?'reply':'replies'}</p>${b.date?postmark([when(b.date,{day:'numeric',month:'short'}),b.date.slice(0,4)]):''}</div>`:`<h2>${v?'More of a talker':'You are more of a talker'}</h2><p class="over" style="margin-top:1em">Everything we read was a reply, so there is no top post to stamp. The conversations count too.</p>`}<div class="decl"><h3>Anything to declare?</h3><p>${esc(c.declare||'Nothing to declare. Have a good trip into 2027.')}</p></div></div>`};
+const cover=h=>{let r='';for(let k=0;k<5;k++){let d='';for(let i=0;i<=540;i++){const t=i/180*2*Math.PI,q=(88-k*4)*(1+.09*Math.cos(t*16/3+k*.3));d+=(i?'L':'M')+(q*Math.cos(t)).toFixed(1)+' '+(q*Math.sin(t)).toFixed(1)}r+=`<path d="${d}"/>`}
+ return`<div class="in"><b>Passport</b><small>My year on X, 2026</small><svg viewBox="-100 -100 200 200" aria-hidden="true" fill="none" stroke="#f8ece4"><g stroke-width=".7" opacity=".85">${r}</g><path stroke-width="8" stroke-linecap="round" d="M-29-33L-33 33M-11-34L-12 34M8-33L9 34M27-34L31 32M-47 19L46-17"/></svg><span class="own" id="own">${esc(h)}</span></div>`};
+
+
+let card=null,mineToo=true,step=0,dare='',at=null;
+const narrow=matchMedia('(max-width:760px)'),blank={handle:'yourhandle',name:'You',title:'Traveller',line:'Not stamped yet',fans:[],fan:null};
+function build(c,v){$('book').innerHTML=`<div class="ribbon"></div><div class="board"></div><div class="face" data-s="4">${bestPage(c,v)}</div><div class="leaf" id="l2"><div class="face" data-s="2">${yearPage(c,v)}</div><div class="face bk" data-s="3">${fanPage(c,v)}</div></div><div class="leaf" id="l1"><div class="board l"></div><div class="face cover" data-s="0">${cover('@'+c.handle)}</div><div class="face bk" data-s="1">${idPage(c)}</div></div>`}
+const seen=()=>step===0?[0]:narrow.matches?[step]:step<3?[1,2]:[3,4];
+// Steps: 0 closed, 1 to 4 the pages, 5 the sharing page.
+function go(s){
+ step=s;const home=s===0,end=s===5;document.body.classList.toggle('home',home);
+ $('end').hidden=!end;$('stage').hidden=end;$('faq').hidden=$('foot').hidden=!home&&!end;$('hero').inert=!home;$('nav').inert=home;
+ scrollTo(0,0);if(end)return;
+ const l1=$('l1'),l2=$('l2');
+ l1.style.transform=s>0?'rotateY(-180deg)':'translateZ(1.2px)';l2.style.transform=s>2?'translateZ(1.2px) rotateY(-180deg)':'translateZ(.4px)';
+ $('book').style.setProperty('--x',home?'0px':narrow.matches?(s%2?'var(--p)':'0px'):'calc(var(--p)/2)');
+ const v=seen();document.querySelectorAll('.face').forEach(e=>{const n=+e.dataset.s,on=v.includes(n);e.inert=!on;e.setAttribute('aria-hidden',!on);if(on){e.classList.remove('wait');e.classList.add('on')}else if(n>Math.max(...v)){e.classList.remove('on');e.classList.add('wait')}});
+ const fan=card&&card.fan;
+ $('nt').textContent=v.includes(4)?(mineToo?'Share it':'Get mine'):!v.includes(2)?'Next page':fan?(mineToo?'See my biggest fan':'See the biggest fan'):'Next page';
+ if(v.includes(3)&&card)$('shot').src=shotUrl(card)}
+const shotUrl=c=>'/api/image?save=1&v=6&h='+encodeURIComponent(c.handle);
+const fwd=()=>{if(step&&step<5)go(step>=4?5:narrow.matches?step+1:step<3?3:5)},rev=()=>go(step===5?(narrow.matches?4:3):narrow.matches?step-1:step>2?1:0);
+
 function show(c,visiting){
- const f=c.fan,me='@'+c.handle,fans=c.fans||[];
- $('stage').classList.remove('home');$('stage').classList.add('result');$('handle').value='';$('ask').hidden=true;$('result').hidden=false;$('yours').hidden=false;
- (visiting?$('slot'):$('result').parentNode).append($('again'));
- face(f||c);const h=$('award');h.classList.remove('drop');h.offsetWidth;h.classList.add('drop');
- $('over').textContent=f?`${me}'s biggest fan is`:`${me} goes into 2027 as a`;
- f?setName('@'+f.handle,link2(make('a',{textContent:'@'+f.handle}),xurl(f.handle))):setName(c.title);
- tally(f?f.replies:c.checked);
- $('count').textContent=f?`${many(f.replies,'reply','replies')}, fan score ${f.score}`:`${many(c.checked,'post','posts')} and still going`;
- $('you').hidden=!f;$('you').textContent=visiting?`And ${me} is a`:'And you are a';
- $('head').textContent=f?c.title:visiting?`${me} is one to watch`:'You are one to watch';
- $('why').textContent=(f?'':`We found no recent replies to ${me}, so this pass is all about ${visiting?'them':'you'}. `)+c.line+'.';
- for(const i of['receipts','proof'])$(i).hidden=!f;
- $('mutual').hidden=!f||f.back==null;$('five').hidden=fans.length<2;
+ card=c;mineToo=!visiting;const f=c.fan,me='@'+c.handle,fans=c.fans||[];
+ build(c,visiting);
+ $('handle').value='';(visiting?$('slot'):$('slot2')).append($('ask'));$('other').hidden=!!visiting;
+ $('eh').textContent=visiting?'Now get yours':f?'Show them who shows up':'Stamped and ready';
+ $('et').textContent=visiting?'Type your handle and see who your biggest fan is.':f?'Post your passport and tag them, or save the picture first.':'Post your passport, or save the picture first.';
+ $('receipts').hidden=$('proof').hidden=!f;$('mutual').hidden=!f||f.back==null;$('five').hidden=fans.length<2;$('more').hidden=!f;
  if(f){
-  const b=t=>make('b',{textContent:t}),day=f.first&&new Date(f.first+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-  $('facts').replaceChildren(b(many(f.replies,'reply','replies')),' to ',b(many(f.posts,'post','posts')),...(f.days?[', on ',b(many(f.days,'day','different days')),'. The first one we found was on ',b(day)]:[]),'.');
+  const b=t=>make('b',{textContent:t});
+  $('facts').replaceChildren(b(many(f.replies,'reply','replies')),' to ',b(many(f.posts,'post','posts')),...(f.days?[', on ',b(many(f.days,'day','different days')),'. The first one we found was on ',b(when(f.first,{day:'numeric',month:'long',year:'numeric'}))]:[]),'.');
   $('how').textContent=`That makes a fan score of ${f.score} out of 100: 10 points for each reply, and 5 for each post and each day.`;
   const own=visiting?me:'you';
   $('mhead').textContent=f.back?(visiting?`${me} replies back`:'You reply back'):(visiting?`Does ${me} reply back?`:'Do you reply back?');
-  $('mtext').textContent=f.back?`We found ${many(f.back,'reply','replies')} from ${own} to @${f.handle} in the last ${c.checked} posts we checked. It is mutual.`:`Not lately. We found no reply from ${own} to @${f.handle} in the last ${c.checked} posts we checked. ${visiting?'Awkward.':'Go and say hello.'}`;
+  $('mtext').textContent=f.back?`We found ${many(f.back,'reply','replies')} from ${own} to @${f.handle} in the ${c.checked} posts we checked. It is mutual.`:`We found no reply from ${own} to @${f.handle} in the ${c.checked} posts we checked. ${visiting?'Awkward.':'Go and say hello.'}`;
   $('towho').textContent=visiting?me:'you';$('proft').textContent=`Open @${f.handle} on X`;link2($('profile'),xurl(f.handle));
   $('said').replaceChildren(...(f.proof||[]).map(p=>make('li',{},link2(make('a',{textContent:p.text}),p.url))));
  }
  $('fhead').textContent=`${visiting?me+"'s":'Your'} top ${fans.length} fans`;
- $('top').replaceChildren(...fans.map((p,i)=>make('li',{},make('b',{textContent:i+1}),p.photo?make('img',{className:'pic',src:p.photo,alt:''}):make('div',{className:'pic',textContent:p.handle[0].toUpperCase()}),link2(make('a',{textContent:'@'+p.handle}),xurl(p.handle)),make('span',{textContent:many(p.replies,'reply','replies')}))));
- $('best').hidden=!c.best;if(c.best){$('btext').textContent=c.best.text;$('bnum').textContent=`${fmt(c.best.likes)} ${c.best.likes===1?'like':'likes'}, ${fmt(c.best.replies)} ${c.best.replies===1?'reply':'replies'}, ${fmt(c.best.reposts)} ${c.best.reposts===1?'repost':'reposts'}`}
- $('basis').textContent=`Based on the last ${c.checked} posts and replies${f?`, and a sample of ${many(c.heard,'reply','replies')} people sent ${visiting?'them':'you'}`:''}.`;
- const page=location.origin+'/c/'+encodeURIComponent(c.handle);dare=location.origin+'/u/'+encodeURIComponent(c.handle);
+ $('top').replaceChildren(...fans.map((p,i)=>make('li',{},make('b',{textContent:i+1}),p.photo?make('img',{className:'pic',src:p.photo,alt:''}):make('div',{className:'pic letter',textContent:p.handle[0].toUpperCase()}),link2(make('a',{textContent:'@'+p.handle}),xurl(p.handle)),make('span',{textContent:many(p.replies,'reply','replies')}))));
+ $('basis').textContent=`Based on ${c.checked} posts and replies${c.habit?' from 2026':''}${f?`, and a sample of ${many(c.heard,'reply','replies')} people sent ${visiting?'them':'you'}`:''}.`;
  $('postt').textContent=f?'Post it and tag them':'Post it on X';
  // Every post has several wordings that take turns, so people don't all post the same words.
+ const page=location.origin+'/c/'+encodeURIComponent(c.handle);dare=location.origin+'/u/'+encodeURIComponent(c.handle);
  const n=fans.length,old=new Date().getFullYear()<2027,these=n===1?'this person':`these ${n} people`,name=f&&'@'+f.handle;
  const list=fans.map((p,i)=>`${i+1}. @${p.handle}`).join('\n');
  const tops=[
@@ -162,13 +275,14 @@ function show(c,visiting){
  const ends=['Thank you for the support. I see you all.','I notice every reply. Thank you.','I appreciate you more than you know.'];
  const tops3=tops.flatMap((t,i)=>ends.map((_,k)=>`${t}\n\n${list}\n\n${ends[(i+k)%3]}\n\nWho are your top fans? Find out here:`));
  const mine=f?[
+  `My 2026 passport on X is stamped, and ${name} is my biggest fan.\n\nThank you for showing up in my replies. I see you.\n\nGet yours here:`,
   `My biggest fan on X is ${name}.\n\nThank you for showing up in my replies. I see you and I appreciate you.\n\nWho's yours? Find out here:`,
   `Nobody replies to me on X like ${name} does.\n\nThank you for always having something to say.\n\nWho's your biggest fan? Find out here:`,
   `Everyone, meet ${name}, my biggest fan on X.\n\nIf you see them in my replies, say hi.\n\nFind yours here:`,
   `I went looking for my biggest fan on X and it's ${name}.\n\nI owe you one. Thank you for the support.\n\nWho's yours? Find out here:`,
   `${old?'Before 2026 ends, one':'One'} big thank you to ${name}, my biggest fan on X.\n\nYour replies don't go unnoticed.\n\nFind out who yours is:`
  ]:[
-  `I'm heading into 2027 as a ${c.title} on X.\n\n${c.line}.\n\nWhat are you? Find out here:`,
+  `My 2026 passport says I'm a ${c.title} on X.\n\n${c.line}.\n\nWhat are you? Find out here:`,
   `I'm a ${c.title} on X, and I can't even argue.\n\n${c.line}.\n\nFind out what you are:`,
   `My 2027 title on X: ${c.title}.\n\n${c.line}.\n\nGet yours here:`];
  const dares=[
@@ -179,41 +293,47 @@ function show(c,visiting){
  // Start on a random wording, then move to the next one after each tap.
  const rotate=(id,texts,url)=>{let t=Math.floor(Math.random()*texts.length);const set=()=>{$(id).href=tweet(texts[t],url)};set();$(id).onclick=()=>setTimeout(()=>{t=(t+1)%texts.length;set()},500)};
  rotate('post',mine,page);rotate('post5',tops3,page);rotate('dare',dares,dare);
- $('save').hidden=DEMO;$('save').href='/api/image?save=1&h='+encodeURIComponent(c.handle);
+ $('save').href=shotUrl(c);
  $('acts').hidden=$('post5').hidden=!!visiting;$('dare').hidden=$('copy').hidden=!f;
- $('yours').textContent=visiting?"Now find out who's yours":'Check another handle';
 }
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(dare);$('copyt').textContent='Copied'}catch{$('copyt').textContent=dare}setTimeout(()=>$('copyt').textContent='Copy challenge link',4000)};
-function lock(h){
- $('q').textContent=`Who is @${h}'s biggest fan?`;$('q').style.fontSize='clamp(28px,7.6vw,64px)';
- $('lead').textContent=`@${h} already found out. Type your handle to find yours.`;
- $('over').textContent=`@${h}'s biggest fan is`;setName('Locked');$('count').textContent='Can you guess?';
- $('peek').hidden=false;$('peeka').textContent=`Just show me @${h}'s fan`;$('peeka').href='/c/'+encodeURIComponent(h);
-}
-const busy=on=>{$('go').disabled=on;$('got').textContent=on?'Looking...':'Find my fan';$('award').classList.toggle('spin',on)};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const sample=(handle,replies,posts,days,back)=>({handle,replies,posts,days,back,first:'2026-11-03',score:Math.min(100,replies*10+posts*5+days*5),outOf:37,proof:[{url:'#',text:'Sample reply: you said what we were all thinking'},{url:'#',text:'Sample reply: first to comment, as usual'}]});
-const samples={fan:h=>{const fans=[sample('sample_person',6,4,4,0),sample('made_up_two',4,3,3,1),sample('made_up_three',3,3,2,0),sample('made_up_four',2,2,2,0),sample('made_up_five',2,1,1,0)];return{handle:h,fans,fan:fans[0],title:'Debate Starter',line:'You post, they argue',best:{text:'Jollof does not need a debate, it needs a bigger pot.',likes:1240,replies:386,reposts:211},checked:20,heard:38}},small:h=>({handle:h,fans:[],fan:null,title:'Hidden Gem',line:'Early supporters will brag about this',best:{text:'Day 12 of learning to code. The button finally works.',likes:7,replies:0,reposts:1},checked:18,heard:0})};
+const busy=on=>{$('go').disabled=on;$('got').textContent=on?'Stamping it now':'Get my passport';document.body.classList.toggle('busy',on)};
 // The badge must never break the page, even if it is blocked or slow to load.
 const count=step=>{try{window.mindcase?.[step]?.()}catch{}};
+const clean=raw=>raw.trim().replace(/^(https?:\/\/)?(www\.|mobile\.)?(x|twitter)\.com\//i,'').replace(/^@/,'').split(/[/?#]/)[0];
 async function find(raw){
- const h=raw.trim().replace(/^(https?:\/\/)?(www\.|mobile\.)?(x|twitter)\.com\//i,'').replace(/^@/,'').split(/[/?#]/)[0];
+ const h=clean(raw);
  if(!/^\w{1,15}$/.test(h)){$('msg').textContent='That does not look like an X handle. Try something like @yourname.';return}
- busy(true);if(!DEMO)count('start');const lines=['Reading your recent posts. This takes about 20 to 30 seconds.','Finding everyone who replied to you...','Counting the loyal ones...','Almost there, printing the pass. Please keep this page open.'];
- let i=0;$('msg').textContent=lines[0];const t=setInterval(()=>$('msg').textContent=lines[Math.min(++i,3)],DEMO?500:6000);
+ if($('go').disabled)return;
+ busy(true);count('start');
+ const lines=['Reading your 2026. This takes about 30 seconds.','Finding everyone who replied to you...','Counting the loyal ones...','Inking the stamps...','Almost there. Please keep this page open.'];
+ let i=0,line=false;$('msg').textContent=lines[0];const t=setInterval(()=>{if(!line)$('msg').textContent=lines[Math.min(++i,4)]},7000);
+ let zone='';try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{}
  try{
-  if(DEMO){await wait(1600);show(samples.fan(h));$('msg').textContent='';return}
-  for(let n=0;n<40;n++){
-   const r=await fetch('/api/card?h='+encodeURIComponent(h),{method:'POST'});
+  for(const until=Date.now()+300000;Date.now()<until;){
+   const r=await fetch('/api/card?h='+encodeURIComponent(h)+'&tz='+encodeURIComponent(zone),{method:'POST'});
    const j=await r.json().catch(()=>({}));
-   if(r.status===202){await wait(1500);continue}
+   if(r.status===202){line=!!j.line;if(line)$('msg').textContent="Lots of people are getting passports right now. You're in line, so please keep this page open.";await wait(line?5000:1500);continue}
    if(!r.ok)throw Error(j.error||'Something went wrong. Please try again.');
-   show(j.card);count('finish');$('msg').textContent='';history.replaceState(null,'','/c/'+encodeURIComponent(j.card.handle));scrollTo({top:0});return}
+   const from=step;show(j.card);count('finish');$('msg').textContent='';history.replaceState(null,'','/c/'+encodeURIComponent(j.card.handle));
+   if(from)go(0);await wait(from?350:120);go(1);$('next').focus({preventScroll:true});return}
   throw Error('This is taking too long. Please try again in a minute.');
  }catch(e){$('msg').textContent=e instanceof TypeError?'Your connection dropped. Please try again.':e.message}
  finally{clearInterval(t);busy(false)}
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();find($('handle').value)});
-if(DEMO){$('demo').hidden=false;$('d1').onclick=()=>show(samples.fan('yourhandle'));$('d2').onclick=()=>show(samples.small('yourhandle'))}
-else{const m=location.pathname.match(/^\/c\/(\w{1,15})$/);if(m)fetch('/api/card?saved=1&h='+m[1]).then(r=>r.ok?r.json():null).then(j=>j&&show(j.card,true)).catch(()=>{});const u=location.pathname.match(/^\/u\/(\w{1,15})$/);if(u)lock(u[1])}
+$('handle').addEventListener('input',()=>{if(step===0&&!card)$('own').textContent='@'+(clean($('handle').value).slice(0,15)||'yourhandle')});
+$('next').onclick=fwd;$('back').onclick=rev;$('again').onclick=()=>go(1);
+$('see').onclick=()=>{go(1);$('next').focus({preventScroll:true})};$('mine').onclick=()=>{go(5);$('handle').focus()};
+$('book').onclick=e=>{if(e.target.closest('a')||document.body.classList.contains('busy'))return;if(step===0)return card?go(1):$('handle').focus();e.clientX>innerWidth/2?fwd():rev()};
+addEventListener('keydown',e=>{if(e.target.id==='handle'||!step||step===5)return;if(e.key==='ArrowRight')fwd();if(e.key==='ArrowLeft')rev()});
+$('stage').addEventListener('touchstart',e=>{at=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
+$('stage').addEventListener('touchend',e=>{if(!at||!step)return;const x=e.changedTouches[0].clientX-at[0],y=e.changedTouches[0].clientY-at[1];at=null;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y))x<0?fwd():rev()});
+narrow.addEventListener('change',()=>{if(step<5)go(step)});
+build(blank);go(0);
+const link=location.pathname.match(/^\/(c|u)\/(\w{1,15})$/);
+if(link&&link[1]==='c')fetch('/api/card?saved=1&h='+link[2]).then(r=>r.ok?r.json():null).then(j=>{if(!j||card||document.body.classList.contains('busy'))return;
+ show(j.card,true);go(0);$('q').textContent=`@${j.card.handle}'s year on X`;$('lead').textContent='Open their passport, then get your own.';$('visit').hidden=false}).catch(()=>{});
+if(link&&link[1]==='u'){const h=link[2];$('q').textContent=`Who is @${h}'s biggest fan?`;$('lead').textContent=`@${h} already found out. Type your handle to find yours.`;$('own').textContent='@'+h;$('peek').hidden=false;$('peeka').textContent=`Just show me @${h}'s fan`;$('peeka').href='/c/'+encodeURIComponent(h)}
 }</script></body></html>

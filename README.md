@@ -1,6 +1,6 @@
 # Biggest Fan
 
-Type an X handle and get a card with that person's biggest fan (whoever replies most across their recent posts), a funny title and their best recent post. It also shows the top five fans, a fan score, whether they reply back, and a challenge link (`/u/handle`) that hides the answer. Accounts with no replies get a recap card instead. Built on the Mindcase X APIs for Break the Feed.
+Your year on X, as a passport. Type an X handle and get a 2026 passport to flip through: an ID page with a funny title, the busiest day and time, the person who replies most, the rest of the top five, and a post people loved. Then post it, save the picture, or send a challenge link (`/u/handle`) that hides the answer. Links to the older fan cards still work. Built on the Mindcase X APIs for Break the Feed.
 
 ## Put it online
 1. Import this GitHub repo at vercel.com. Leave the build settings as they are.
@@ -10,7 +10,7 @@ Type an X handle and get a card with that person's biggest fan (whoever replies 
 5. The Mindcase badge is already in `public/index.html`. It counts someone when their check starts and again when their card appears.
 
 ## Cost
-Each new card reads up to 20 posts and 40 replies, about 2 cents. If the reply search finds nothing it looks under four posts, up to 2 cents more. Two limits protect the credits: 300 new cards a day in total and 20 an hour from one network. Change them with `MAX_NEW_CARDS_PER_DAY` and `MAX_NEW_CARDS_PER_IP_PER_HOUR`. If someone asks not to appear, add their handle to `BLOCKED_HANDLES`.
+Each new passport reads up to 25 posts from each quarter of 2026, 40 replies and one profile: 6 Mindcase jobs, about 4 cents. If the reply search finds nothing it looks under four posts, up to 2 cents more. Limits protect the credits: 150 new passports a day in total and 20 an hour from one network. Change them with `MAX_NEW_CARDS_PER_DAY` and `MAX_NEW_CARDS_PER_IP_PER_HOUR`. Mindcase starts at most 60 jobs a minute, so after 9 new passports in a minute people wait in line. If someone asks not to appear, add their handle to `BLOCKED_HANDLES`.
 
 ## Run it on a computer
 Copy `.env.example` to `.env`, add your key, then run `npm install` and `npm run dev`. `npm test` runs the checks without using credits.

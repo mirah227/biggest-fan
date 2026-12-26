@@ -1,25 +1,16 @@
-// Draws the card as a picture: wide for link previews, tall for saving.
+// Draws the passport as a picture: wide for link previews, tall for saving.
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from '@vercel/og';
 import * as store from '../lib/store.js';
-import { cleanHandle, query, blocked, cardKey, visible } from '../lib/http.js';
+import { cleanHandle, query, blocked, savedCard, visible } from '../lib/http.js';
+import { COVER, STAMP, LINES } from '../lib/art.js';
 
 const font = f => readFile(join(process.cwd(), 'node_modules/@fontsource', f));
 const el = (type, style, ...children) => ({ type, props: { style: { display: 'flex', ...style }, children: children.length > 1 ? children : children[0] } });
 const SITE = 'biggest-fan-ten.vercel.app';
-const INK = '#2b0611', PAPER = '#f8ece4', HOT = '#ff6a55', SOFT = '#dcb9b6', WINE = '#7d1433';
+const INK = '#2b0611', PAPER = '#f8ece4', HOT = '#ff6a55', WINE = '#7d1433', RED = '#c4203f', LEATHER = '#450a1d';
 
-function tally(count, height, color) {
-  const k = Math.min(count, 30); let x = 6, d = '';
-  for (let i = 0; i < k; i++) {
-    if (i % 5 === 4) { d += `M${x - 62} 36L${x - 4} 10`; x += 16; }
-    else { d += `M${x + i % 3} 4L${x - (i * 7) % 4} 42`; x += 14; }
-  }
-  const w = Math.round(x * height / 46);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${height}" viewBox="0 0 ${x} 46"><path d="${d}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"/></svg>`;
-  return { type: 'img', props: { src: 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64'), width: w, height } };
-}
 const face = (p, w, h, radius) => p.photo
   ? { type: 'img', props: { src: p.photo, width: w, height: h, style: { objectFit: 'cover', borderRadius: radius } } }
   : letter([...p.handle][0].toUpperCase(), w, h, radius);
@@ -28,72 +19,65 @@ const big = (text, size, extra) => el('div', { fontWeight: 500, letterSpacing: '
 // Rough letter widths, so long handles never run off the picture.
 const wideness = t => [...t].reduce((w, c) => w + (/[WMwm@]/.test(c) ? 0.93 : /[A-Z0-9_]/.test(c) ? 0.69 : 0.59), 0);
 const fit = (text, width, max) => Math.min(max, Math.floor(width / wideness(text)));
-const many = (c, one, more) => `${c} ${c === 1 ? one : more}`;
-const facts = c => ({
-  fan: c.fan, who: c.fan || c,
-  over: c.fan ? `@${c.handle}'s biggest fan is` : `@${c.handle} goes into 2027 as a`,
-  name: c.fan ? `@${c.fan.handle}` : c.title,
-  marks: c.fan ? c.fan.replies : c.checked,
-  count: c.fan ? `${many(c.fan.replies, 'reply', 'replies')}, fan score ${c.fan.score}` : `${many(c.checked, 'post', 'posts')} and still going`,
-});
+const sheet = (style, ...children) => el('div', { background: PAPER, color: INK, position: 'relative', overflow: 'hidden', ...style }, ...children);
+const pic = (src, width, height, style) => ({ type: 'img', props: { src, width, height, style: { ...style } } });
+const page = { width: '100%', height: '100%', fontFamily: 'Onest', fontWeight: 400 };
+// The rubber stamp, with the score printed in the middle.
+const stamp = (score, size, style) => el('div', { position: 'absolute', width: size, height: size, alignItems: 'center', justifyContent: 'center', ...style },
+  pic(STAMP, size, size, { position: 'absolute', left: 0, top: 0 }),
+  el('div', { flexDirection: 'column', alignItems: 'center', color: RED, transform: 'rotate(-13deg)', fontWeight: 500 },
+    el('div', { fontSize: size * 0.25, lineHeight: 1, letterSpacing: '-0.03em' }, String(score)), el('div', { fontSize: size * 0.078, marginTop: size * 0.015 }, 'fan score')));
+const invite = (size, style) => el('div', { fontSize: size, fontWeight: 500, ...style }, el('div', { color: HOT, marginRight: size * 0.35 }, 'Get your passport:'), el('div', { color: PAPER }, SITE));
 
-/** Wide picture for link previews. */
+/** Wide picture for link previews: the passport lying open. */
 export function wide(card) {
-  const f = facts(card);
-  return el('div', { width: 1200, height: 630, background: INK, color: PAPER, fontFamily: 'Onest', fontWeight: 400 },
-    face(f.who, 500, 630, 0),
-    el('div', { flexDirection: 'column', justifyContent: 'space-between', width: 700, padding: '56px 56px 52px' },
+  const f = card.fan, n = f ? `@${f.handle}` : card.title;
+  return el('div', { ...page, background: LEATHER, padding: 22 },
+    sheet({ width: 578, height: 586, borderRadius: '22px 4px 4px 22px', padding: 34 }, pic(LINES, 578, 867, { position: 'absolute', left: 0, top: -160 }),
+      face(f || card, 510, 518, 16), ...(f ? [stamp(f.score, 270, { right: 8, bottom: 8 })] : [])),
+    el('div', { width: 3, height: 586, background: '#cda79f' }),
+    sheet({ width: 575, height: 586, borderRadius: '4px 22px 22px 4px', padding: '44px 40px 40px', flexDirection: 'column', justifyContent: 'space-between' }, pic(LINES, 575, 862, { position: 'absolute', left: 0, top: -230 }),
       el('div', { flexDirection: 'column' },
-        el('div', { fontSize: 32, color: SOFT }, f.over),
-        big(f.name, f.fan ? fit(f.name, 588, 96) : 84, { marginTop: 12 }),
-        el('div', { marginTop: 34 }, tally(f.marks, f.marks > 15 ? 58 : 80, HOT)),
-        el('div', { fontSize: 32, marginTop: 20 }, f.count)),
-      big(f.fan ? "Who's yours?" : 'What are you?', 48, { color: HOT })));
+        el('div', { fontSize: 31 }, f ? `@${card.handle}'s biggest fan is` : `@${card.handle}'s 2026 on X`),
+        big(n, fit(n, 490, 84), { marginTop: 10, color: WINE }),
+        ...(f ? [el('div', { fontSize: 25, color: '#6d3a47', marginTop: 40 }, `@${card.handle} is known on X as`), big(card.title, fit(card.title, 490, 46), { marginTop: 6 })] : [el('div', { fontSize: 30, marginTop: 22 }, `${card.line}.`)])),
+      el('div', { flexDirection: 'column', fontWeight: 500, fontSize: 31 }, el('div', { color: RED }, "Who's yours?"), el('div', {}, 'Get your 2026 passport.'))));
 }
+const closed = lines => el('div', { ...page, background: INK, color: PAPER },
+  pic(COVER, 440, 623, { position: 'absolute', left: 84, top: 70, borderRadius: '6px 24px 24px 6px', transform: 'rotate(-4deg)' }),
+  el('div', { position: 'absolute', left: 600, top: 0, width: 560, height: 630, flexDirection: 'column', justifyContent: 'center' }, ...lines));
 /** Wide picture for a challenge link: the answer stays hidden. */
-export function locked(card) {
-  return el('div', { width: 1200, height: 630, background: INK, color: PAPER, fontFamily: 'Onest', fontWeight: 400 },
-    letter('?', 500, 630, 0),
-    el('div', { flexDirection: 'column', justifyContent: 'space-between', width: 700, padding: '56px 56px 52px' },
-      el('div', { flexDirection: 'column' },
-        big('Who is', 84), big(`@${card.handle}'s`, fit(`@${card.handle}'s`, 588, 84), { color: HOT }), big('biggest fan?', 84)),
-      el('div', { fontSize: 34 }, 'Open to see, then find yours.')));
-}
-/** Tall picture people save and post: the pass, with the rest of the top five. */
+export const locked = card => closed([big('Who is', 78), big(`@${card.handle}'s`, fit(`@${card.handle}'s`, 540, 78), { color: HOT }), big('biggest fan?', 78), el('div', { fontSize: 31, marginTop: 30 }, 'Open to see, then find yours.')]);
+/** Wide picture for the site's own link. */
+export const home = () => closed([big('Your year', 88), big('on X, as a', 88), big('passport', 88, { color: HOT }), el('div', { fontSize: 31, marginTop: 30 }, 'See who your biggest fan is.')]);
+/** Tall picture people save and post. It names the fans but never says how many replies they sent. */
 export function tall(card) {
-  const f = facts(card), rest = (card.fans || []).slice(1);
-  const row = (p, i) => el('div', { width: 385, alignItems: 'center', marginTop: 18 },
-    el('div', { width: 34, fontSize: 28, fontWeight: 500, color: WINE }, String(i + 2)),
-    face(p, 64, 64, 32),
-    el('div', { marginLeft: 14, fontSize: fit(`@${p.handle}`, 262, 29), fontWeight: 500 }, `@${p.handle}`));
-  return el('div', { width: 1080, height: 1350, background: INK, color: INK, fontFamily: 'Onest', fontWeight: 400, flexDirection: 'column', alignItems: 'center' },
-    el('div', { width: 72, height: 76, background: HOT }),
-    el('div', { width: 122, height: 34, borderRadius: 10, background: '#c9a9a0', marginTop: -4, marginBottom: -16 }),
-    el('div', { flexDirection: 'column', alignItems: 'flex-start', width: 860, background: PAPER, borderRadius: 56, padding: '24px 40px 40px' },
-      el('div', { width: 160, height: 18, borderRadius: 9, background: INK, alignSelf: 'center', marginBottom: 22 }),
-      face(f.who, 780, rest.length ? 580 : 740, 24),
-      el('div', { fontSize: 34, marginTop: 28 }, f.over),
-      big(f.name, fit(f.name, 780, 92), { marginTop: 6, color: WINE }),
-      // No reply counts here: the saved picture names the fans, it doesn't keep score of replies.
-      el('div', { fontSize: 34, marginTop: 18 }, f.fan ? `Fan score ${f.fan.score}` : f.count),
-      ...(rest.length ? [el('div', { flexWrap: 'wrap', justifyContent: 'space-between', width: 780, marginTop: 22, paddingTop: 6, borderTop: '2px solid #dcc3b8' }, ...rest.map(row))] : [])),
-    el('div', { flexGrow: 1, alignItems: 'center', justifyContent: 'center', fontSize: 36, fontWeight: 500 },
-      el('div', { color: HOT, marginRight: 14 }, f.fan ? "Who's yours?" : 'What are you?'),
-      el('div', { color: PAPER }, SITE)));
+  const f = card.fan, rest = (card.fans || []).slice(1), n = f ? `@${f.handle}` : card.title;
+  const row = (p, i) => el('div', { width: 325, alignItems: 'center', marginTop: 20 }, face(p, 68, 68, 34),
+    el('div', { marginLeft: 14, fontSize: fit(`@${p.handle}`, 232, 28), fontWeight: 500 }, `@${p.handle}`));
+  return el('div', { ...page, background: LEATHER, flexDirection: 'column', alignItems: 'center' },
+    pic(COVER, 780, 1105, { position: 'absolute', left: 172, top: 78, borderRadius: '10px 40px 40px 10px', transform: 'rotate(5deg)' }),
+    sheet({ position: 'absolute', left: 146, top: 70, width: 780, height: 1120, borderRadius: '10px 38px 38px 10px', padding: '46px 50px 44px', flexDirection: 'column' }, pic(LINES, 780, 1170, { position: 'absolute', left: 0, top: 0 }),
+      el('div', { fontSize: 36 }, f ? `@${card.handle}'s biggest fan is` : `@${card.handle}'s 2026 on X`),
+      big(n, fit(n, 670, 104), { marginTop: 6, color: WINE }),
+      ...(f ? [] : [el('div', { fontSize: 36, marginTop: 12 }, `${card.line}.`)]),
+      el('div', { marginTop: 28, flexGrow: 1, position: 'relative' }, face(f || card, f ? 470 : 680, rest.length ? 610 : f ? 800 : 740, 16), ...(f ? [stamp(f.score, 360, { right: -36, bottom: rest.length ? -8 : 10 })] : [])),
+      ...(rest.length ? [el('div', { flexWrap: 'wrap', justifyContent: 'space-between', width: 680, paddingTop: 6, borderTop: '2px solid #cda79f' }, ...rest.map(row))] : [])),
+    invite(38, { position: 'absolute', left: 0, bottom: 62, width: 1080, justifyContent: 'center' }));
 }
 export async function render(card, kind) {
   const [plain, bold] = await Promise.all([400, 500].map(w => font(`onest/files/onest-latin-${w}-normal.woff`)));
   const up = kind === 'tall';
-  const img = new ImageResponse({ tall, locked, wide }[kind](card), { width: up ? 1080 : 1200, height: up ? 1350 : 630, fonts: [{ name: 'Onest', data: plain, weight: 400 }, { name: 'Onest', data: bold, weight: 500 }] });
+  const img = new ImageResponse({ tall, locked, wide, home }[kind](card), { width: up ? 1080 : 1200, height: up ? 1350 : 630, fonts: [{ name: 'Onest', data: plain, weight: 400 }, { name: 'Onest', data: bold, weight: 500 }] });
   return Buffer.from(await img.arrayBuffer());
 }
 export default async function handler(req, res) {
   try {
     const q = query(req), handle = cleanHandle(q.get('h'));
-    const card = handle && !blocked(handle) && (await store.get(cardKey(handle)))?.card;
-    if (!card) { res.writeHead(404); return res.end('No card'); }
-    const png = await render(visible(card), q.get('save') ? 'tall' : q.get('lock') ? 'locked' : 'wide');
-    res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, s-maxage=3600', ...(q.get('save') ? { 'Content-Disposition': 'attachment; filename="biggest-fan.png"' } : {}) });
+    const front = q.get('home') === '1', card = !front && handle && !blocked(handle) && await savedCard(store, handle);
+    if (!card && !front) { res.writeHead(404); return res.end('No card'); }
+    const png = await render(front ? null : visible(card), front ? 'home' : q.get('save') ? 'tall' : q.get('lock') ? 'locked' : 'wide');
+    res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, s-maxage=3600', ...(q.get('save') ? { 'Content-Disposition': 'attachment; filename="x-passport-2026.png"' } : {}) });
     res.end(png);
   } catch (e) { console.error(e); res.writeHead(500); res.end('Could not draw the card'); }
 }
