@@ -122,10 +122,10 @@ function show(c,visiting){
  $('best').hidden=!c.best;if(c.best){$('btext').textContent=c.best.text;$('bnum').textContent=`${fmt(c.best.likes)} ${c.best.likes===1?'like':'likes'}, ${fmt(c.best.replies)} ${c.best.replies===1?'reply':'replies'}, ${fmt(c.best.reposts)} ${c.best.reposts===1?'repost':'reposts'}`}
  $('basis').textContent=`Based on the last ${c.checked} posts and replies${f?`, and a sample of ${many(c.heard,'reply','replies')} people sent ${visiting?'them':'you'}`:''}.`;
  const page=location.origin+'/c/'+encodeURIComponent(c.handle);dare=location.origin+'/u/'+encodeURIComponent(c.handle);
- $('post').href=tweet(f?`My biggest fan on X is @${f.handle}. Thank you for always showing up!\n\nWho's yours?`:`I'm heading into 2027 as a ${c.title} on X.\n\nWhat are you?`,page);
+ $('post').href=tweet(f?`My biggest fan on X is @${f.handle}.\n\nThank you for showing up in my replies. I see you and I appreciate you.\n\nWho's yours? Find out here:`:`I'm heading into 2027 as a ${c.title} on X.\n\n${c.line}.\n\nWhat are you? Find out here:`,page);
  $('post').textContent=f?'Post it and tag them':'Post it on X';
- $('post5').href=tweet(`My top fans on X:\n${fans.map((p,i)=>`${i+1}. @${p.handle}`).join('\n')}\n\nWho are yours?`,page);
- $('dare').href=tweet("I just found my biggest fan on X. Guess who, then find yours.",dare);
+ $('post5').href=tweet(`The people who show up in my replies the most:\n\n${fans.map((p,i)=>`${i+1}. @${p.handle}`).join('\n')}\n\nThank you for the support. I see you all.\n\nWho are your top fans? Find out here:`,page);
+ $('dare').href=tweet("I just found out who my biggest fan on X is.\n\nCan you guess who? Drop your guess below, then find yours here:",dare);
  $('save').hidden=DEMO;$('save').href='/api/image?save=1&h='+encodeURIComponent(c.handle);
  $('acts').hidden=$('post5').hidden=!!visiting;$('dare').hidden=$('copy').hidden=!f;
  $('yours').textContent=visiting?"Now find out who's yours":'Check another handle';
