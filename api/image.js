@@ -22,8 +22,8 @@ function tally(count, height, color) {
 const face = (p, w, h, radius) => p.photo
   ? { type: 'img', props: { src: p.photo, width: w, height: h, style: { objectFit: 'cover', borderRadius: radius } } }
   : letter([...p.handle][0].toUpperCase(), w, h, radius);
-const letter = (t, w, h, radius) => el('div', { width: w, height: h, borderRadius: radius, background: WINE, color: PAPER, fontSize: Math.min(w, h) * 0.72, fontWeight: 800, alignItems: 'center', justifyContent: 'center' }, t);
-const big = (text, size, extra) => el('div', { fontWeight: 800, letterSpacing: '-0.04em', lineHeight: 1.05, fontSize: size, ...extra }, text);
+const letter = (t, w, h, radius) => el('div', { width: w, height: h, borderRadius: radius, background: WINE, color: PAPER, fontSize: Math.min(w, h) * 0.72, fontWeight: 500, alignItems: 'center', justifyContent: 'center' }, t);
+const big = (text, size, extra) => el('div', { fontWeight: 500, letterSpacing: '-0.035em', lineHeight: 1.05, fontSize: size, ...extra }, text);
 // Rough letter widths, so long handles never run off the picture.
 const wideness = t => [...t].reduce((w, c) => w + (/[WMwm@]/.test(c) ? 0.93 : /[A-Z0-9_]/.test(c) ? 0.69 : 0.59), 0);
 const fit = (text, width, max) => Math.min(max, Math.floor(width / wideness(text)));
@@ -39,7 +39,7 @@ const facts = c => ({
 /** Wide picture for link previews. */
 export function wide(card) {
   const f = facts(card);
-  return el('div', { width: 1200, height: 630, background: INK, color: PAPER, fontFamily: 'Archivo', fontWeight: 500 },
+  return el('div', { width: 1200, height: 630, background: INK, color: PAPER, fontFamily: 'Onest', fontWeight: 400 },
     face(f.who, 500, 630, 0),
     el('div', { flexDirection: 'column', justifyContent: 'space-between', width: 700, padding: '56px 56px 52px' },
       el('div', { flexDirection: 'column' },
@@ -51,7 +51,7 @@ export function wide(card) {
 }
 /** Wide picture for a challenge link: the answer stays hidden. */
 export function locked(card) {
-  return el('div', { width: 1200, height: 630, background: INK, color: PAPER, fontFamily: 'Archivo', fontWeight: 500 },
+  return el('div', { width: 1200, height: 630, background: INK, color: PAPER, fontFamily: 'Onest', fontWeight: 400 },
     letter('?', 500, 630, 0),
     el('div', { flexDirection: 'column', justifyContent: 'space-between', width: 700, padding: '56px 56px 52px' },
       el('div', { flexDirection: 'column' },
@@ -62,12 +62,12 @@ export function locked(card) {
 export function tall(card) {
   const f = facts(card), rest = (card.fans || []).slice(1);
   const row = (p, i) => el('div', { width: 385, alignItems: 'center', marginTop: 18 },
-    el('div', { width: 34, fontSize: 28, fontWeight: 800, color: WINE }, String(i + 2)),
+    el('div', { width: 34, fontSize: 28, fontWeight: 500, color: WINE }, String(i + 2)),
     face(p, 64, 64, 32),
     el('div', { flexDirection: 'column', marginLeft: 14 },
-      el('div', { fontSize: fit(`@${p.handle}`, 262, 27), fontWeight: 800 }, `@${p.handle}`),
+      el('div', { fontSize: fit(`@${p.handle}`, 262, 27), fontWeight: 500 }, `@${p.handle}`),
       el('div', { fontSize: 23 }, many(p.replies, 'reply', 'replies'))));
-  return el('div', { width: 1080, height: 1350, background: INK, color: INK, fontFamily: 'Archivo', fontWeight: 500, flexDirection: 'column', alignItems: 'center' },
+  return el('div', { width: 1080, height: 1350, background: INK, color: INK, fontFamily: 'Onest', fontWeight: 400, flexDirection: 'column', alignItems: 'center' },
     el('div', { width: 72, height: 76, background: HOT }),
     el('div', { width: 122, height: 34, borderRadius: 10, background: '#c9a9a0', marginTop: -4, marginBottom: -16 }),
     el('div', { flexDirection: 'column', alignItems: 'flex-start', width: 860, background: PAPER, borderRadius: 56, padding: '24px 40px 40px' },
@@ -80,9 +80,9 @@ export function tall(card) {
       ...(rest.length ? [el('div', { flexWrap: 'wrap', justifyContent: 'space-between', width: 780, marginTop: 22, paddingTop: 6, borderTop: '2px solid #dcc3b8' }, ...rest.map(row))] : [])));
 }
 export async function render(card, kind) {
-  const [plain, bold] = await Promise.all([500, 800].map(w => font(`archivo/files/archivo-latin-${w}-normal.woff`)));
+  const [plain, bold] = await Promise.all([400, 500].map(w => font(`onest/files/onest-latin-${w}-normal.woff`)));
   const up = kind === 'tall';
-  const img = new ImageResponse({ tall, locked, wide }[kind](card), { width: up ? 1080 : 1200, height: up ? 1350 : 630, fonts: [{ name: 'Archivo', data: plain, weight: 500 }, { name: 'Archivo', data: bold, weight: 800 }] });
+  const img = new ImageResponse({ tall, locked, wide }[kind](card), { width: up ? 1080 : 1200, height: up ? 1350 : 630, fonts: [{ name: 'Onest', data: plain, weight: 400 }, { name: 'Onest', data: bold, weight: 500 }] });
   return Buffer.from(await img.arrayBuffer());
 }
 export default async function handler(req, res) {

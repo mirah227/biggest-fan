@@ -3,20 +3,30 @@
 <meta name="claude:search" content="Biggest fan finder for X. Type a handle and get a deep wine page with an ivory fan pass on a coral lanyard, naming the person who replies most, with tally marks, a fan score, the top five fans, a reply-back check and a challenge link to share.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!--og--><meta property="og:title" content="Who's your biggest fan on X?"><meta property="og:description" content="Type your X handle and find out who shows up for you."><meta name="twitter:card" content="summary"><!--/og-->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#2b0611;--panel:#3d0c1b;--paper:#f8ece4;--soft:#dcb9b6;--hot:#ff6a55;--wine:#7d1433}
 *{box-sizing:border-box;min-width:0}
 html,body{background:var(--ink)}
-body{margin:0;color:var(--paper);font:500 17px/1.5 Archivo,system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip}
-h1,h2,h3{font-weight:800;line-height:1.03;letter-spacing:-.04em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+body{margin:0;color:var(--paper);font:400 17px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.06;letter-spacing:-.035em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
 p{margin:0}[hidden]{display:none!important}
-button,.btn{font:800 16px/1.2 Archivo,sans-serif;letter-spacing:-.01em;min-height:52px;padding:14px 24px;border:0;border-radius:999px;background:var(--hot);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:background .2s}
+button,.btn{font:500 16px/1.2 Onest,sans-serif;letter-spacing:-.01em;min-height:52px;padding:14px 24px;border:0;border-radius:999px;background:var(--hot);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:background .2s}
 button:hover,.btn:hover{background:#ff8573}button:disabled{opacity:.7;cursor:wait}
 :focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 .quiet{background:#5a1429;color:var(--paper)}.quiet:hover{background:#74203a}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ic{width:20px;height:20px;flex:none;margin-left:10px;transition:transform .2s ease-out}button:hover .ic,.btn:hover .ic{transform:translateX(3px)}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-go" viewBox="0 0 24 24" fill="none"><path d="M18.5 12L4.99997 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none"><path d="M3 21L10.5484 13.4516M21 3L13.4516 10.5484M13.4516 10.5484L8 3H3L10.5484 13.4516M13.4516 10.5484L21 21H16L10.5484 13.4516" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24" fill="none"><path d="M16.9504 12.1817C17.1981 12.814 16.5076 13.5726 15.1267 15.0899C13.6702 16.6902 12.9201 17.4904 12 17.5C11.0799 17.4904 10.3298 16.6902 8.87331 15.0899C7.49239 13.5726 6.80193 12.814 7.04964 12.1817C7.05868 12.1586 7.06851 12.1359 7.0791 12.1135C7.34928 11.542 8.24477 11.5029 10 11.5002V4.99998C10 4.53501 10 4.30253 10.0511 4.11179C10.1898 3.59414 10.5941 3.1898 11.1118 3.05111C11.3025 3 11.535 3 12 3C12.4649 3 12.6974 3 12.8882 3.05111C13.4058 3.1898 13.8102 3.59414 13.9489 4.11179C14 4.30253 14 4.53501 14 4.99998V11.5002C15.7552 11.5029 16.6507 11.542 16.9209 12.1135C16.9315 12.1359 16.9413 12.1586 16.9504 12.1817Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M5.00006 21H19.0001" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+<symbol id="i-dare" viewBox="0 0 24 24" fill="none"><path d="M2.5 20.4998C2.78417 16.8055 5.8 13.719 9.50082 13.5376C9.81335 13.5222 10.1446 13.5094 10.5 13.4996L11.495 13.566C11.8368 13.5888 12.1723 13.6342 12.5 13.7008" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><circle cx="10.5" cy="6.49963" r="4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M17.5141 21.4754H17.5016M15.5 15.9996C15.5 14.8951 16.3954 13.9996 17.5 13.9996C18.6046 13.9996 19.5 14.8951 19.5 15.9996C19.5 16.7567 19.0793 17.4156 18.459 17.7552C17.9745 18.0204 17.5 18.4473 17.5 18.9996M17.5266 21.4754C17.5266 21.4892 17.5154 21.5004 17.5016 21.5004C17.4878 21.5004 17.4766 21.4892 17.4766 21.4754C17.4766 21.4616 17.4878 21.4504 17.5016 21.4504C17.5154 21.4504 17.5266 21.4616 17.5266 21.4754Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none"><path d="M10 13.229C10.1416 13.4609 10.3097 13.6804 10.5042 13.8828C11.7117 15.1395 13.5522 15.336 14.9576 14.4722C15.218 14.3121 15.4634 14.1157 15.6872 13.8828L18.9266 10.5114C20.3578 9.02184 20.3578 6.60676 18.9266 5.11718C17.4953 3.6276 15.1748 3.62761 13.7435 5.11718L13.03 5.85978" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M10.9703 18.14L10.2565 18.8828C8.82526 20.3724 6.50471 20.3724 5.07345 18.8828C3.64218 17.3932 3.64218 14.9782 5.07345 13.4886L8.31287 10.1172C9.74413 8.62761 12.0647 8.6276 13.4959 10.1172C13.6904 10.3195 13.8584 10.539 14 10.7708" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24" fill="none"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 4V20M20 12H4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+</svg>
 <style>
 main{max-width:1120px;margin:auto;padding:0 20px 72px}
 .result{align-items:start}.result>div:last-child{padding-top:36px}.stage{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(32px,7vw,96px);align-items:center;min-height:min(760px,92vh)}
@@ -25,24 +35,30 @@ main{max-width:1120px;margin:auto;padding:0 20px 72px}
 .clip{width:58px;height:16px;border-radius:5px;margin:-2px auto -8px;background:#c9a9a0;position:relative}
 .pass{background:var(--paper);color:var(--ink);border-radius:28px;padding:26px 18px 22px;position:relative}
 .pass::before{content:"";position:absolute;top:9px;left:50%;width:76px;height:9px;margin-left:-38px;border-radius:9px;background:var(--ink)}
-.face{display:grid;place-items:center;width:100%;aspect-ratio:1/.92;border-radius:12px;object-fit:cover;background:var(--wine);color:var(--paper);overflow:hidden;font:800 min(42vw,190px)/1 Archivo,sans-serif}
+.face{display:grid;place-items:center;width:100%;aspect-ratio:1/.92;border-radius:12px;object-fit:cover;background:var(--wine);color:var(--paper);overflow:hidden;font:500 min(42vw,190px)/1 Onest,sans-serif}
 .pass p{font-size:16px;line-height:1.3}
 .tag{container-type:inline-size}#name{font-size:min(50px,calc(100cqi/(var(--n,9.4)*.68)));margin:4px 0 0;color:var(--wine)}
 #tally{display:block;height:46px;width:100%;margin-top:16px}
-.drop{animation:drop 1.3s cubic-bezier(.16,1,.3,1)}@keyframes drop{0%{transform:translateY(-70%) rotate(7deg)}55%{transform:rotate(-2.5deg)}100%{transform:none}}
+.drop{animation:drop .7s cubic-bezier(.16,1,.3,1)}@keyframes drop{0%{transform:translateY(-70%) rotate(7deg)}55%{transform:rotate(-2.5deg)}100%{transform:none}}
 .spin{animation:sway 1.8s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-h1{font-size:clamp(46px,7.4vw,86px)}h3{font-size:22px;letter-spacing:-.02em}.lead{font-size:19px;color:var(--soft);margin-top:20px;max-width:32em}
+h1{font-size:clamp(33px,9.2vw,78px)}h3{font-size:22px;letter-spacing:-.02em}.lead{font-size:19px;color:var(--soft);margin-top:20px;max-width:32em}
 form{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;max-width:520px}
 .field{flex:1 1 220px;display:flex;align-items:center;background:var(--panel);border:1px solid #b06a78;border-radius:999px;padding-left:20px}.field:focus-within{outline:3px solid var(--paper);outline-offset:2px}
-.field input{flex:1;border:0;outline:0;background:none;color:var(--paper);font:500 17px Archivo,sans-serif;height:52px;padding:0 16px 0 2px}.field input::placeholder{color:#d3a3a8}
+.field input{flex:1;border:0;outline:0;background:none;color:var(--paper);font:500 17px Onest,sans-serif;height:52px;padding:0 16px 0 2px}.field input::placeholder{color:#d3a3a8}
 #msg{margin-top:14px;min-height:1.5em}
 #said{list-style:none;margin:6px 0 0;padding:0}#said a{display:block;color:var(--paper);font-size:18px;line-height:1.4;padding:10px 0;text-decoration:underline;text-decoration-color:var(--hot);text-underline-offset:4px;overflow-wrap:anywhere}#said a:hover{color:var(--hot)}
 #name a{color:inherit;text-decoration:none}
 .part{margin-top:36px}.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-#facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:18px 20px;margin:14px 0 0}#facts div{border-top:3px solid var(--hot);padding-top:10px}#facts dt{font-size:15px;color:var(--soft)}#facts dd{margin:0;font-size:28px;font-weight:800;letter-spacing:-.03em}
-#top{list-style:none;margin:10px 0 0;padding:0}#top li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #74203a}#top b{width:1.2em;font-size:20px}#top .pic{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--wine);display:grid;place-items:center;font-weight:800;font-size:22px}#top a{color:var(--paper);font-weight:800;text-decoration:none;overflow-wrap:anywhere;flex:1;padding:12px 0}#top a:hover{color:var(--hot)}#top span{color:var(--soft);font-size:16px;flex:none}
+#facts{font-size:clamp(22px,2.7vw,28px);line-height:1.35;letter-spacing:-.02em;margin-top:10px;text-wrap:pretty}#facts b{font-weight:500;color:var(--hot)}
+#top{list-style:none;margin:10px 0 0;padding:0}#top li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #74203a}#top b{width:1.2em;font-size:20px}#top .pic{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--wine);display:grid;place-items:center;font-weight:500;font-size:22px}#top a{color:var(--paper);font-weight:500;text-decoration:none;overflow-wrap:anywhere;flex:1;padding:12px 0}#top a:hover{color:var(--hot)}#top span{color:var(--soft);font-size:16px;flex:none}
 #best{border-top:1px solid #74203a;border-bottom:1px solid #74203a;padding:20px 0;margin-top:28px}
-@media(max-width:760px){.result>div:last-child{padding-top:0}.stage{grid-template-columns:minmax(0,1fr);gap:32px;min-height:0;padding-bottom:16px}.hang{max-width:310px}.strap{height:44px}.result .hang{position:static}.home{padding-top:28px}.home .hang{order:2}.home .strap{height:26px}}
+.home{display:flex;flex-direction:column;align-items:center;text-align:center;gap:52px;min-height:0;padding-top:clamp(56px,11vh,120px);position:relative;isolation:isolate}
+.home::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='120'%3E%3Cpath d='M20 34L19 74M34 34L32 74M48 34L47 74M62 34L60 74M10 68L72 40M100 34L99 74M114 34L112 74M128 34L127 74' fill='none' stroke='%23420f20' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 50% 0;-webkit-mask-image:linear-gradient(transparent 25%,#000 85%);mask-image:linear-gradient(transparent 25%,#000 85%)}
+.home .lead{margin-inline:auto;text-wrap:balance}#peek{overflow-wrap:anywhere}#faq{border-top:1px solid transparent}.home+#faq{margin-top:0;padding-top:64px;position:relative}.home+#faq::before{content:"";position:absolute;top:0;left:50%;width:100vw;margin-left:-50vw;border-top:1px solid #74203a}.home form{margin-inline:auto}.home #ask,.home>div:last-child{width:100%}
+.home .hang{order:2;margin:0;align-self:center;max-width:340px;height:clamp(230px,36vh,292px);overflow:hidden;text-align:left}.home .strap,.home .clip{display:none}
+.home .hang.spin{overflow:visible;clip-path:inset(-40px -60px 0)}
+#faq{max-width:680px;margin:72px auto 0}#faq h2{font-size:clamp(28px,4.4vw,40px);text-align:center;margin-bottom:20px}#faq details{border-bottom:1px solid #74203a}#faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:14px 0;font-weight:500;font-size:18px;cursor:pointer;list-style:none}#faq summary::-webkit-details-marker{display:none}#faq summary .ic{transition:transform .2s}#faq [open] summary .ic{transform:rotate(45deg)}#faq details p{color:var(--soft);padding:0 32px 20px 0}
+@media(max-width:760px){.result>div:last-child{padding-top:0}.stage{grid-template-columns:minmax(0,1fr);gap:32px;min-height:0;padding-bottom:16px}.hang{max-width:310px}.strap{height:44px}.result .hang{position:static}.home{padding-top:44px;padding-bottom:0;gap:40px}.home .hang{max-width:290px;height:218px}.home form{flex-direction:column}.home .field{flex:none}#go{width:100%}.acts .btn,.acts button{flex:1 1 100%}}
 </style>
 <main>
 <p id="demo" hidden style="padding-top:14px;font-size:15px;color:var(--soft)"><strong style="color:var(--paper)">This is a design preview. It does not check real accounts yet, so every handle gets the same made-up person.</strong><br> <button class="quiet" id="d1" type="button" style="min-height:44px;padding:8px 16px;font-size:15px">Fan pass</button> <button class="quiet" id="d2" type="button" style="min-height:44px;padding:8px 16px;font-size:15px">Small account pass</button></p>
@@ -54,27 +70,34 @@ form{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;max-width:520px}
  </div>
  <div>
   <div id="ask"><h1 id="q">Who's your biggest fan on X?</h1>
-   <p class="lead" id="lead">Somebody keeps showing up in your replies. Type your handle and find out who.</p><p id="peek" hidden style="margin-top:14px"><a id="peeka" style="color:var(--paper);text-underline-offset:4px;display:inline-block;padding:10px 0"></a></p></div>
+   <p class="lead" id="lead">Somebody keeps showing up in your replies. Type your handle to see who.</p><p id="peek" hidden style="margin-top:14px"><a id="peeka" style="color:var(--paper);text-underline-offset:4px;display:inline-block;padding:10px 0"></a></p></div>
   <div id="result" hidden aria-live="polite">
    <p id="you" style="font-size:19px;color:var(--soft)"></p>
    <h2 id="head" style="font-size:clamp(38px,5.6vw,64px);margin-top:4px"></h2>
    <p id="why" class="lead" style="margin-top:14px"></p>
-   <div class="acts" id="acts"><a class="btn" id="post" target="_blank" rel="noopener">Post it and tag them</a><a class="btn quiet" id="save">Save picture</a><a class="btn quiet" id="dare" target="_blank" rel="noopener">Challenge my friends</a><button class="quiet" id="copy" type="button">Copy challenge link</button></div>
+   <div class="acts" id="acts"><a class="btn" id="post" target="_blank" rel="noopener"><span id="postt">Post it and tag them</span><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></a><a class="btn quiet" id="save">Save picture<svg class="ic" aria-hidden="true"><use href="#i-save"/></svg></a><a class="btn quiet" id="dare" target="_blank" rel="noopener">Challenge my friends<svg class="ic" aria-hidden="true"><use href="#i-dare"/></svg></a><button class="quiet" id="copy" type="button"><span id="copyt">Copy challenge link</span><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
    <div id="slot"></div>
-   <div class="part" id="receipts"><h3>The receipts</h3><dl id="facts"></dl><p id="how" style="font-size:15px;color:var(--soft);margin-top:14px"></p></div>
+   <div class="part" id="receipts"><h3>The receipts</h3><p id="facts"></p><p id="how" style="font-size:15px;color:var(--soft);margin-top:14px"></p></div>
    <div class="part" id="mutual"><h3 id="mhead"></h3><p id="mtext" style="margin-top:8px"></p></div>
-   <div class="part" id="five"><h3 id="fhead"></h3><ol id="top"></ol><a class="btn quiet" id="post5" target="_blank" rel="noopener" style="margin-top:18px">Post my top fans</a></div>
-   <div class="part" id="proof"><h3>What they said to <span id="towho">you</span></h3><ul id="said"></ul><a class="btn quiet" id="profile" target="_blank" rel="noopener" style="margin-top:16px"></a></div>
+   <div class="part" id="five"><h3 id="fhead"></h3><ol id="top"></ol><a class="btn quiet" id="post5" target="_blank" rel="noopener" style="margin-top:18px">Post my top fans<svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></a></div>
+   <div class="part" id="proof"><h3>What they said to <span id="towho">you</span></h3><ul id="said"></ul><a class="btn quiet" id="profile" target="_blank" rel="noopener" style="margin-top:16px"><span id="proft"></span><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg></a></div>
    <div id="best"><h3>Best recent post</h3><p id="btext" style="font-size:19px;line-height:1.45;margin-top:8px;overflow-wrap:anywhere"></p><p id="bnum" style="margin-top:8px;color:var(--soft)"></p></div>
    <p id="basis" style="font-size:15px;color:var(--soft);margin-top:16px"></p>
   </div>
   <div id="again"><h2 id="yours" hidden style="font-size:28px;margin-top:36px">Check another handle</h2>
-  <form id="form"><label class="field"><span aria-hidden="true" style="color:#d3a3a8">@</span><input id="handle" name="handle" aria-label="Your X handle" placeholder="yourhandle" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" required></label><button id="go">Find my fan</button></form>
+  <form id="form"><label class="field"><span aria-hidden="true" style="color:#d3a3a8">@</span><input id="handle" name="handle" aria-label="Your X handle" placeholder="yourhandle" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" required></label><button id="go"><span id="got">Find my fan</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button></form>
   <p id="msg" role="status"></p></div>
  </div>
 </section>
-<footer style="margin-top:32px;font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between">
- <p>New Year 2027 edition. Uses public posts only. Just for fun, not made by X.<br>Do not want to appear? <a href="https://x.com/Gemcoin20" target="_blank" rel="noopener" style="color:var(--paper)">Message @Gemcoin20</a> and we will take you off.</p>
+<section id="faq"><h2>Good to know</h2>
+<details name="faq"><summary>Do I need to log in?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. You only type your handle. We never ask for your password.</p></details>
+<details name="faq"><summary>How do you pick my biggest fan?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We look at a sample of the public replies people sent you. Whoever replied most comes first. When two people are close, the result can change.</p></details>
+<details name="faq"><summary>Why did I get a card about myself?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We found no recent replies to you, or X did not show us any. Post something, get people talking, and try again another day.</p></details>
+<details name="faq"><summary>Does it work for private accounts?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. We can only read public posts.</p></details>
+<details name="faq"><summary>Can I be taken off?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. <a href="https://x.com/Gemcoin20" target="_blank" rel="noopener" style="color:var(--paper)">Message @Gemcoin20</a> on X and we will remove you.</p></details>
+</section>
+<footer style="margin-top:56px;font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between">
+ <p>New Year 2027 edition. Uses public posts only. Just for fun, not made by X.</p>
 </footer>
 </main>
 <!-- Mindcase badge: counts a user when a check starts and finishes -->
@@ -107,14 +130,13 @@ function show(c,visiting){
  for(const i of['receipts','proof'])$(i).hidden=!f;
  $('mutual').hidden=!f||f.back==null;$('five').hidden=fans.length<2;
  if(f){
-  const rows=[['Fan score',f.score],['Replies found',f.replies],['Different posts',f.posts]];
-  if(f.days)rows.push(['Different days',f.days],['Earliest we found',new Date(f.first+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'})]);
-  $('facts').replaceChildren(...rows.map(([k,v])=>make('div',{},make('dt',{textContent:k}),make('dd',{textContent:v}))));
-  $('how').textContent='Fan score gives 10 points for each reply, 5 for each different post and 5 for each different day, up to 100.';
+  const b=t=>make('b',{textContent:t}),day=f.first&&new Date(f.first+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  $('facts').replaceChildren(b(many(f.replies,'reply','replies')),' to ',b(many(f.posts,'post','posts')),...(f.days?[', on ',b(many(f.days,'day','different days')),'. The first one we found was on ',b(day)]:[]),'.');
+  $('how').textContent=`That makes a fan score of ${f.score} out of 100: 10 points for each reply, and 5 for each post and each day.`;
   const own=visiting?me:'you';
   $('mhead').textContent=f.back?(visiting?`${me} replies back`:'You reply back'):(visiting?`Does ${me} reply back?`:'Do you reply back?');
   $('mtext').textContent=f.back?`We found ${many(f.back,'reply','replies')} from ${own} to @${f.handle} in the last ${c.checked} posts we checked. It is mutual.`:`Not lately. We found no reply from ${own} to @${f.handle} in the last ${c.checked} posts we checked. ${visiting?'Awkward.':'Go and say hello.'}`;
-  $('towho').textContent=visiting?me:'you';$('profile').textContent=`Open @${f.handle} on X`;link2($('profile'),xurl(f.handle));
+  $('towho').textContent=visiting?me:'you';$('proft').textContent=`Open @${f.handle} on X`;link2($('profile'),xurl(f.handle));
   $('said').replaceChildren(...(f.proof||[]).map(p=>make('li',{},link2(make('a',{textContent:p.text}),p.url))));
  }
  $('fhead').textContent=`${visiting?me+"'s":'Your'} top ${fans.length} fans`;
@@ -123,21 +145,21 @@ function show(c,visiting){
  $('basis').textContent=`Based on the last ${c.checked} posts and replies${f?`, and a sample of ${many(c.heard,'reply','replies')} people sent ${visiting?'them':'you'}`:''}.`;
  const page=location.origin+'/c/'+encodeURIComponent(c.handle);dare=location.origin+'/u/'+encodeURIComponent(c.handle);
  $('post').href=tweet(f?`My biggest fan on X is @${f.handle}.\n\nThank you for showing up in my replies. I see you and I appreciate you.\n\nWho's yours? Find out here:`:`I'm heading into 2027 as a ${c.title} on X.\n\n${c.line}.\n\nWhat are you? Find out here:`,page);
- $('post').textContent=f?'Post it and tag them':'Post it on X';
+ $('postt').textContent=f?'Post it and tag them':'Post it on X';
  $('post5').href=tweet(`The people who show up in my replies the most:\n\n${fans.map((p,i)=>`${i+1}. @${p.handle}`).join('\n')}\n\nThank you for the support. I see you all.\n\nWho are your top fans? Find out here:`,page);
  $('dare').href=tweet("I just found out who my biggest fan on X is.\n\nCan you guess who? Drop your guess below, then find yours here:",dare);
  $('save').hidden=DEMO;$('save').href='/api/image?save=1&h='+encodeURIComponent(c.handle);
  $('acts').hidden=$('post5').hidden=!!visiting;$('dare').hidden=$('copy').hidden=!f;
  $('yours').textContent=visiting?"Now find out who's yours":'Check another handle';
 }
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(dare);$('copy').textContent='Copied'}catch{$('copy').textContent=dare}setTimeout(()=>$('copy').textContent='Copy challenge link',4000)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(dare);$('copyt').textContent='Copied'}catch{$('copyt').textContent=dare}setTimeout(()=>$('copyt').textContent='Copy challenge link',4000)};
 function lock(h){
- $('q').textContent=`Who is @${h}'s biggest fan?`;$('q').style.fontSize='clamp(38px,6vw,68px)';
- $('lead').textContent=`@${h} already found out. Type your own handle and find yours.`;
+ $('q').textContent=`Who is @${h}'s biggest fan?`;$('q').style.fontSize='clamp(28px,7.6vw,64px)';
+ $('lead').textContent=`@${h} already found out. Type your handle to find yours.`;
  $('over').textContent=`@${h}'s biggest fan is`;setName('Locked');$('count').textContent='Can you guess?';
  $('peek').hidden=false;$('peeka').textContent=`Just show me @${h}'s fan`;$('peeka').href='/c/'+encodeURIComponent(h);
 }
-const busy=on=>{$('go').disabled=on;$('go').textContent=on?'Looking...':'Find my fan';$('award').classList.toggle('spin',on)};
+const busy=on=>{$('go').disabled=on;$('got').textContent=on?'Looking...':'Find my fan';$('award').classList.toggle('spin',on)};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const sample=(handle,replies,posts,days,back)=>({handle,replies,posts,days,back,first:'2026-11-03',score:Math.min(100,replies*10+posts*5+days*5),outOf:37,proof:[{url:'#',text:'Sample reply: you said what we were all thinking'},{url:'#',text:'Sample reply: first to comment, as usual'}]});
 const samples={fan:h=>{const fans=[sample('sample_person',6,4,4,0),sample('made_up_two',4,3,3,1),sample('made_up_three',3,3,2,0),sample('made_up_four',2,2,2,0),sample('made_up_five',2,1,1,0)];return{handle:h,fans,fan:fans[0],title:'Debate Starter',line:'You post, they argue',best:{text:'Jollof does not need a debate, it needs a bigger pot.',likes:1240,replies:386,reposts:211},checked:20,heard:38}},small:h=>({handle:h,fans:[],fan:null,title:'Hidden Gem',line:'Early supporters will brag about this',best:{text:'Day 12 of learning to code. The button finally works.',likes:7,replies:0,reposts:1},checked:18,heard:0})};

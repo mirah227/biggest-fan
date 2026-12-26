@@ -11,7 +11,7 @@
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
-    "@fontsource/archivo": "^5.3.1",
+    "@fontsource/onest": "^5.3.2",
     "@vercel/og": "^0.6.0"
   }
 }
