@@ -65,19 +65,17 @@ export function tall(card) {
   const row = (p, i) => el('div', { width: 385, alignItems: 'center', marginTop: 18 },
     el('div', { width: 34, fontSize: 28, fontWeight: 500, color: WINE }, String(i + 2)),
     face(p, 64, 64, 32),
-    el('div', { flexDirection: 'column', marginLeft: 14 },
-      el('div', { fontSize: fit(`@${p.handle}`, 262, 27), fontWeight: 500 }, `@${p.handle}`),
-      el('div', { fontSize: 23 }, many(p.replies, 'reply', 'replies'))));
+    el('div', { marginLeft: 14, fontSize: fit(`@${p.handle}`, 262, 29), fontWeight: 500 }, `@${p.handle}`));
   return el('div', { width: 1080, height: 1350, background: INK, color: INK, fontFamily: 'Onest', fontWeight: 400, flexDirection: 'column', alignItems: 'center' },
     el('div', { width: 72, height: 76, background: HOT }),
     el('div', { width: 122, height: 34, borderRadius: 10, background: '#c9a9a0', marginTop: -4, marginBottom: -16 }),
     el('div', { flexDirection: 'column', alignItems: 'flex-start', width: 860, background: PAPER, borderRadius: 56, padding: '24px 40px 40px' },
       el('div', { width: 160, height: 18, borderRadius: 9, background: INK, alignSelf: 'center', marginBottom: 22 }),
-      face(f.who, 780, rest.length ? 500 : 660, 24),
+      face(f.who, 780, rest.length ? 580 : 740, 24),
       el('div', { fontSize: 34, marginTop: 28 }, f.over),
       big(f.name, fit(f.name, 780, 92), { marginTop: 6, color: WINE }),
-      el('div', { marginTop: 24 }, tally(f.marks, f.marks > 20 ? 54 : 66, '#c4203f')),
-      el('div', { fontSize: 32, marginTop: 14 }, f.count),
+      // No reply counts here: the saved picture names the fans, it doesn't keep score of replies.
+      el('div', { fontSize: 34, marginTop: 18 }, f.fan ? `Fan score ${f.fan.score}` : f.count),
       ...(rest.length ? [el('div', { flexWrap: 'wrap', justifyContent: 'space-between', width: 780, marginTop: 22, paddingTop: 6, borderTop: '2px solid #dcc3b8' }, ...rest.map(row))] : [])),
     el('div', { flexGrow: 1, alignItems: 'center', justifyContent: 'center', fontSize: 36, fontWeight: 500 },
       el('div', { color: HOT, marginRight: 14 }, f.fan ? "Who's yours?" : 'What are you?'),

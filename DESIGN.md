@@ -29,3 +29,5 @@ Result: the pass hangs on the left and stays in view. Share buttons come before 
 
 ## Words
 Short and plain. Say only what the data shows, and call it a sample. Thank people. No slogans.
+
+Saved picture: names, photos and the fan score only. No reply counts and no tally marks on it.
