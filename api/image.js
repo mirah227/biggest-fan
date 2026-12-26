@@ -7,6 +7,7 @@ import { cleanHandle, query, blocked, cardKey, visible } from '../lib/http.js';
 
 const font = f => readFile(join(process.cwd(), 'node_modules/@fontsource', f));
 const el = (type, style, ...children) => ({ type, props: { style: { display: 'flex', ...style }, children: children.length > 1 ? children : children[0] } });
+const SITE = 'biggest-fan-ten.vercel.app';
 const INK = '#2b0611', PAPER = '#f8ece4', HOT = '#ff6a55', SOFT = '#dcb9b6', WINE = '#7d1433';
 
 function tally(count, height, color) {
@@ -77,7 +78,10 @@ export function tall(card) {
       big(f.name, fit(f.name, 780, 92), { marginTop: 6, color: WINE }),
       el('div', { marginTop: 24 }, tally(f.marks, f.marks > 20 ? 54 : 66, '#c4203f')),
       el('div', { fontSize: 32, marginTop: 14 }, f.count),
-      ...(rest.length ? [el('div', { flexWrap: 'wrap', justifyContent: 'space-between', width: 780, marginTop: 22, paddingTop: 6, borderTop: '2px solid #dcc3b8' }, ...rest.map(row))] : [])));
+      ...(rest.length ? [el('div', { flexWrap: 'wrap', justifyContent: 'space-between', width: 780, marginTop: 22, paddingTop: 6, borderTop: '2px solid #dcc3b8' }, ...rest.map(row))] : [])),
+    el('div', { flexGrow: 1, alignItems: 'center', justifyContent: 'center', fontSize: 36, fontWeight: 500 },
+      el('div', { color: HOT, marginRight: 14 }, f.fan ? "Who's yours?" : 'What are you?'),
+      el('div', { color: PAPER }, SITE)));
 }
 export async function render(card, kind) {
   const [plain, bold] = await Promise.all([400, 500].map(w => font(`onest/files/onest-latin-${w}-normal.woff`)));
