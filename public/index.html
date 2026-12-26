@@ -146,7 +146,11 @@ function show(c,visiting){
  const page=location.origin+'/c/'+encodeURIComponent(c.handle);dare=location.origin+'/u/'+encodeURIComponent(c.handle);
  $('post').href=tweet(f?`My biggest fan on X is @${f.handle}.\n\nThank you for showing up in my replies. I see you and I appreciate you.\n\nWho's yours? Find out here:`:`I'm heading into 2027 as a ${c.title} on X.\n\n${c.line}.\n\nWhat are you? Find out here:`,page);
  $('postt').textContent=f?'Post it and tag them':'Post it on X';
- $('post5').href=tweet(`The people who show up in my replies the most:\n\n${fans.map((p,i)=>`${i+1}. @${p.handle}`).join('\n')}\n\nThank you for the support. I see you all.\n\nWho are your top fans? Find out here:`,page);
+ // Three first lines that take turns, so people don't all post the same words.
+ const n=fans.length,first=[`I checked who really shows up for me on X. It's these ${n}:`,new Date().getFullYear()<2027?`Before 2026 ends, I have to thank these ${n} people:`:`My first thank you of 2027 goes to these ${n} people:`,"If you've ever seen my replies, you know these names:"];
+ let turn=Math.floor(Math.random()*3);
+ const write5=()=>{$('post5').href=tweet(`${first[turn]}\n\n${fans.map((p,i)=>`${i+1}. @${p.handle}`).join('\n')}\n\nThank you for the support. I see you all.\n\nWho are your top fans? Find out here:`,page)};
+ write5();$('post5').onclick=()=>setTimeout(()=>{turn=(turn+1)%3;write5()},500);
  $('dare').href=tweet("I just found out who my biggest fan on X is.\n\nCan you guess who? Drop your guess below, then find yours here:",dare);
  $('save').hidden=DEMO;$('save').href='/api/image?save=1&h='+encodeURIComponent(c.handle);
  $('acts').hidden=$('post5').hidden=!!visiting;$('dare').hidden=$('copy').hidden=!f;
