@@ -18,7 +18,7 @@ button:hover,.btn:hover{background:#ff8573}button:disabled{opacity:.7;cursor:wai
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-main{max-width:1120px;margin:auto;padding:0 20px 40px}
+main{max-width:1120px;margin:auto;padding:0 20px 72px}
 .result{align-items:start}.result>div:last-child{padding-top:36px}.stage{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(32px,7vw,96px);align-items:center;min-height:min(760px,92vh)}
 .result .hang{position:sticky;top:0;margin:0 auto}.hang{align-self:start;transform-origin:50% 0;max-width:380px;width:100%;margin:auto}
 .strap{width:34px;height:84px;margin:auto;background:var(--hot)}
@@ -75,10 +75,10 @@ form{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;max-width:520px}
 </section>
 <footer style="margin-top:32px;font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between">
  <p>New Year 2027 edition. Uses public posts only. Just for fun, not made by X.<br>Do not want to appear? <a href="https://x.com/Gemcoin20" target="_blank" rel="noopener" style="color:var(--paper)">Message @Gemcoin20</a> and we will take you off.</p>
- <!-- MINDCASE BADGE: paste the badge code from the Break the Feed page on the next line -->
- <div id="mindcase-badge"></div>
 </footer>
 </main>
+<!-- Mindcase badge: counts a user when a check starts and finishes -->
+<script src="https://api.mindcase.co/badge.js" data-key="d0b7b5988c984886aa9fd3c6f6ef8254" defer></script>
 <script>{
 const DEMO=false;
 const $=i=>document.getElementById(i),fmt=v=>new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(v||0);
@@ -141,10 +141,12 @@ const busy=on=>{$('go').disabled=on;$('go').textContent=on?'Looking...':'Find my
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const sample=(handle,replies,posts,days,back)=>({handle,replies,posts,days,back,first:'2026-11-03',score:Math.min(100,replies*10+posts*5+days*5),outOf:37,proof:[{url:'#',text:'Sample reply: you said what we were all thinking'},{url:'#',text:'Sample reply: first to comment, as usual'}]});
 const samples={fan:h=>{const fans=[sample('sample_person',6,4,4,0),sample('made_up_two',4,3,3,1),sample('made_up_three',3,3,2,0),sample('made_up_four',2,2,2,0),sample('made_up_five',2,1,1,0)];return{handle:h,fans,fan:fans[0],title:'Debate Starter',line:'You post, they argue',best:{text:'Jollof does not need a debate, it needs a bigger pot.',likes:1240,replies:386,reposts:211},checked:20,heard:38}},small:h=>({handle:h,fans:[],fan:null,title:'Hidden Gem',line:'Early supporters will brag about this',best:{text:'Day 12 of learning to code. The button finally works.',likes:7,replies:0,reposts:1},checked:18,heard:0})};
+// The badge must never break the page, even if it is blocked or slow to load.
+const count=step=>{try{window.mindcase?.[step]?.()}catch{}};
 async function find(raw){
  const h=raw.trim().replace(/^(https?:\/\/)?(www\.|mobile\.)?(x|twitter)\.com\//i,'').replace(/^@/,'').split(/[/?#]/)[0];
  if(!/^\w{1,15}$/.test(h)){$('msg').textContent='That does not look like an X handle. Try something like @yourname.';return}
- busy(true);const lines=['Reading your recent posts. This takes about 20 to 30 seconds.','Finding everyone who replied to you...','Counting the loyal ones...','Almost there, printing the pass. Please keep this page open.'];
+ busy(true);if(!DEMO)count('start');const lines=['Reading your recent posts. This takes about 20 to 30 seconds.','Finding everyone who replied to you...','Counting the loyal ones...','Almost there, printing the pass. Please keep this page open.'];
  let i=0;$('msg').textContent=lines[0];const t=setInterval(()=>$('msg').textContent=lines[Math.min(++i,3)],DEMO?500:6000);
  try{
   if(DEMO){await wait(1600);show(samples.fan(h));$('msg').textContent='';return}
@@ -153,7 +155,7 @@ async function find(raw){
    const j=await r.json().catch(()=>({}));
    if(r.status===202){await wait(1500);continue}
    if(!r.ok)throw Error(j.error||'Something went wrong. Please try again.');
-   show(j.card);$('msg').textContent='';history.replaceState(null,'','/c/'+encodeURIComponent(j.card.handle));scrollTo({top:0});return}
+   show(j.card);count('finish');$('msg').textContent='';history.replaceState(null,'','/c/'+encodeURIComponent(j.card.handle));scrollTo({top:0});return}
   throw Error('This is taking too long. Please try again in a minute.');
  }catch(e){$('msg').textContent=e instanceof TypeError?'Your connection dropped. Please try again.':e.message}
  finally{clearInterval(t);busy(false)}
