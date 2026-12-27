@@ -2,6 +2,8 @@
 
 Your year on X, as a passport. Type an X handle and get a 2026 passport to flip through: an ID page with a funny title, the busiest day and time, the person who replies most, the rest of the top five, and a post people loved. Then post it, save the picture, or send a challenge link (`/u/handle`) that hides the answer. Links to the older fan cards still work. Built on the Mindcase X APIs for Break the Feed.
 
+**Quick X ID** (`/api/quick`, shared at `/i/handle`) reads one profile only, so it takes about 10 seconds and costs $0.0005. Its limits are `MAX_NEW_IDS_PER_DAY` (2000) and `MAX_NEW_IDS_PER_IP_PER_HOUR` (60).
+
 ## Put it online
 1. Import this GitHub repo at vercel.com. Leave the build settings as they are.
 2. In the Vercel project, add an Upstash Redis store. It keeps finished cards, so repeat visits cost nothing and shared links show a picture. It is required.

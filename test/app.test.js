@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { writeFile } from 'node:fs/promises';
-import { habits } from '../lib/score.js';
+import { habits, quickId } from '../lib/score.js';
 
 // A stand-in for Mindcase that answers in its documented format.
 let calls = [], slow = 0, broke = false;
@@ -83,9 +83,25 @@ test('busiest day follows the local clock and needs enough posts', () => {
   assert.equal(habits(late, 'not/a-zone').days[1], 9); assert.equal(habits(late.slice(3), 'UTC'), null);
 });
 test('people wait in line when too many start at once', async () => {
-  const store = await import('../lib/store.js'), key = () => `minute:${Math.floor(Date.now() / 6e4)}`;
-  await store.set(key(), 9, 60); calls = []; const r = await get('patient'); await store.drop(key());
+  const store = await import('../lib/store.js'), key = () => `jobs:${Math.floor(Date.now() / 6e4)}`;
+  await store.set(key(), 54, 60); calls = []; const r = await get('patient'); await store.drop(key());
   assert.equal(r.status, 202); assert.equal(r.line, true); assert.equal(calls.length, 0);
 });
-test('one network cannot drain the credits', async () => { const store = await import('../lib/store.js'); let last; for (let i = 0; i < 9; i++) { await store.drop(`minute:${Math.floor(Date.now() / 6e4)}`); last = await get('user' + i); } assert.equal(last.status, 429); });
+test('one network cannot drain the credits', async () => { const store = await import('../lib/store.js'); let last; for (let i = 0; i < 9; i++) { await store.drop(`jobs:${Math.floor(Date.now() / 6e4)}`); last = await get('user' + i); } assert.equal(last.status, 429); });
 test.after(() => fake.close());
+test('quick ID needs one lookup, is saved, and has its own page and picture', async () => {
+  const quick = (await import('../api/quick.js')).default, store = await import('../lib/store.js'); await store.drop(`jobs:${Math.floor(Date.now() / 6e4)}`);
+  calls = []; let r = await hit(quick, '/api/quick?h=speedy'); assert.equal(r.status, 200, r.body); const id = JSON.parse(r.body).id;
+  assert.equal(calls.length, 1); assert.deepEqual([id.handle, id.followers, id.joined], ['speedy', 1908, '2024-10']); assert.ok(id.title);
+  await hit(quick, '/api/quick?h=speedy'); assert.equal(calls.length, 1);
+  assert.equal((await hit(quick, '/api/quick?h=nobodyyet', 'GET')).status, 405); assert.equal((await hit(quick, '/api/quick?h=ghost')).status, 404);
+  assert.match((await hit(share, '/api/share?id=1&h=speedy', 'GET')).body, /@speedy is a/); assert.equal((await hit(image, '/api/image?id=1&h=speedy', 'GET')).status, 200);
+  assert.equal((await hit(image, '/api/image?id=1&h=mirah', 'GET')).status, 404);
+});
+test('quick ID titles', () => {
+  const now = Date.parse('2026-12-27'), t = p => quickId(p, 'x', now).title;
+  assert.equal(t({ followers: 10, following: 20, tweets: 100, accountCreated: '2026-12-01T00:00:00Z' }), 'Fresh Arrival');
+  assert.equal(t({ followers: 1908, following: 300, tweets: 4084, accountCreated: '2024-10-23T00:00:00Z' }), 'Local Celebrity');
+  assert.equal(t({ followers: 200, following: 210, tweets: 900, accountCreated: '2024-10-23T00:00:00Z' }), 'Fair Trader');
+  assert.equal(t({}), 'Silent Observer');
+});

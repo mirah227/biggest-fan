@@ -7,6 +7,10 @@
     {
       "source": "/u/:handle",
       "destination": "/api/share?h=:handle&lock=1"
+    },
+    {
+      "source": "/i/:handle",
+      "destination": "/api/share?h=:handle&id=1"
     }
   ],
   "functions": {
@@ -19,8 +23,19 @@
     "api/image.js": {
       "includeFiles": "node_modules/@fontsource/onest/files/onest-latin-{400,500}-normal.woff"
     },
-    "api/probe.js": {
-      "maxDuration": 60
+    "api/quick.js": {
+      "maxDuration": 40
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/(.*).woff2",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
 }

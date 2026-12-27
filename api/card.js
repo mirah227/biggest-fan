@@ -1,25 +1,13 @@
 import * as store from '../lib/store.js';
 import { run, Pending, OutOfCredits } from '../lib/mindcase.js';
 import { buildCard, split, pickThreads, repliesTo } from '../lib/score.js';
-import { cleanHandle, query, blocked, cardKey, savedCard, visible, json } from '../lib/http.js';
+import { photo } from '../lib/photo.js';
+import { cleanHandle, query, blocked, cardKey, savedCard, visible, minuteFull, json } from '../lib/http.js';
 
 const YEAR = 2026, PARTS = [['01-01', '03-31'], ['04-01', '06-30'], ['07-01', '09-30'], ['10-01', '12-31']];
 const POSTS = 25, SEARCH = 40, THREADS = 4, REPLIES = 20; // about 4 cents for each new passport
-const PER_MINUTE = 9; // Mindcase starts at most 60 jobs a minute, and each passport needs 6
+const JOBS = 6; // Mindcase jobs for each passport
 const KEEP = 14 * 24 * 3600;
-
-async function photo(url, size) {
-  try {
-    const u = new URL(url);
-    if (u.protocol !== 'https:' || u.hostname !== 'pbs.twimg.com') return null;
-    u.pathname = u.pathname.replace(/_(normal|bigger|200x200|400x400)(\.\w+)$/, `_${size}x${size}$2`);
-    const r = await fetch(u, { signal: AbortSignal.timeout(4000), redirect: 'error' });
-    const type = r.headers.get('content-type') || '';
-    if (!r.ok || !/^image\/(jpeg|png)$/.test(type)) return null;
-    const b = Buffer.from(await r.arrayBuffer());
-    return b.length < 200_000 ? `data:${type};base64,${b.toString('base64')}` : null;
-  } catch { return null; }
-}
 
 async function make(handle, stamp, zone) {
   const t0 = Date.now(), took = {};
@@ -90,14 +78,13 @@ export default async function handler(req, res) {
       let stamp = await store.get(startKey);
       if (!stamp) { // only a brand new request uses up the limits
         // Too many people at once: wait in line, without using up a turn.
-        const minute = `minute:${Math.floor(Date.now() / 6e4)}`;
-        if (Number(await store.get(minute)) >= PER_MINUTE) return json(res, 202, { working: true, line: true });
+        if (await minuteFull(store, JOBS)) return json(res, 202, { working: true, line: true });
         const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim();
         if (await store.count(`ip:${ip}:${Math.floor(Date.now() / 36e5)}`, 3600) > Number(process.env.MAX_NEW_CARDS_PER_IP_PER_HOUR || 20))
           return json(res, 429, { error: 'Lots of passports from your network. Try again in an hour.' });
         if (await store.count(`day:${new Date().toISOString().slice(0, 10)}`, 90000) > Number(process.env.MAX_NEW_CARDS_PER_DAY || 150))
           return json(res, 429, { error: 'Today\'s passports are all gone. Come back tomorrow.' });
-        await store.count(minute, 120);
+        await store.count(`jobs:${Math.floor(Date.now() / 6e4)}`, 120, JOBS);
         stamp = String(Date.now());
         await store.set(startKey, stamp, 3600);
       }
