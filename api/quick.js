@@ -23,7 +23,7 @@ export default async function handler(req, res) {
       if (!stamp) {
         if (await minuteFull(store, 1)) return json(res, 202, { working: true, line: true });
         const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim();
-        if (await store.count(`ip:id:${ip}:${Math.floor(Date.now() / 36e5)}`, 3600) > Number(process.env.MAX_NEW_IDS_PER_IP_PER_HOUR || 60))
+        if (await store.count(`ip:id:${ip}:${Math.floor(Date.now() / 36e5)}`, 3600) > Number(process.env.MAX_NEW_IDS_PER_IP_PER_HOUR || 300))
           return json(res, 429, { error: 'Lots of IDs from your network. Try again in an hour.' });
         if (await store.count(`day:id:${new Date().toISOString().slice(0, 10)}`, 90000) > Number(process.env.MAX_NEW_IDS_PER_DAY || 2000))
           return json(res, 429, { error: "Today's IDs are all gone. Come back tomorrow." });

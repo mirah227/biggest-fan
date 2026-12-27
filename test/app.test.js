@@ -29,6 +29,7 @@ const fake = createServer(async (req, res) => {
 const tweets = h => Array.from({ length: 6 }, (_, i) => ({ tweetUrl: `https://x.com/${h}/status/${i}`, tweetText: `Post ${i} &amp; more https://t.co/x`, likes: i * 3, replies: h === 'quiet' ? 0 : i, retweets: 0, views: 10, isReply: false, author: who(h), postedDate: `2026-06-${String(2 + i * 7).padStart(2, '0')}T20:10:00Z` }));
 
 await new Promise(r => fake.listen(0, r));
+process.env.PASSPORTS = 'on';
 process.env.MINDCASE_API_URL = `http://localhost:${fake.address().port}`;
 process.env.MINDCASE_API_KEY = 'test'; process.env.MAX_NEW_CARDS_PER_IP_PER_HOUR = '8';
 const card = (await import('../api/card.js')).default, share = (await import('../api/share.js')).default, image = (await import('../api/image.js')).default;
@@ -104,4 +105,12 @@ test('quick ID titles', () => {
   assert.equal(t({ followers: 1908, following: 300, tweets: 4084, accountCreated: '2024-10-23T00:00:00Z' }), 'Local Celebrity');
   assert.equal(t({ followers: 200, following: 210, tweets: 900, accountCreated: '2024-10-23T00:00:00Z' }), 'Fair Trader');
   assert.equal(t({}), 'Silent Observer');
+});
+test('the passport switch', async () => {
+  const { PASSPORT } = await import('../lib/settings.js'), { readFile } = await import('node:fs/promises');
+  assert.match(await readFile('public/index.html', 'utf8'), new RegExp(`const PASSPORT=${PASSPORT};`));
+  process.env.PASSPORTS = 'off'; calls = [];
+  assert.equal((await get('someonenew')).status, 403); assert.equal(calls.length, 0);
+  assert.equal((await get('mirah')).status, 200); // already made, still opens
+  assert.equal((await hit(image, '/api/image?home=1', 'GET')).status, 200); process.env.PASSPORTS = 'on';
 });

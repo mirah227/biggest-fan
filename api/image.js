@@ -2,6 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from '@vercel/og';
+import { passportOpen } from '../lib/settings.js';
 import * as store from '../lib/store.js';
 import { cleanHandle, query, blocked, savedCard, idKey, visible } from '../lib/http.js';
 import { COVER, STAMP, LINES } from '../lib/art.js';
@@ -27,7 +28,7 @@ const stamp = (score, size, style) => el('div', { position: 'absolute', width: s
   pic(STAMP, size, size, { position: 'absolute', left: 0, top: 0 }),
   el('div', { flexDirection: 'column', alignItems: 'center', color: RED, transform: 'rotate(-13deg)', fontWeight: 500 },
     el('div', { fontSize: size * 0.25, lineHeight: 1, letterSpacing: '-0.03em' }, String(score)), el('div', { fontSize: size * 0.078, marginTop: size * 0.015 }, 'fan score')));
-const invite = (size, style) => el('div', { fontSize: size, fontWeight: 500, ...style }, el('div', { color: HOT, marginRight: size * 0.35 }, 'Get your passport:'), el('div', { color: PAPER }, SITE));
+const invite = (size, style) => el('div', { fontSize: size, fontWeight: 500, ...style }, el('div', { color: HOT, marginRight: size * 0.35 }, passportOpen() ? 'Get your passport:' : 'Get your X ID:'), el('div', { color: PAPER }, SITE));
 
 /** Wide picture for link previews: the passport lying open. */
 export function wide(card) {
@@ -41,13 +42,13 @@ export function wide(card) {
         el('div', { fontSize: 31 }, f ? `@${card.handle}'s biggest fan is` : `@${card.handle}'s 2026 on X`),
         big(n, fit(n, 490, 84), { marginTop: 10, color: WINE }),
         ...(f ? [el('div', { fontSize: 25, color: '#6d3a47', marginTop: 40 }, `@${card.handle} is known on X as`), big(card.title, fit(card.title, 490, 46), { marginTop: 6 })] : [el('div', { fontSize: 30, marginTop: 22 }, `${card.line}.`)])),
-      el('div', { flexDirection: 'column', fontWeight: 500, fontSize: 31 }, el('div', { color: RED }, "Who's yours?"), el('div', {}, 'Get your 2026 passport.'))));
+      el('div', { flexDirection: 'column', fontWeight: 500, fontSize: 31 }, el('div', { color: RED }, passportOpen() ? "Who's yours?" : 'See the whole passport.'), el('div', {}, passportOpen() ? 'Get your 2026 passport.' : 'Open it, then get your X ID.'))));
 }
 const closed = lines => el('div', { ...page, background: INK, color: PAPER },
   pic(COVER, 440, 623, { position: 'absolute', left: 84, top: 70, borderRadius: '6px 24px 24px 6px', transform: 'rotate(-4deg)' }),
   el('div', { position: 'absolute', left: 600, top: 0, width: 560, height: 630, flexDirection: 'column', justifyContent: 'center' }, ...lines));
 /** Wide picture for a challenge link: the answer stays hidden. */
-export const locked = card => closed([big('Who is', 78), big(`@${card.handle}'s`, fit(`@${card.handle}'s`, 540, 78), { color: HOT }), big('biggest fan?', 78), el('div', { fontSize: 31, marginTop: 30 }, 'Open to see, then find yours.')]);
+export const locked = card => closed([big('Who is', 78), big(`@${card.handle}'s`, fit(`@${card.handle}'s`, 540, 78), { color: HOT }), big('biggest fan?', 78), el('div', { fontSize: 31, marginTop: 30 }, passportOpen() ? 'Open to see, then find yours.' : 'Open to see the answer.')]);
 /** Wide picture for the site's own link. */
 export const home = () => closed([big('Your year', 88), big('on X, as a', 88), big('passport', 88, { color: HOT }), el('div', { fontSize: 31, marginTop: 30 }, 'See who your biggest fan is.')]);
 const short = v => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(v || 0);
@@ -63,6 +64,12 @@ export function id(c) {
         el('div', { flexWrap: 'wrap', marginTop: 12 }, fact('Followers', short(c.followers)), fact('Following', short(c.following)), fact('Posts', short(c.posts)), ...(joined ? [fact('On X since', joined)] : []), ...(c.perDay != null ? [fact('Posts a day', short(c.perDay))] : [])))),
     el('div', { fontSize: 31, fontWeight: 500, marginTop: 22 }, el('div', { color: HOT, marginRight: 12 }, 'Get your X ID:'), el('div', { color: PAPER }, SITE)));
 }
+/** Wide picture for the site's own link while the quick ID leads. */
+export const homeId = () => el('div', { ...page, background: LEATHER, flexDirection: 'column', alignItems: 'center' },
+  sheet({ marginTop: 34, width: 1110, height: 500, borderRadius: 34, padding: 40, alignItems: 'center' }, pic(LINES, 1110, 1665, { position: 'absolute', left: 0, top: -760 }),
+    letter('?', 336, 420, 18),
+    el('div', { flexDirection: 'column', marginLeft: 48, width: 640 }, big("What's your", 104, { color: WINE }), big('X ID?', 104, { color: WINE }), el('div', { fontSize: 34, marginTop: 24, lineHeight: 1.35 }, 'Type your handle and find out who you are on X.'))),
+  el('div', { fontSize: 31, fontWeight: 500, marginTop: 22 }, el('div', { color: HOT, marginRight: 12 }, 'Get yours:'), el('div', { color: PAPER }, SITE)));
 /** Tall picture people save and post. It names the fans but never says how many replies they sent. */
 export function tall(card) {
   const f = card.fan, rest = (card.fans || []).slice(1), n = f ? `@${f.handle}` : card.title;
@@ -81,7 +88,7 @@ export function tall(card) {
 export async function render(card, kind) {
   const [plain, bold] = await Promise.all([400, 500].map(w => font(`onest/files/onest-latin-${w}-normal.woff`)));
   const up = kind === 'tall';
-  const img = new ImageResponse({ tall, locked, wide, home, id }[kind](card), { width: up ? 1080 : 1200, height: up ? 1350 : 630, fonts: [{ name: 'Onest', data: plain, weight: 400 }, { name: 'Onest', data: bold, weight: 500 }] });
+  const img = new ImageResponse({ tall, locked, wide, home, id, homeId }[kind](card), { width: up ? 1080 : 1200, height: up ? 1350 : 630, fonts: [{ name: 'Onest', data: plain, weight: 400 }, { name: 'Onest', data: bold, weight: 500 }] });
   return Buffer.from(await img.arrayBuffer());
 }
 export default async function handler(req, res) {
@@ -90,7 +97,7 @@ export default async function handler(req, res) {
     const front = q.get('home') === '1', quick = q.get('id') === '1', open = !front && handle && !blocked(handle);
     const card = open && (quick ? (await store.get(idKey(handle)))?.id : await savedCard(store, handle));
     if (!card && !front) { res.writeHead(404); return res.end('No card'); }
-    const png = await render(front ? null : quick ? card : visible(card), front ? 'home' : quick ? 'id' : q.get('save') ? 'tall' : q.get('lock') ? 'locked' : 'wide');
+    const png = await render(front ? null : quick ? card : visible(card), front ? (passportOpen() ? 'home' : 'homeId') : quick ? 'id' : q.get('save') ? 'tall' : q.get('lock') ? 'locked' : 'wide');
     res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, s-maxage=3600', ...(q.get('save') ? { 'Content-Disposition': 'attachment; filename="' + (quick ? 'x-id' : 'x-passport-2026') + '.png"' } : {}) });
     res.end(png);
   } catch (e) { console.error(e); res.writeHead(500); res.end('Could not draw the card'); }

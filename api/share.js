@@ -1,6 +1,7 @@
 // The page behind /c/name (the passport), /u/name (the challenge) and /i/name (the quick ID), each with its own preview picture.
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { passportOpen } from '../lib/settings.js';
 import * as store from '../lib/store.js';
 import { cleanHandle, query, blocked, savedCard, idKey, visible } from '../lib/http.js';
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -16,8 +17,8 @@ export default async function handler(req, res) {
   else if (saved) {
     const card = visible(saved);
     const t = locked ? `Who is @${card.handle}'s biggest fan?` : card.fan ? `@${card.handle}'s biggest fan is @${card.fan.handle}` : `@${card.handle} was a ${card.title} on X in 2026`;
-    const d = locked ? `@${card.handle} found out. Now find yours.` : 'Open their 2026 passport, then get yours.';
-    const img = `${host}/api/image?h=${encodeURIComponent(card.handle)}${locked ? '&lock=1' : ''}&v=6`;
+    const d = !passportOpen() ? 'Open it, then get your own X ID.' : locked ? `@${card.handle} found out. Now find yours.` : 'Open their 2026 passport, then get yours.';
+    const img = `${host}/api/image?h=${encodeURIComponent(card.handle)}${locked ? '&lock=1' : ''}&v=8`;
     meta(t, d, img);
   }
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, s-maxage=60' });

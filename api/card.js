@@ -1,6 +1,7 @@
 import * as store from '../lib/store.js';
 import { run, Pending, OutOfCredits } from '../lib/mindcase.js';
 import { buildCard, split, pickThreads, repliesTo } from '../lib/score.js';
+import { passportOpen } from '../lib/settings.js';
 import { photo } from '../lib/photo.js';
 import { cleanHandle, query, blocked, cardKey, savedCard, visible, minuteFull, json } from '../lib/http.js';
 
@@ -76,6 +77,7 @@ export default async function handler(req, res) {
     if (!(await store.claim(lockKey, 1, 65))) return json(res, 202, { working: true });
     try {
       let stamp = await store.get(startKey);
+      if (!stamp && !passportOpen()) return json(res, 403, { error: 'The full passport is taking a break. Refresh the page to get your quick X ID.' });
       if (!stamp) { // only a brand new request uses up the limits
         // Too many people at once: wait in line, without using up a turn.
         if (await minuteFull(store, JOBS)) return json(res, 202, { working: true, line: true });
