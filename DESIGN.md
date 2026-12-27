@@ -33,3 +33,5 @@ After the last page: the share picture and buttons first, details below.
 Short and plain. Say only what the data shows, and call it a sample. Thank people. No slogans.
 
 Saved picture: names, photos and the fan score only. No reply counts and no tally marks on it.
+
+When a feature is paused, keep the page as it is and switch off its button. Do not redesign the page around it.

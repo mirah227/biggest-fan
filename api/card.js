@@ -77,7 +77,7 @@ export default async function handler(req, res) {
     if (!(await store.claim(lockKey, 1, 65))) return json(res, 202, { working: true });
     try {
       let stamp = await store.get(startKey);
-      if (!stamp && !passportOpen()) return json(res, 403, { error: 'The full passport is taking a break. Refresh the page to get your quick X ID.' });
+      if (!stamp && !passportOpen()) return json(res, 403, { error: 'New passports are paused for now. Refresh the page to get your quick X ID.' });
       if (!stamp) { // only a brand new request uses up the limits
         // Too many people at once: wait in line, without using up a turn.
         if (await minuteFull(store, JOBS)) return json(res, 202, { working: true, line: true });

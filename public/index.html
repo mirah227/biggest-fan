@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>What's your X ID?</title>
+<html lang="en"><head><meta charset="utf-8"><title>Your year on X, as a passport</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2b0611">
-<!--og--><meta property="og:title" content="What's your X ID?"><meta property="og:description" content="Type your handle and find out who you are on X in about 10 seconds."><meta property="og:image" content="https://biggest-fan-ten.vercel.app/api/image?home=1&amp;v=8"><meta name="twitter:card" content="summary_large_image"><!--/og-->
+<!--og--><meta property="og:title" content="Your year on X, as a passport"><meta property="og:description" content="Type your handle and find out who your biggest fan is."><meta property="og:image" content="https://biggest-fan-ten.vercel.app/api/image?home=1&amp;v=9"><meta name="twitter:card" content="summary_large_image"><!--/og-->
 <link rel="preload" href="/onest-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(/onest-ext-400.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0}
 @font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(/onest-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
@@ -35,7 +35,6 @@ form{display:flex;flex-wrap:wrap;gap:10px;max-width:520px;margin:26px auto 0}for
 input{all:unset;text-align:left;flex:1;height:52px;color:var(--paper);font:500 17px Onest,sans-serif;padding-left:2px}
 #note{font-size:14px!important;margin-top:12px!important}
 @media(max-width:520px){form button{flex:1 1 100%}#hero p{font-size:17px}}
-body:not(.idonly) .pause{display:none}
 body:not(.home) #hero{opacity:0;transform:translateY(-30px);pointer-events:none}
 
 @media(max-width:520px) and (max-height:720px){:root{--peek:max(90px,calc(var(--full) - 490px))}#hero{padding-top:30px}#hero h1{font-size:34px}#hero p{margin-top:12px;font-size:16px}form{margin-top:18px}}
@@ -116,7 +115,7 @@ body:not(.home) #hero{opacity:0;transform:translateY(-30px);pointer-events:none}
 @media(prefers-reduced-motion:no-preference){#tick:not([hidden]){animation:up .4s ease-out}}
 .home #stage{border-bottom:1px solid #74203a}
 .busy #book{animation:sway 1.6s ease-in-out infinite alternate}@keyframes sway{from{rotate:-1.2deg}to{rotate:1.2deg}}
-#hero h1{overflow-wrap:anywhere}#lead{text-wrap:balance}.idonly.home #stage{height:auto;min-height:0;padding-bottom:70px}.idonly.home.has #stage{height:var(--full);padding:0}#msg{min-height:1.5em;margin-top:14px;color:var(--soft);font-size:16px;text-wrap:balance}#hero #msg{max-width:none;margin:12px auto 0}
+#hero h1{overflow-wrap:anywhere}#lead{text-wrap:balance}#msg{min-height:1.5em;margin-top:14px;color:var(--soft);font-size:16px;text-wrap:balance}#hero #msg{max-width:none;margin:12px auto 0}
 .link{background:none;color:var(--paper);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:10px 14px}.link:hover{background:none;color:var(--hot)}
 .letter{display:grid!important;place-items:center;background:var(--wine);color:var(--paper);font-weight:500}
 .pg .name a{color:inherit;text-decoration:none}.pg .name a:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.12em}
@@ -125,7 +124,7 @@ body:not(.home) #hero{opacity:0;transform:translateY(-30px);pointer-events:none}
 
 input::placeholder{color:#d3a3a8;opacity:1}
 .rest .letter{flex:none;width:2.5em;height:2.5em;border-radius:50%}
-@media(max-height:560px) and (orientation:landscape){.home #book{visibility:hidden}.idonly.home:not(.has) #sample{display:none}#hero{padding-top:34px}#hero h1{font-size:44px}:root{--p:260px;--top:20px}#stage{height:auto;min-height:max(var(--full),500px)}.home #stage{min-height:var(--full)}}
+@media(max-height:560px) and (orientation:landscape){.home #book{visibility:hidden}#hero{padding-top:34px}#hero h1{font-size:44px}:root{--p:260px;--top:20px}#stage{height:auto;min-height:max(var(--full),500px)}.home #stage{min-height:var(--full)}}
 
 /* the quick ID: an ID card in the same paper, sized in em so it scales as one piece */
 #quick{max-width:760px;margin:auto;padding:clamp(28px,6vh,64px) 20px 0;text-align:center}#quick h1{font-size:clamp(32px,4.6vw,50px);margin-top:36px;overflow-wrap:anywhere}#quick .txt{color:var(--soft);font-size:18px;margin-top:12px}#quick .acts{justify-content:center}
@@ -135,11 +134,11 @@ input::placeholder{color:#d3a3a8;opacity:1}
 @media(max-width:600px){.idc{font-size:calc(var(--w)*.039);gap:1.1em;padding:1.3em}.idc .stampq{width:7.4em;right:.6em;bottom:.6em}.idc .who{display:contents}.idc .facts{grid-column:1/-1;margin-top:0;padding-right:7.5em}}
 @media(prefers-reduced-motion:no-preference){.idc{animation:up .5s ease-out}.idc .st{animation:slam .32s cubic-bezier(.3,0,.3,1) .5s both}}
 
-/* while the full passport is paused, the first screen shows an unfilled ID instead of the passport */
-#sample{display:none}.idonly.home:not(.has) #sample{display:block;position:relative;margin-top:clamp(36px,6.5vh,64px);transform:rotate(-3deg)}.idonly.home:not(.has) #book{visibility:hidden}
-.idonly.busy #sample{animation:sway 1.6s ease-in-out infinite alternate}#sample .idc{animation:none}#sample .blank{display:block;height:.75em;border-radius:1em;background:#e6cfc5;margin-top:.5em}
-.idonly #go,.idonly #qfull,.idonly #qt,.idonly .full{display:none}.idonly #gq,.idonly #qpost{background:var(--hot);color:var(--ink)}.idonly #gq:hover,.idonly #qpost:hover{background:#ff8573}
-.idonly{--peek:clamp(120px,min(44vh,calc(var(--full) - 450px)),400px)}
+.lock{--peek:clamp(80px,calc(var(--full) - 605px),300px)}
+/* while new passports are paused: same page, the passport button is switched off and the quick ID takes the main colour */
+.paused #go,.paused #qfull{background:#5a1429;color:var(--paper);opacity:.5;cursor:not-allowed}.paused #go .ic,.paused #qfull .ic{transform:none!important}
+.paused #gq,.paused #qpost{background:var(--hot);color:var(--ink)}.paused #gq:hover,.paused #qpost:hover{background:#ff8573}
+body:not(.paused) .pause{display:none}
 
 /* after the last page */
 #end{max-width:1020px;margin:auto;padding:clamp(28px,6vh,64px) 20px 0}
@@ -159,16 +158,16 @@ input::placeholder{color:#d3a3a8;opacity:1}
 #faq,footer{max-width:680px;margin:0 auto;padding:64px 20px 0}#faq h2{font-size:clamp(28px,4.4vw,40px);text-align:center;margin-bottom:20px}
 #faq details{border-bottom:1px solid #74203a}#faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:14px 0;font-weight:500;font-size:18px;cursor:pointer;list-style:none}#faq summary::-webkit-details-marker{display:none}#faq summary .ic,#faq summary:hover .ic{transition:transform .2s;transform:none}#faq [open] summary .ic{transform:rotate(45deg)}#faq details p{color:var(--soft);padding:0 32px 20px 0}#faq a{color:var(--paper)}
 footer{padding:48px 20px 88px;font-size:15px;color:var(--soft);text-align:center}
-</style></head><body class="home idonly">
+</style></head><body class="home paused">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-go" viewBox="0 0 24 24" fill="none"><path d="M18.5 12L4.99997 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none"><path d="M3 21L10.5484 13.4516M21 3L13.4516 10.5484M13.4516 10.5484L8 3H3L10.5484 13.4516M13.4516 10.5484L21 21H16L10.5484 13.4516" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-save" viewBox="0 0 24 24" fill="none"><path d="M16.9504 12.1817C17.1981 12.814 16.5076 13.5726 15.1267 15.0899C13.6702 16.6902 12.9201 17.4904 12 17.5C11.0799 17.4904 10.3298 16.6902 8.87331 15.0899C7.49239 13.5726 6.80193 12.814 7.04964 12.1817C7.05868 12.1586 7.06851 12.1359 7.0791 12.1135C7.34928 11.542 8.24477 11.5029 10 11.5002V4.99998C10 4.53501 10 4.30253 10.0511 4.11179C10.1898 3.59414 10.5941 3.1898 11.1118 3.05111C11.3025 3 11.535 3 12 3C12.4649 3 12.6974 3 12.8882 3.05111C13.4058 3.1898 13.8102 3.59414 13.9489 4.11179C14 4.30253 14 4.53501 14 4.99998V11.5002C15.7552 11.5029 16.6507 11.542 16.9209 12.1135C16.9315 12.1359 16.9413 12.1586 16.9504 12.1817Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M5.00006 21H19.0001" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-dare" viewBox="0 0 24 24" fill="none"><path d="M2.5 20.4998C2.78417 16.8055 5.8 13.719 9.50082 13.5376C9.81335 13.5222 10.1446 13.5094 10.5 13.4996L11.495 13.566C11.8368 13.5888 12.1723 13.6342 12.5 13.7008" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><circle cx="10.5" cy="6.49963" r="4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M17.5141 21.4754H17.5016M15.5 15.9996C15.5 14.8951 16.3954 13.9996 17.5 13.9996C18.6046 13.9996 19.5 14.8951 19.5 15.9996C19.5 16.7567 19.0793 17.4156 18.459 17.7552C17.9745 18.0204 17.5 18.4473 17.5 18.9996M17.5266 21.4754C17.5266 21.4892 17.5154 21.5004 17.5016 21.5004C17.4878 21.5004 17.4766 21.4892 17.4766 21.4754C17.4766 21.4616 17.4878 21.4504 17.5016 21.4504C17.5154 21.4504 17.5266 21.4616 17.5266 21.4754Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none"><path d="M10 13.229C10.1416 13.4609 10.3097 13.6804 10.5042 13.8828C11.7117 15.1395 13.5522 15.336 14.9576 14.4722C15.218 14.3121 15.4634 14.1157 15.6872 13.8828L18.9266 10.5114C20.3578 9.02184 20.3578 6.60676 18.9266 5.11718C17.4953 3.6276 15.1748 3.62761 13.7435 5.11718L13.03 5.85978" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M10.9703 18.14L10.2565 18.8828C8.82526 20.3724 6.50471 20.3724 5.07345 18.8828C3.64218 17.3932 3.64218 14.9782 5.07345 13.4886L8.31287 10.1172C9.74413 8.62761 12.0647 8.6276 13.4959 10.1172C13.6904 10.3195 13.8584 10.539 14 10.7708" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></symbol><symbol id="i-open" viewBox="0 0 24 24" fill="none"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 4V20M20 12H4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
 <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -6 4.75"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
 <main>
 <div id="stage">
- <div id="hero"><h1 id="q">What's your X&nbsp;ID?</h1><p id="lead">Type your handle and find out who you are on X.</p>
+ <div id="hero"><h1 id="q">Your year on X, as a passport</h1><p id="lead">Type your handle. We'll stamp your 2026 and show you who your biggest fan is.</p>
   <div id="visit" hidden style="margin-top:22px"><button id="see" type="button">Open the passport<svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button><br><button class="link" id="mine" type="button">Get mine instead</button></div>
-  <div id="ask"><form id="form"><label class="field"><span aria-hidden="true">@</span><input id="handle" name="handle" aria-label="Your X handle" placeholder="yourhandle" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" required></label><button id="go" value="full"><span id="got">Get my passport</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button><button id="gq" value="quick" class="quiet"><span id="gqt">Quick X ID</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button></form>
-  <p id="msg" role="status">No login. It takes about 10 seconds.</p></div><p id="peek" hidden style="margin:0 auto"><a class="btn link" id="peeka"></a></p></div>
- <div id="book"></div><div id="sample" aria-hidden="true"></div>
+  <div id="ask"><form id="form"><label class="field"><span aria-hidden="true">@</span><input id="handle" name="handle" aria-label="Your X handle" placeholder="yourhandle" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" required></label><button id="go" type="button" disabled><span id="got">Get my passport</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button><button id="gq" value="quick" class="quiet"><span id="gqt">Quick X ID</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button></form>
+  <p id="msg" role="status">New passports are paused for now. The quick ID takes about 10 seconds.</p></div><p id="peek" hidden style="margin:0 auto"><a class="btn link" id="peeka"></a></p></div>
+ <div id="book"></div>
  <div id="nav"><button class="quiet" id="back" type="button" aria-label="Go back"><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button><button id="next" type="button"><span id="nt">Next page</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button></div>
 </div>
 <section id="end" hidden>
@@ -191,12 +190,12 @@ footer{padding:48px 20px 88px;font-size:15px;color:var(--soft);text-align:center
  <button class="link" id="qback" type="button" style="margin-top:10px">Try another handle</button>
 </section>
 <section id="faq"><h2>Good to know</h2>
-<details name="faq"><summary>What is an X ID?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>A small card made from your public profile: your followers, how long you have been on X, how much you post, and a title that fits those numbers.</p></details>
+<details name="faq"><summary>What is the quick ID?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>A small card made from your public profile only: your followers, how long you have been on X, how much you post and a title to match. The passport reads your posts and replies too, so it takes longer.</p></details>
+<details name="faq" class="pause"><summary>Why is the passport button off?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>New passports are paused for now and will come back later. Passports people already made still open from their links.</p></details>
 <details name="faq"><summary>Do I need to log in?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. You only type your handle. We never ask for your password.</p></details>
-<details name="faq" class="full"><summary>How do you pick my biggest fan?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We look at a sample of the public replies people sent you in 2026. Whoever replied most comes first. When two people are close, the result can change.</p></details>
-<details name="faq" class="full"><summary>How do you know my busiest day?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We read up to 100 of your posts and replies from across the year and count the days. It is a good guess, not a full count. Times follow the clock of whoever made the passport.</p></details>
-<details name="faq" class="full"><summary>Why does my passport have no fan?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We found no replies to you, or X did not show us any. Post something, get people talking, and try again another day.</p></details>
-<details name="faq" class="pause"><summary>Where is the full passport?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>It is taking a break. Passports people already made still open from their links.</p></details>
+<details name="faq"><summary>How do you pick my biggest fan?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We look at a sample of the public replies people sent you in 2026. Whoever replied most comes first. When two people are close, the result can change.</p></details>
+<details name="faq"><summary>How do you know my busiest day?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We read up to 100 of your posts and replies from across the year and count the days. It is a good guess, not a full count. Times follow the clock of whoever made the passport.</p></details>
+<details name="faq"><summary>Why does my passport have no fan?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We found no replies to you, or X did not show us any. Post something, get people talking, and try again another day.</p></details>
 <details name="faq"><summary>Does it work for private accounts?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. We can only read public posts.</p></details>
 <details name="faq"><summary>Can I be taken off?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. <a href="https://x.com/Gemcoin20" target="_blank" rel="noopener">Message @Gemcoin20</a> on X and we will remove you.</p></details>
 </section>
@@ -251,14 +250,13 @@ const cover=h=>{let r='';for(let k=0;k<5;k++){let d='';for(let i=0;i<=540;i++){c
  return`<div class="in"><b>Passport</b><small>My year on X, 2026</small><svg viewBox="-100 -100 200 200" aria-hidden="true" fill="none" stroke="#f8ece4"><g stroke-width=".7" opacity=".85">${r}</g><path stroke-width="8" stroke-linecap="round" d="M-29-33L-33 33M-11-34L-12 34M8-33L9 34M27-34L31 32M-47 19L46-17"/></svg><span class="own" id="own">${esc(h)}</span></div>`};
 
 
-document.body.classList.toggle('idonly',!PASSPORT);
 let card=null,mineToo=true,step=0,dare='',at=null;
 const narrow=matchMedia('(max-width:760px)'),blank={handle:'yourhandle',name:'You',title:'Traveller',line:'Not stamped yet',fans:[],fan:null};
 function build(c,v){$('book').innerHTML=`<div class="ribbon"></div><div class="board"></div><div class="face" data-s="4">${bestPage(c,v)}</div><div class="leaf" id="l2"><div class="face" data-s="2">${yearPage(c,v)}</div><div class="face bk" data-s="3">${fanPage(c,v)}</div></div><div class="leaf" id="l1"><div class="board l"></div><div class="face cover" data-s="0">${cover('@'+c.handle)}</div><div class="face bk" data-s="1">${idPage(c)}</div></div>`}
 const seen=()=>step===0?[0]:narrow.matches?[step]:step<3?[1,2]:[3,4];
 // Steps: 0 closed, 1 to 4 the pages, 5 the sharing page.
 function go(s){
- document.body.classList.toggle('has',!!card);step=s;const home=s===0,end=s===5,quick=s===6;document.body.classList.toggle('home',home);
+ step=s;const home=s===0,end=s===5,quick=s===6;document.body.classList.toggle('home',home);
  $('end').hidden=!end;$('quick').hidden=!quick;$('stage').hidden=end||quick;$('faq').hidden=$('foot').hidden=!home&&!end&&!quick;$('hero').inert=!home;$('nav').inert=home;if(quick||end&&mineToo)askTick("One last thing: please tick the box below so you're counted.",12000);else if(!home)nudge='';
  scrollTo(0,0);if(end||quick)return;
  const l1=$('l1'),l2=$('l2');
@@ -275,8 +273,8 @@ function show(c,visiting){
  card=c;mineToo=!visiting;const f=c.fan,me='@'+c.handle,fans=c.fans||[];
  build(c,visiting);
  $('handle').value='';(visiting?$('slot'):$('slot2')).append($('ask'));$('other').hidden=!!visiting;
- $('eh').textContent=visiting?(PASSPORT?'Now get yours':'Now get your X ID'):f?'Show them who shows up':'Stamped and ready';
- $('et').textContent=visiting?(PASSPORT?'Type your handle and see who your biggest fan is.':'Type your handle and find out who you are on X.'):f?'Post your passport and tag them, or save the picture first.':'Post your passport, or save the picture first.';
+ $('eh').textContent=visiting?'Now get yours':f?'Show them who shows up':'Stamped and ready';
+ $('et').textContent=visiting?(PASSPORT?'Type your handle and see who your biggest fan is.':'Type your handle and get your quick X ID.'):f?'Post your passport and tag them, or save the picture first.':'Post your passport, or save the picture first.';
  $('receipts').hidden=$('proof').hidden=!f;$('mutual').hidden=!f||f.back==null;$('five').hidden=fans.length<2;$('more').hidden=!f;
  if(f){
   const b=t=>make('b',{textContent:t});
@@ -333,8 +331,8 @@ function show(c,visiting){
 }
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(dare);$('copyt').textContent='Copied'}catch{$('copyt').textContent=dare}setTimeout(()=>$('copyt').textContent='Copy challenge link',4000)};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const HINT=PASSPORT?'The passport takes about 25 seconds. The quick ID takes about 10.':'No login. It takes about 10 seconds.',TITLE=PASSPORT?'Your year on X, as a passport':"What's your X\u00a0ID?",LEAD=PASSPORT?"Type your handle. We'll stamp your 2026 and show you who your biggest fan is.":'Type your handle and find out who you are on X.',QUICK=PASSPORT?'Quick X ID':'Get my X ID';
-const busy=(on,quick)=>{$('go').disabled=$('gq').disabled=on;$('got').textContent=on&&!quick?'Stamping it now':'Get my passport';$('gqt').textContent=on&&quick?'Making your ID':QUICK;document.body.classList.toggle('busy',on)};
+const HINT=PASSPORT?'The passport takes about 25 seconds. The quick ID takes about 10.':'New passports are paused for now. The quick ID takes about 10 seconds.';
+const busy=(on,quick)=>{$('gq').disabled=on;$('go').disabled=on||!PASSPORT;$('got').textContent=on&&!quick?'Stamping it now':'Get my passport';$('gqt').textContent=on&&quick?'Making your ID':'Quick X ID';document.body.classList.toggle('busy',on)};
 // The badge must never break the page, even if it is blocked or slow to load.
 const count=step=>{try{window.mindcase?.[step]?.()}catch{}};
 // Some visitors get a "Verify you are human" box in the badge. We only look at the badge's size to know it is there, and ask people to tick it.
@@ -349,7 +347,7 @@ const clean=raw=>raw.trim().replace(/^(https?:\/\/)?(www\.|mobile\.)?(x|twitter)
 async function find(raw,quick){
  const h=clean(raw);
  if(!/^\w{1,15}$/.test(h)){$('msg').textContent='That does not look like an X handle. Try something like @yourname.';return}
- if($('go').disabled)return;
+ if($('gq').disabled)return;
  busy(true,quick);count('start');askTick("While you wait, please tick the box below so you're counted.",300000);
  const lines=quick?['Looking you up on X...','Taking your photo...','Printing your ID...','Almost there. Please keep this page open.','Almost there. Please keep this page open.']:['Reading your 2026. This takes about 30 seconds.','Finding everyone who replied to you...','Counting the loyal ones...','Inking the stamps...','Almost there. Please keep this page open.'];
  let i=0,line=false;$('msg').textContent=lines[0];const t=setInterval(()=>{if(!line)$('msg').textContent=lines[Math.min(++i,4)]},quick?3500:7000);
@@ -379,9 +377,9 @@ function showId(c){
  let t=Math.floor(Math.random()*posts.length);const set=()=>{$('qpost').href=tweet(posts[t],url)};set();$('qpost').onclick=()=>setTimeout(()=>{t=(t+1)%posts.length;set()},500);
  $('qsave').href=img+'&save=1'}
 // Back to the first screen with an empty passport, keeping the handle when they go on to the full one.
-const restart=h=>{card=null;mineToo=true;build(blank);$('hero').insertBefore($('ask'),$('peek'));$('ask').hidden=false;$('visit').hidden=$('peek').hidden=true;$('q').textContent=TITLE;$('lead').textContent=LEAD;$('msg').textContent=HINT;$('handle').value=h;if(h)$('own').textContent='@'+h;history.replaceState(null,'','/');go(0)};
+const restart=h=>{document.body.classList.remove('lock');card=null;mineToo=true;build(blank);$('hero').insertBefore($('ask'),$('peek'));$('ask').hidden=false;$('visit').hidden=$('peek').hidden=true;$('q').textContent='Your year on X, as a passport';$('lead').textContent="Type your handle. We'll stamp your 2026 and show you who your biggest fan is.";$('msg').textContent=HINT;$('handle').value=h;if(h)$('own').textContent='@'+h;history.replaceState(null,'','/');go(0)};
 $('qfull').onclick=()=>{const h=idFor;restart(h);find(h)};$('qback').onclick=()=>{restart('');$('handle').focus()};
-$('handle').addEventListener('input',()=>{if(step===0&&!card)$('own').textContent=$('sown').textContent='@'+(clean($('handle').value).slice(0,15)||'yourhandle')});
+$('handle').addEventListener('input',()=>{if(step===0&&!card)$('own').textContent='@'+(clean($('handle').value).slice(0,15)||'yourhandle')});
 $('next').onclick=fwd;$('back').onclick=rev;$('again').onclick=()=>go(1);
 $('see').onclick=()=>{go(1);$('next').focus({preventScroll:true})};$('mine').onclick=()=>{go(5);$('handle').focus()};
 $('book').onclick=e=>{if(e.target.closest('a')||document.body.classList.contains('busy'))return;if(step===0)return card?go(1):$('handle').focus();e.clientX>innerWidth/2?fwd():rev()};
@@ -389,12 +387,11 @@ addEventListener('keydown',e=>{if(e.target.id==='handle'||!step||step>4)return;i
 $('stage').addEventListener('touchstart',e=>{at=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
 $('stage').addEventListener('touchend',e=>{if(!at||!step)return;const x=e.changedTouches[0].clientX-at[0],y=e.changedTouches[0].clientY-at[1];at=null;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y))x<0?fwd():rev()});
 narrow.addEventListener('change',()=>{if(step<5&&step)go(step);else if(!step)go(0)});
-build(blank);go(0);$('q').textContent=TITLE;$('lead').textContent=LEAD;$('msg').textContent=HINT;$('gqt').textContent=QUICK;
-const blankField=(l,w)=>`<div><span class="lab">${l}</span><span class="blank" style="width:${w}em"></span></div>`;
-$('sample').innerHTML=`<div class="idc">${guil(300,300,150,7,3,3)}<div class="face-pic letter"><span style="font-size:7em;line-height:1">?</span></div><div class="who"><div><span class="val" id="sown" style="font-size:1.25em">@yourhandle</span><h2 style="font-size:2.15em;margin:.2em 0 .35em">Who are you?</h2><span class="blank" style="width:14em"></span></div><div class="facts">${blankField('Followers',3)}${blankField('Following',3)}${blankField('Posts',3)}${blankField('Posts a day',3)}${blankField('On X since',4)}</div></div></div>`;
+build(blank);go(0);
+document.body.classList.toggle('paused',!PASSPORT);$('go').type=PASSPORT?'submit':'button';$('go').disabled=$('qfull').disabled=!PASSPORT;$('msg').textContent=HINT;if(!PASSPORT)$('qt').textContent='The full passport, with your biggest fan inside, is coming back later.';
 const link=location.pathname.match(/^\/(c|u|i)\/(\w{1,15})$/);
 if(link&&link[1]==='c')fetch('/api/card?saved=1&h='+link[2]).then(r=>r.ok?r.json():null).then(j=>{if(!j||card||document.body.classList.contains('busy'))return;
- show(j.card,true);go(0);$('q').textContent=`@${j.card.handle}'s year on X`;$('lead').textContent='Open their passport, then get your own'+(PASSPORT?'.':' X ID.');$('visit').hidden=false}).catch(()=>{});
+ show(j.card,true);go(0);$('q').textContent=`@${j.card.handle}'s year on X`;$('lead').textContent=PASSPORT?'Open their passport, then get your own.':'Open their passport, then get your quick X ID.';$('visit').hidden=false}).catch(()=>{});
 if(link&&link[1]==='i'){$('q').textContent=`@${link[2]} got an X ID`;$('lead').textContent=(PASSPORT?'Get yours in about 10 seconds, or go for the full 2026 passport.':'Get yours in about 10 seconds.')}
-if(link&&link[1]==='u'){const h=link[2];$('q').textContent=`Who is @${h}'s biggest fan?`;$('lead').textContent=PASSPORT?`@${h} already found out. Type your handle to find yours.`:`@${h} already found out. See the answer, or get your own X ID.`;$('own').textContent='@'+h;$('peek').hidden=false;$('peeka').textContent=`Just show me @${h}'s fan`;$('peeka').href='/c/'+encodeURIComponent(h)}
+if(link&&link[1]==='u'){document.body.classList.add('lock');const h=link[2];$('q').textContent=`Who is @${h}'s biggest fan?`;$('lead').textContent=PASSPORT?`@${h} already found out. Type your handle to find yours.`:`@${h} already found out. See the answer, or get your quick X ID.`;$('own').textContent='@'+h;$('peek').hidden=false;$('peeka').textContent=`Just show me @${h}'s fan`;$('peeka').href='/c/'+encodeURIComponent(h)}
 }</script></body></html>
