@@ -363,7 +363,7 @@ async function find(raw,quick){
    if(from)go(0);await wait(from?350:120);go(1);$('next').focus({preventScroll:true});return}
   throw Error('This is taking too long. Please try again in a minute.');
  }catch(e){$('msg').textContent=e instanceof TypeError?'Your connection dropped. Please try again.':e.message}
- finally{clearInterval(t);busy(false);nudge=''}
+ finally{clearInterval(t);busy(false);if(step===0)nudge=''}
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();find($('handle').value,!PASSPORT||e.submitter&&e.submitter.value==='quick')});
 // The quick ID, made from one profile lookup.
