@@ -25,6 +25,9 @@
     },
     "api/quick.js": {
       "maxDuration": 40
+    },
+    "api/probe.js": {
+      "maxDuration": 60
     }
   },
   "headers": [
